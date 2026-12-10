@@ -45,7 +45,7 @@
     },
     "card": {
       "add": "Add to bag",
-      "add_item": "Add {{ title }} to bag",
+      "add_item": "Add to bag: {{ title }}",
       "rating": "Rated {{ rating }} out of 5 from {{ count }} reviews",
       "regular_price": "Regular price",
       "sold_out": "Sold out"
@@ -60,6 +60,44 @@
       "quotes_label": "Customer quotes",
       "prev": "Previous quotes",
       "next": "Next quotes"
+    },
+    "collection": {
+      "breadcrumb": "Breadcrumb",
+      "home": "Home",
+      "shop": "Shop",
+      "categories": "Categories",
+      "all": "All",
+      "all_title": "All products",
+      "count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      },
+      "filter": "Filter",
+      "sort": "Sort by",
+      "apply": "Apply",
+      "clear": "Clear all",
+      "show": {
+        "one": "Show {{ count }} result",
+        "other": "Show {{ count }} results"
+      },
+      "price_from": "From",
+      "price_to": "To",
+      "remove": "Remove filter: {{ label }}",
+      "showing": "Showing {{ shown }} of {{ total }}",
+      "load_more": "Load more",
+      "empty_title": "No products match these filters",
+      "empty_text": "Try removing a filter to see more products.",
+      "more_eyebrow": "Complete your routine",
+      "more_title": "Pair it with"
+    },
+    "search_page": {
+      "title": "Search",
+      "title_terms": "Results for “{{ terms }}”",
+      "submit": "Search",
+      "other": "Pages and articles",
+      "empty_title": "Nothing found for “{{ terms }}”",
+      "empty_text": "Check the spelling or try a broader word, like serum or sunscreen.",
+      "fallback": "Popular with our customers"
     },
     "badges": {
       "heading": "Formulation"

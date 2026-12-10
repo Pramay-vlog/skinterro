@@ -1,0 +1,22 @@
+{%- comment -%} Removable chips for active filters. Params: results, clear_url {%- endcomment -%}
+{%- capture chips -%}
+  {%- for filter in results.filters -%}
+    {%- if filter.type == 'price_range' -%}
+      {%- if filter.min_value.value != blank or filter.max_value.value != blank -%}
+        {%- assign lo = filter.min_value.value | default: 0 | money_without_trailing_zeros -%}
+        {%- assign hi = filter.max_value.value | default: filter.range_max | money_without_trailing_zeros -%}
+        <li><a href="{{ filter.url_to_remove }}" class="sk-chip sk-chip--remove" data-sk-facet-link aria-label="{{ 'sk.collection.remove' | t: label: filter.label }}">{{ lo }}–{{ hi }} {%- render 'sk-icon', name: 'close', size: 14 -%}</a></li>
+      {%- endif -%}
+    {%- else -%}
+      {%- for value in filter.active_values -%}
+        <li><a href="{{ value.url_to_remove }}" class="sk-chip sk-chip--remove" data-sk-facet-link aria-label="{{ 'sk.collection.remove' | t: label: value.label }}">{{ value.label | escape }} {%- render 'sk-icon', name: 'close', size: 14 -%}</a></li>
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if chips != blank -%}
+  <ul class="sk-active" role="list">
+    {{ chips }}
+    <li><a href="{{ clear_url }}" class="sk-link sk-small" data-sk-facet-link>{{ 'sk.collection.clear' | t }}</a></li>
+  </ul>
+{%- endif -%}

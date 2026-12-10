@@ -18,3 +18,5 @@
 | C14 | Hero headline "Science-inspired skincare for every skin type" combines the site title ("Premium Science-Inspired Skincare") and "Suitable for all skin types". Approve or edit in the theme editor | Homepage hero | Open |
 | C15 | Before/after section stays hidden: the two images look like stock or generated photos, not customer results (see C3) | Homepage | Open |
 | C16 | Bundles section is built but hidden until the combo products are published (see C2). Savings will show from each combo's compare-at price | Homepage bundles | Open |
+| C17 | Collection descriptions are empty in Admin (only SEO descriptions exist). Add one or two sentences per category if you want them under the title; the page shows them automatically | Collection pages | Open |
+| C18 | Category FAQs (e.g. 20+ serum questions) are kept as-is; they get the new accordion style in Phase 6. Consider trimming to the 6–8 most useful questions | Collection pages | Open |

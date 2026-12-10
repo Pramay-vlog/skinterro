@@ -67,7 +67,8 @@
         "fullwidth": true,
         "npd": true,
         "rounded": "none"
-      }
+      },
+      "disabled": true
     },
     "breadcrumb": {
       "type": "breadcrumb",
@@ -251,7 +252,8 @@
         "ssb": 40,
         "sstm": 20,
         "ssbm": 20
-      }
+      },
+      "disabled": true
     },
     "faq_wUdyU3": {
       "type": "faq",
@@ -516,9 +518,22 @@
         "sstm": 20,
         "ssbm": 20
       }
+    },
+    "sk_collection": {
+      "type": "sk-collection",
+      "settings": {
+        "show_description": true,
+        "menu": "quick-shop",
+        "per_page": 12,
+        "columns": "4",
+        "show_add": true,
+        "show_more": true,
+        "more_below": 4
+      }
     }
   },
   "order": [
+    "sk_collection",
     "banner",
     "breadcrumb",
     "sub-collections",

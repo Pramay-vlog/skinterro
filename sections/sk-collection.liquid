@@ -1,0 +1,121 @@
+{%- comment -%}
+  Collection page: title, description, category chips, filter/sort toolbar, product grid,
+  "Load more" (link without JS), and a "Complete your routine" row for small collections.
+{%- endcomment -%}
+<script src="{{ 'sk-facets.js' | asset_url }}" type="module"></script>
+{%- paginate collection.products by section.settings.per_page -%}
+{%- liquid
+  assign sid = section.id
+  assign count = collection.products_count
+  assign shown_ids = collection.products | map: 'id' | join: ','
+  assign shown_ids = ',' | append: shown_ids | append: ','
+-%}
+<div class="sk">
+<section class="sk-collection sk-section sk-section--tight" aria-labelledby="SkColTitle-{{ sid }}">
+  <div class="sk-container">
+    <nav class="sk-crumbs sk-small" aria-label="{{ 'sk.collection.breadcrumb' | t }}">
+      <ol role="list">
+        <li><a href="{{ routes.root_url }}" class="sk-link sk-link--quiet">{{ 'sk.collection.home' | t }}</a></li>
+        {%- if collection.handle != 'all' -%}
+          <li><a href="{{ routes.all_products_collection_url }}" class="sk-link sk-link--quiet">{{ 'sk.collection.shop' | t }}</a></li>
+        {%- endif -%}
+        <li><span aria-current="page">{%- if collection.handle == 'all' -%}{{ 'sk.collection.all_title' | t }}{%- else -%}{{ collection.title | escape }}{%- endif -%}</span></li>
+      </ol>
+    </nav>
+
+    <header class="sk-collection__head">
+      <h1 id="SkColTitle-{{ sid }}" class="sk-h1">{%- if collection.handle == 'all' -%}{{ 'sk.collection.all_title' | t }}{%- else -%}{{ collection.title | escape }}{%- endif -%}</h1>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="sk-lead sk-rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </header>
+
+    {%- assign chips = section.settings.menu.links -%}
+    {%- if chips.size > 0 -%}
+      <nav class="sk-chips" aria-label="{{ 'sk.collection.categories' | t }}">
+        <ul class="sk-chips__list" role="list">
+          <li><a href="{{ routes.all_products_collection_url }}" class="sk-chip{% if collection.handle == 'all' %} sk-chip--active{% endif %}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>{{ 'sk.collection.all' | t }}</a></li>
+          {%- for link in chips -%}
+            {%- if link.type == 'collection_link' and link.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
+            <li><a href="{{ link.url }}" class="sk-chip{% if link.active %} sk-chip--active{% endif %}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- render 'sk-facets', results: collection, action: collection.url, count: count -%}
+
+    <div id="SkResults-{{ sid }}" class="sk-results" data-sk-results aria-live="off">
+      {%- render 'sk-active-filters', results: collection, clear_url: collection.url -%}
+      {%- if collection.products.size > 0 -%}
+        <ul class="sk-grid sk-results__grid" role="list" data-sk-grid style="--cols-mobile: 2; --cols-tablet: 3; --cols-desktop: {{ section.settings.columns }};">
+          {%- for product in collection.products -%}
+            <li>
+              {%- liquid
+                assign eager = 'lazy'
+                if paginate.current_page == 1 and forloop.index <= 2
+                  assign eager = 'eager'
+                endif
+              -%}
+              {%- render 'sk-product-card', product: product, show_add: section.settings.show_add, loading: eager, heading: 'h2', sizes: '(min-width: 1100px) 24vw, (min-width: 750px) 30vw, 46vw' -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if paginate.next -%}
+          <div class="sk-results__more" data-sk-more>
+            {%- assign shown = paginate.current_offset | plus: collection.products.size -%}
+            <p class="sk-small sk-muted" data-sk-showing>{{ 'sk.collection.showing' | t: shown: shown, total: count }}</p>
+            <a href="{{ paginate.next.url }}" class="sk-btn sk-btn--secondary" data-sk-load-more>{{ 'sk.collection.load_more' | t }}</a>
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <div class="sk-results__empty sk-panel">
+          <p class="sk-title-ui">{{ 'sk.collection.empty_title' | t }}</p>
+          <p class="sk-small sk-muted">{{ 'sk.collection.empty_text' | t }}</p>
+          <p><a href="{{ collection.url }}" class="sk-btn sk-btn--secondary" data-sk-facet-link>{{ 'sk.collection.clear' | t }}</a></p>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{%- if section.settings.show_more and count < section.settings.more_below -%}
+  {%- capture more -%}
+    {%- for product in collections.all.products limit: 12 -%}
+      {%- assign key = ',' | append: product.id | append: ',' -%}
+      {%- if shown_ids contains key or product.available == false -%}{%- continue -%}{%- endif -%}
+      <li>{%- render 'sk-product-card', product: product, show_add: section.settings.show_add, sizes: '(min-width: 1100px) 24vw, (min-width: 750px) 30vw, 46vw' -%}</li>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if more != blank -%}
+    <section class="sk-section sk-section--mist" aria-labelledby="SkMore-{{ sid }}">
+      <div class="sk-container">
+        <header class="sk-sechead">
+          <p class="sk-eyebrow">{{ 'sk.collection.more_eyebrow' | t }}</p>
+          <h2 id="SkMore-{{ sid }}" class="sk-h2">{{ 'sk.collection.more_title' | t }}</h2>
+        </header>
+        <ul class="sk-grid" role="list" style="--cols-mobile: 2; --cols-tablet: 3; --cols-desktop: 4;">{{ more }}</ul>
+      </div>
+    </section>
+  {%- endif -%}
+{%- endif -%}
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection (Skinterro)",
+  "tag": "div",
+  "class": "sk-collection-section",
+  "settings": [
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
+    { "type": "link_list", "id": "menu", "label": "Category chips", "info": "Collections with no products are hidden." },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 24, "step": 4, "default": 12 },
+    { "type": "select", "id": "columns", "label": "Columns on desktop", "options": [{ "value": "3", "label": "3" }, { "value": "4", "label": "4" }], "default": "4" },
+    { "type": "checkbox", "id": "show_add", "label": "Show Add to bag", "default": true },
+    { "type": "header", "content": "Complete your routine" },
+    { "type": "checkbox", "id": "show_more", "label": "Suggest other products on small collections", "default": true },
+    { "type": "range", "id": "more_below", "label": "Show when the collection has fewer than", "min": 2, "max": 8, "step": 1, "default": 4, "unit": "pcs" }
+  ]
+}
+{% endschema %}

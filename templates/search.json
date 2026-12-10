@@ -19,7 +19,8 @@
         "fullwidth": false,
         "tc": false,
         "hidemb": false
-      }
+      },
+      "disabled": true
     },
     "main": {
       "type": "main-search",
@@ -269,10 +270,20 @@
         "ssb": 50,
         "sstm": 30,
         "ssbm": 30
+      },
+      "disabled": true
+    },
+    "sk_search": {
+      "type": "sk-search-results",
+      "settings": {
+        "per_page": 12,
+        "popular": "Face wash, Sunscreen, Serum, Niacinamide, Toner",
+        "fallback": "all"
       }
     }
   },
   "order": [
+    "sk_search",
     "breadcrumb",
     "main"
   ]

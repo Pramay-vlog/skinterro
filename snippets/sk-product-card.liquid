@@ -6,6 +6,7 @@
     loading   'lazy' (default) or 'eager'
     badge     optional short label, e.g. the store-wide offer
     show_add  true to show "Add to bag" (adds the first available variant)
+    heading   heading tag for the product name: h2 or h3 (default)
   Ratings come from Judge.me's standard reviews metafields; nothing is shown
   when a product has no reviews.
 {%- endcomment -%}
@@ -13,6 +14,7 @@
   assign v = product.selected_or_first_available_variant
   assign card_sizes = sizes | default: '(min-width: 1100px) 20vw, (min-width: 750px) 33vw, 50vw'
   assign card_loading = loading | default: 'lazy'
+  assign htag = heading | default: 'h3'
   assign rating = product.metafields.reviews.rating.value
   assign rating_count = product.metafields.reviews.rating_count.value | default: 0
 -%}
@@ -25,7 +27,7 @@
   </a>
   <div class="sk-pcard__body">
     {%- if product.type != blank -%}<p class="sk-eyebrow">{{ product.type | capitalize }}</p>{%- endif -%}
-    <h3 class="sk-pcard__title"><a href="{{ product.url }}" class="sk-pcard__link">{{ product.title }}</a></h3>
+    <{{ htag }} class="sk-pcard__title"><a href="{{ product.url }}" class="sk-pcard__link">{{ product.title }}</a></{{ htag }}>
     {%- if rating_count > 0 -%}
       {%- assign pct = rating.rating | times: 20 -%}
       <p class="sk-rating">

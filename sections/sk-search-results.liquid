@@ -1,0 +1,113 @@
+{%- comment -%}
+  Search results page: search box, filter/sort toolbar, products as cards, pages and articles
+  as a simple list, helpful empty state with popular searches and bestsellers.
+{%- endcomment -%}
+<script src="{{ 'sk-facets.js' | asset_url }}" type="module"></script>
+{%- paginate search.results by section.settings.per_page -%}
+{%- liquid
+  assign sid = section.id
+  assign count = search.results_count
+-%}
+<div class="sk">
+<section class="sk-searchpage sk-section sk-section--tight" aria-labelledby="SkSearchTitle-{{ sid }}">
+  <div class="sk-container">
+    <header class="sk-collection__head">
+      <h1 id="SkSearchTitle-{{ sid }}" class="sk-h1">
+        {%- if search.performed -%}{{ 'sk.search_page.title_terms' | t: terms: search.terms | escape }}{%- else -%}{{ 'sk.search_page.title' | t }}{%- endif -%}
+      </h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="sk-searchpage__form">
+        <label for="SkSearchPage-{{ sid }}" class="sk-visually-hidden">{{ 'sk.header.search_label' | t }}</label>
+        <div class="sk-input-group">
+          <input id="SkSearchPage-{{ sid }}" class="sk-input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'sk.header.search_placeholder' | t }}" autocomplete="off">
+          <input type="hidden" name="options[prefix]" value="last">
+          <button type="submit" class="sk-btn">{%- render 'sk-icon', name: 'search', size: 18 -%}<span>{{ 'sk.search_page.submit' | t }}</span></button>
+        </div>
+      </form>
+    </header>
+
+    {%- if search.performed -%}
+      {%- render 'sk-facets', results: search, action: routes.search_url, count: count, terms: search.terms -%}
+      <div id="SkResults-{{ sid }}" class="sk-results" data-sk-results>
+        {%- assign q_enc = search.terms | url_encode -%}{%- assign clear = routes.search_url | append: '?q=' | append: q_enc -%}
+        {%- render 'sk-active-filters', results: search, clear_url: clear -%}
+        {%- if search.results.size > 0 -%}
+          {%- assign products = search.results | where: 'object_type', 'product' -%}
+          {%- assign others = search.results | where: 'object_type', 'page' -%}
+          {%- assign articles = search.results | where: 'object_type', 'article' -%}
+          {%- if products.size > 0 -%}
+            <ul class="sk-grid sk-results__grid" role="list" data-sk-grid style="--cols-mobile: 2; --cols-tablet: 3; --cols-desktop: 4;">
+              {%- for product in products -%}
+                <li>{%- render 'sk-product-card', product: product, show_add: true, loading: 'lazy', heading: 'h2', sizes: '(min-width: 1100px) 24vw, (min-width: 750px) 30vw, 46vw' -%}</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if others.size > 0 or articles.size > 0 -%}
+            <div class="sk-searchpage__other">
+              <h2 class="sk-eyebrow">{{ 'sk.search_page.other' | t }}</h2>
+              <ul class="sk-searchpage__links" role="list">
+                {%- for item in others -%}<li><a href="{{ item.url }}" class="sk-link">{{ item.title | escape }}</a></li>{%- endfor -%}
+                {%- for item in articles -%}<li><a href="{{ item.url }}" class="sk-link">{{ item.title | escape }}</a></li>{%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+          {%- if paginate.next -%}
+            <div class="sk-results__more" data-sk-more>
+              {%- assign shown = paginate.current_offset | plus: search.results.size -%}
+              <p class="sk-small sk-muted">{{ 'sk.collection.showing' | t: shown: shown, total: count }}</p>
+              <a href="{{ paginate.next.url }}" class="sk-btn sk-btn--secondary" data-sk-load-more>{{ 'sk.collection.load_more' | t }}</a>
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          <div class="sk-results__empty sk-panel">
+            <p class="sk-title-ui">{{ 'sk.search_page.empty_title' | t: terms: search.terms | escape }}</p>
+            <p class="sk-small sk-muted">{{ 'sk.search_page.empty_text' | t }}</p>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if search.performed == false or count == 0 -%}
+      {%- assign popular = section.settings.popular | split: ',' -%}
+      {%- if section.settings.popular != blank -%}
+        <div class="sk-searchpage__popular">
+          <h2 class="sk-eyebrow">{{ 'sk.header.popular' | t }}</h2>
+          <ul class="sk-chips__list" role="list">
+            {%- for term in popular limit: 5 -%}
+              {%- assign t = term | strip -%}
+              <li><a class="sk-chip" href="{{ routes.search_url }}?q={{ t | url_encode }}&options%5Bprefix%5D=last">{{ t | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{%- if search.performed == false or count == 0 -%}
+  {%- if section.settings.fallback.products_count > 0 -%}
+    <section class="sk-section sk-section--mist" aria-labelledby="SkSearchMore-{{ sid }}">
+      <div class="sk-container">
+        <header class="sk-sechead"><h2 id="SkSearchMore-{{ sid }}" class="sk-h2">{{ 'sk.search_page.fallback' | t }}</h2></header>
+        <ul class="sk-grid" role="list" style="--cols-mobile: 2; --cols-tablet: 3; --cols-desktop: 4;">
+          {%- for product in section.settings.fallback.products limit: 8 -%}
+            <li>{%- render 'sk-product-card', product: product, show_add: true, sizes: '(min-width: 1100px) 24vw, (min-width: 750px) 30vw, 46vw' -%}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </section>
+  {%- endif -%}
+{%- endif -%}
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Search results",
+  "tag": "div",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Results per page", "min": 8, "max": 24, "step": 4, "default": 12 },
+    { "type": "text", "id": "popular", "label": "Popular searches", "info": "Comma-separated, up to 5.", "default": "Serum, Sunscreen, Face wash, Moisturizer, Toner" },
+    { "type": "collection", "id": "fallback", "label": "Products to show when nothing is found" }
+  ]
+}
+{% endschema %}

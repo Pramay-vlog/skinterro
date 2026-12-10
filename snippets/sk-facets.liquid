@@ -1,0 +1,113 @@
+{%- comment -%}
+  Toolbar (count, Filter button, Sort) plus the filter sheet. Works without JS (plain GET form);
+  assets/sk-facets.js re-renders results in place with the Section Rendering API.
+  Params:
+    results       collection or search object (provides filters, sort_options, sort_by)
+    action        form action URL
+    count         number of results
+    terms         search terms (search only; kept as hidden input)
+{%- endcomment -%}
+{%- liquid
+  assign sid = section.id
+  assign has_filters = false
+  if results.filters.size > 0
+    assign has_filters = true
+  endif
+  assign active_count = 0
+  for f in results.filters
+    if f.type == 'price_range'
+      if f.min_value.value != blank or f.max_value.value != blank
+        assign active_count = active_count | plus: 1
+      endif
+    else
+      assign active_count = active_count | plus: f.active_values.size
+    endif
+  endfor
+  assign sort_by = results.sort_by | default: results.default_sort_by
+-%}
+<form id="SkFacets-{{ sid }}" class="sk-facets" action="{{ action }}" method="get"
+  data-sk-facets data-section="{{ sid }}" data-results="SkResults-{{ sid }}">
+  {%- if terms != blank -%}
+    <input type="hidden" name="q" value="{{ terms | escape }}">
+    <input type="hidden" name="options[prefix]" value="last">
+  {%- endif -%}
+  <div class="sk-facets__bar">
+    <p class="sk-facets__count sk-small sk-muted" id="SkCount-{{ sid }}" data-sk-count>{{ 'sk.collection.count' | t: count: count }}</p>
+    <div class="sk-facets__actions">
+      {%- if has_filters -%}
+        <button type="button" class="sk-btn sk-btn--secondary sk-facets__open" data-sk-dialog-open="SkFilters-{{ sid }}" aria-haspopup="dialog">
+          {%- render 'sk-icon', name: 'filter', size: 18 -%}
+          <span>{{ 'sk.collection.filter' | t }}</span>
+          <span class="sk-facets__badge" data-sk-active-count {% if active_count == 0 %}hidden{% endif %}>{{ active_count }}</span>
+        </button>
+      {%- endif -%}
+      {%- if results.sort_options.size > 0 -%}
+        <div class="sk-facets__sort">
+          <label for="SkSort-{{ sid }}" class="sk-facets__sort-label sk-small">{{ 'sk.collection.sort' | t }}</label>
+          <select id="SkSort-{{ sid }}" name="sort_by" class="sk-select sk-facets__select" data-default="{{ results.default_sort_by | escape }}">
+            {%- for option in results.sort_options -%}
+              <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- endif -%}
+      <noscript><button type="submit" class="sk-btn sk-btn--secondary">{{ 'sk.collection.apply' | t }}</button></noscript>
+    </div>
+  </div>
+
+  {%- if has_filters -%}
+    <dialog id="SkFilters-{{ sid }}" class="sk sk-dialog sk-dialog--sheet" aria-labelledby="SkFiltersTitle-{{ sid }}">
+      <div class="sk-dialog__panel">
+        <div class="sk-dialog__head">
+          <h2 id="SkFiltersTitle-{{ sid }}" class="sk-title-ui">{{ 'sk.collection.filter' | t }}</h2>
+          <button type="button" class="sk-header__icon" data-sk-dialog-close aria-label="{{ 'sk.header.close' | t }}">{%- render 'sk-icon', name: 'close', size: 22 -%}</button>
+        </div>
+        <div class="sk-dialog__body sk-filters" data-sk-facets-body>
+          {%- for filter in results.filters -%}
+            <fieldset class="sk-filters__group">
+              <legend class="sk-eyebrow">{{ filter.label | escape }}</legend>
+              {%- case filter.type -%}
+                {%- when 'price_range' -%}
+                  {%- assign cur = cart.currency.symbol | default: shop.currency -%}
+                  <div class="sk-filters__price">
+                    <div class="sk-field">
+                      <label class="sk-label" for="SkMin-{{ sid }}">{{ 'sk.collection.price_from' | t }} ({{ cur }})</label>
+                      <input id="SkMin-{{ sid }}" class="sk-input" type="number" inputmode="numeric" min="0" max="{{ filter.range_max | divided_by: 100 | ceil }}"
+                        name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}"
+                        placeholder="0" data-sk-price>
+                    </div>
+                    <div class="sk-field">
+                      <label class="sk-label" for="SkMax-{{ sid }}">{{ 'sk.collection.price_to' | t }} ({{ cur }})</label>
+                      <input id="SkMax-{{ sid }}" class="sk-input" type="number" inputmode="numeric" min="0" max="{{ filter.range_max | divided_by: 100 | ceil }}"
+                        name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}"
+                        placeholder="{{ filter.range_max | divided_by: 100 | ceil }}" data-sk-price>
+                    </div>
+                  </div>
+                {%- else -%}
+                  <ul class="sk-filters__list" role="list">
+                    {%- for value in filter.values -%}
+                      {%- assign vid = 'SkF-' | append: sid | append: '-' | append: forloop.parentloop.index | append: '-' | append: forloop.index -%}
+                      <li>
+                        <label class="sk-check{% if value.count == 0 and value.active == false %} is-disabled{% endif %}" for="{{ vid }}">
+                          <input type="checkbox" id="{{ vid }}" name="{{ value.param_name }}" value="{{ value.value }}"
+                            {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                          <span>{{ value.label | escape }}</span>
+                          <span class="sk-check__count sk-small sk-muted">{{ value.count }}</span>
+                        </label>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+              {%- endcase -%}
+            </fieldset>
+          {%- endfor -%}
+        </div>
+        <div class="sk-filters__foot">
+          <a href="{{ action }}{% if terms != blank %}?q={{ terms | url_encode }}{% endif %}" class="sk-btn sk-btn--secondary" data-sk-facet-link>{{ 'sk.collection.clear' | t }}</a>
+          <button type="button" class="sk-btn" data-sk-dialog-close>
+            <span data-sk-show-count>{{ 'sk.collection.show' | t: count: count }}</span>
+          </button>
+        </div>
+      </div>
+    </dialog>
+  {%- endif -%}
+</form>
