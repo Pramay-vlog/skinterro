@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "sk-styleguide",
+      "settings": {
+        "product": "skinterro-facewash-100ml-all-skin-types"
+      }
+    }
+  },
+  "order": ["main"]
+}

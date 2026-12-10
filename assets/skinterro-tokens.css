@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Skinterro "Clinical Calm" — design tokens
+   Source of truth: docs/redesign/02-design-system.md
+   Colour defaults below are overridden at runtime by snippets/sk-head.liquid
+   from Theme settings › Skinterro design (brand blue and navy), so the owner
+   can tweak the brand colour without touching code.
+   Glacier scale derived from the live brand blue #1B93CA (settings_data.json):
+     mist = 7% brand on white, glacier = 22%, glacier-deep = 55%,
+     brand-ink = 62% brand on black (text-safe blue, 7.46:1 on white).
+   Contrast verified (WCAG 2.2): see docs/redesign/design-foundation.md.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: neutrals and brand (70 / 20 / 8 / 2 rule) ---- */
+  --color-white: #FFFFFF;
+  --color-mist: #EFF7FB;
+  --color-glacier: #CDE7F3;
+  --color-glacier-deep: #82C4E2;
+  --color-brand: #1B93CA;          /* icons, illustration, UI only — never text (3.46:1) */
+  --color-brand-ink: #115B7D;      /* blue text, links on light surfaces */
+  --color-navy: #0B1F3A;
+  --color-navy-soft: #1E3A5F;
+  --color-slate: #52627A;
+  --color-line: #E1E8EE;           /* decorative hairlines */
+  --color-line-strong: #74849A;    /* form fields, control borders (3:1+) */
+
+  /* ---- Colour: accents (2% max, never together in one component) ---- */
+  --color-lemon: #F7E88C;
+  --color-lemon-soft: #FDF8D8;
+  --color-orange: #F28C38;         /* fills only; text on it is navy */
+  --color-orange-deep: #B4540F;    /* orange as text or thin line */
+
+  /* ---- Colour: status ---- */
+  --color-success: #2F7D5B;
+  --color-alert: #B3402F;
+
+  /* ---- Semantic roles ---- */
+  --color-bg: var(--color-white);
+  --color-bg-alt: var(--color-mist);
+  --color-text: var(--color-navy);
+  --color-text-muted: var(--color-slate);
+  --color-focus: var(--color-navy);
+  --color-focus-on-dark: var(--color-glacier-deep);
+
+  /* ---- Typography ---- */
+  --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Fluid scale, linear between 390px and 1440px viewports */
+  --text-display: clamp(2.75rem, 1.729rem + 4.19vw, 5.5rem);
+  --text-h1: clamp(2.25rem, 1.693rem + 2.286vw, 3.75rem);
+  --text-h2: clamp(1.75rem, 1.379rem + 1.524vw, 2.75rem);
+  --text-h3: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);
+  --text-body: 1rem;
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  --text-small: 0.875rem;
+  --text-eyebrow: 0.75rem;
+
+  --leading-display: 1.02;
+  --leading-heading: 1.12;
+  --leading-body: 1.6;
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.01em;
+  --tracking-eyebrow: 0.14em;
+  --measure: 62ch;
+
+  /* ---- Spacing (8px base) ---- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 8rem;    /* 128 */
+
+  --section-pad: clamp(4rem, 2.514rem + 6.095vw, 8rem);           /* 64 → 128 */
+  --section-pad-tight: clamp(3rem, 2.257rem + 3.048vw, 5rem);     /* 48 → 80 */
+  --gutter: clamp(1.25rem, 0.6rem + 2.667vw, 3rem);               /* 20 → 48 */
+  --container: 82.5rem;                                            /* 1320 */
+  --container-narrow: 48rem;
+  --grid-gap: clamp(1rem, 0.629rem + 1.524vw, 2rem);
+
+  /* ---- Shape ---- */
+  --radius-control: 2px;   /* buttons, inputs, badges, chips — one rule, everywhere */
+  --radius-card: 4px;
+  --border-hairline: 1px solid var(--color-line);
+  --border-control: 1px solid var(--color-line-strong);
+  --shadow-overlay: 0 16px 48px -12px rgba(11, 31, 58, 0.22);  /* drawers, sticky bars only */
+
+  /* ---- Controls ---- */
+  --tap-min: 2.75rem;      /* 44px */
+  --control-h: 3rem;       /* 48px */
+  --control-h-lg: 3.5rem;  /* 56px primary CTA */
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur: 320ms;
+  --dur-slow: 500ms;
+  --reveal-shift: 12px;
+
+  /* ---- Layers ---- */
+  --z-header: 50;
+  --z-sticky: 60;
+  --z-overlay: 1000;
+  --z-drawer: 1010;
+  --z-toast: 1100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-slow: 0ms;
+    --reveal-shift: 0px;
+  }
+}

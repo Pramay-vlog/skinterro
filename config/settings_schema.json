@@ -29,6 +29,42 @@
     ]
   },
   {
+    "name": "Skinterro design",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand colours"
+      },
+      {
+        "type": "paragraph",
+        "content": "The redesign derives Mist, Glacier and Glacier deep from the brand blue automatically. Keep text and buttons in Navy."
+      },
+      {
+        "type": "color",
+        "id": "sk_brand",
+        "label": "Brand blue (Glacier source)",
+        "default": "#1B93CA"
+      },
+      {
+        "type": "color",
+        "id": "sk_navy",
+        "label": "Navy (text, primary buttons, footer)",
+        "default": "#0B1F3A"
+      },
+      {
+        "type": "header",
+        "content": "Motion"
+      },
+      {
+        "type": "checkbox",
+        "id": "sk_reveal",
+        "label": "Soft reveal on scroll",
+        "info": "Always off for visitors who ask their device for reduced motion.",
+        "default": true
+      }
+    ]
+  },
+  {
     "name": "Layout",
     "settings": [
       {

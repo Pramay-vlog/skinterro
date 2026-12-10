@@ -54,6 +54,7 @@
     <script src="{{ 'vendor.js' | asset_url }}" defer></script>
   {%- endcapture -%}
   {{- head_data | strip_newlines | remove: "  " | remove: "	" -}}
+  {%- render 'sk-head' -%}
   {{ content_for_header }}
 </head>
 {%- capture snowonpage -%}{% if settings.sn-index %}index,{% endif %}{% if settings.sn-product %}product,{% endif %}{% if settings.sn-collection %}collection,{% endif %}{% if settings.sn-blog %}article,blog,{% endif %}{% if settings.sn-cart %}cart,{% endif %}{% if settings.sn-page %}page{% endif %}{%- endcapture -%}

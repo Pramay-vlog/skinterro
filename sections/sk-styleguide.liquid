@@ -1,0 +1,229 @@
+{%- comment -%}
+  Internal style guide for the Skinterro design system (not linked in nav).
+  View: /pages/<any-page>?view=styleguide
+  Customer-invisible tool page, so its demo strings are not localised.
+{%- endcomment -%}
+{%- liquid
+  assign sample = section.settings.product | default: collections.all.products.first
+  assign swatches = 'White:--color-white:Page background, cards|Mist:--color-mist:Alternate section background|Glacier:--color-glacier:Brand panels, selected states|Glacier deep:--color-glacier-deep:Progress track, focus on dark|Brand blue:--color-brand:Icons and illustration only (not text)|Brand ink:--color-brand-ink:Blue text and eyebrows|Navy:--color-navy:Text, primary buttons, footer|Navy soft:--color-navy-soft:Hover, secondary headings|Slate:--color-slate:Secondary text|Line:--color-line:Hairlines|Line strong:--color-line-strong:Form and control borders|Lemon:--color-lemon:Highlighter, Bestseller badge|Lemon soft:--color-lemon-soft:Savings tint panel|Orange:--color-orange:One signal per view (fill)|Orange deep:--color-orange-deep:Orange as text|Success:--color-success:Confirmations|Alert:--color-alert:Errors' | split: '|'
+-%}
+<div class="sk sk-styleguide">
+  <section class="sk-section sk-section--tight">
+    <div class="sk-container sk-stack" style="--stack-gap: var(--space-5);">
+      <p class="sk-eyebrow">Skinterro design system</p>
+      <h1 class="sk-display">Clinical <em>calm</em>, in every <span class="sk-mark">step</span>.</h1>
+      <p class="sk-lead">Tokens, type and components for the redesign. Every colour on this page comes from CSS custom properties; change the brand blue in Theme settings › Skinterro design and the Glacier scale follows.</p>
+    </div>
+  </section>
+
+  {%- comment -%} Colour {%- endcomment -%}
+  <section class="sk-section sk-section--mist sk-section--tight" aria-labelledby="sg-colour">
+    <div class="sk-container sk-stack" style="--stack-gap: var(--space-6);">
+      <h2 id="sg-colour" class="sk-h2">Colour</h2>
+      <ul class="sk-grid" role="list" style="--cols-mobile: 2; --cols-tablet: 3; --cols-desktop: 6;">
+        {%- for sw in swatches -%}
+          {%- assign parts = sw | split: ':' -%}
+          <li class="sk-stack" style="--stack-gap: var(--space-2);">
+            <span class="sg-swatch" style="background: var({{ parts[1] }});" aria-hidden="true"></span>
+            <span class="sk-small" style="font-weight: 600;">{{ parts[0] }}</span>
+            <code class="sk-small sk-muted sg-var" data-var="{{ parts[1] }}">{{ parts[1] }}</code>
+            <span class="sk-small sk-muted">{{ parts[2] }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <p class="sk-small sk-muted">Proportions: about 70% white and mist, 20% navy, 8% glacier, 2% lemon and orange. Lemon and orange never share a component.</p>
+    </div>
+  </section>
+
+  {%- comment -%} Type {%- endcomment -%}
+  <section class="sk-section sk-section--tight" aria-labelledby="sg-type">
+    <div class="sk-container sk-stack" style="--stack-gap: var(--space-6);">
+      <h2 id="sg-type" class="sk-h2">Typography</h2>
+      <div class="sk-stack" style="--stack-gap: var(--space-5);">
+        <div><p class="sk-eyebrow">Display · Instrument Serif</p><p class="sk-display">Skincare, <em>simplified</em>.</p></div>
+        <div><p class="sk-eyebrow">H1</p><p class="sk-h1">Five steps. Visible calm.</p></div>
+        <div><p class="sk-eyebrow">H2</p><p class="sk-h2">Niacinamide 10%, in every step.</p></div>
+        <div><p class="sk-eyebrow">H3</p><p class="sk-h3">Ingredients that matter</p></div>
+        <div><p class="sk-eyebrow">UI title · Hanken Grotesk 600</p><p class="sk-title-ui">Brightening Face Wash</p></div>
+        <div><p class="sk-eyebrow">Lead</p><p class="sk-lead">A gentle daily cleanser that helps remove impurities for a fresh, clean feel.</p></div>
+        <div><p class="sk-eyebrow">Body · 16px / 1.6</p><p class="sk-body">Formulated with Kojic Acid, Niacinamide 10% and Sicilian Blood Orange. Suitable for daily cleansing. Massage onto damp skin, rinse with water, and follow with toner.</p></div>
+        <div><p class="sk-eyebrow">Small</p><p class="sk-small sk-muted">Tax included. Free delivery on every order.</p></div>
+        <div><p class="sk-eyebrow">Price · tabular numerals</p><p class="sk-price sk-title-ui"><span>Rs. 1,199.00</span><span class="sk-price__compare">Rs. 1,499.00</span><span class="sk-price__save">Save Rs. 300</span></p><p class="sk-small sk-muted">Demo numbers for layout only.</p></div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Buttons and links {%- endcomment -%}
+  <section class="sk-section sk-section--mist sk-section--tight" aria-labelledby="sg-buttons">
+    <div class="sk-container sk-stack" style="--stack-gap: var(--space-6);">
+      <h2 id="sg-buttons" class="sk-h2">Buttons and links</h2>
+      <div class="sk-cluster" style="--cluster-gap: var(--space-4);">
+        <button type="button" class="sk-btn sk-btn--lg" data-sg-demo>
+          <span class="sk-btn__label">Add to bag</span>
+          <span class="sk-btn__state sk-btn__state--loading" aria-hidden="true"><span class="sk-spinner"></span></span>
+          <span class="sk-btn__state sk-btn__state--success" aria-hidden="true">
+            <svg class="sk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Added
+          </span>
+        </button>
+        <button type="button" class="sk-btn">Primary</button>
+        <button type="button" class="sk-btn sk-btn--secondary">Secondary</button>
+        <button type="button" class="sk-btn" disabled>Disabled</button>
+        <a href="#sg-buttons" class="sk-link">Text link</a>
+        <a href="#sg-buttons" class="sk-link sk-link--quiet">Quiet link</a>
+        <button type="button" class="sk-btn sk-btn--secondary sk-btn--icon" aria-label="Search">
+          <svg class="sk-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        </button>
+      </div>
+      <p class="sk-small sk-muted">The first button cycles loading → added on click (1.2 s success state). Tab through to see focus rings.</p>
+      <div class="sk-panel sk-panel--navy sk-on-dark sk-cluster" style="--cluster-gap: var(--space-4);">
+        <button type="button" class="sk-btn sk-btn--on-dark">On navy</button>
+        <a href="#sg-buttons" class="sk-link">Link on navy</a>
+        <p class="sk-eyebrow">Eyebrow on navy</p>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Badges, chips, rating, progress {%- endcomment -%}
+  <section class="sk-section sk-section--tight" aria-labelledby="sg-small">
+    <div class="sk-container sk-stack" style="--stack-gap: var(--space-6);">
+      <h2 id="sg-small" class="sk-h2">Badges, chips, rating, progress</h2>
+      <div class="sk-cluster">
+        <span class="sk-badge sk-badge--lemon">Bestseller</span>
+        <span class="sk-badge sk-badge--offer">Buy 1 Get 1</span>
+        <span class="sk-badge sk-badge--glacier">New</span>
+        <span class="sk-badge">Sold out</span>
+      </div>
+      <div class="sk-cluster">
+        <span class="sk-chip sk-chip--glacier">Kojic Acid</span>
+        <span class="sk-chip sk-chip--glacier">Niacinamide 10%</span>
+        <span class="sk-chip sk-chip--glacier">Sicilian Blood Orange</span>
+      </div>
+      <p class="sk-rating"><span class="sk-stars" style="--pct: 96%;" role="img" aria-label="Rated 4.8 out of 5"></span><span class="sk-num">4.8 · 29 reviews</span> <span class="sk-small">(demo values)</span></p>
+      <div class="sk-stack" style="--stack-gap: var(--space-2); max-width: 26rem;">
+        <p class="sk-small">You're <strong class="sk-num">Rs. 150</strong> away from free delivery <span class="sk-muted">(demo)</span></p>
+        <div class="sk-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-label="Progress to free delivery"><span style="--value: 62%;"></span></div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Forms {%- endcomment -%}
+  <section class="sk-section sk-section--mist sk-section--tight" aria-labelledby="sg-forms">
+    <div class="sk-container sk-stack" style="--stack-gap: var(--space-6);">
+      <h2 id="sg-forms" class="sk-h2">Forms</h2>
+      <div class="sk-grid" style="--cols-mobile: 1; --cols-desktop: 3;">
+        <div class="sk-field">
+          <label class="sk-label" for="sg-pin">Delivery pincode</label>
+          <div class="sk-input-group">
+            <input class="sk-input" id="sg-pin" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit pincode" aria-describedby="sg-pin-hint">
+            <button type="button" class="sk-btn">Check</button>
+          </div>
+          <p class="sk-field__hint" id="sg-pin-hint">Demo field: not connected yet.</p>
+        </div>
+        <div class="sk-field">
+          <label class="sk-label" for="sg-email">Email</label>
+          <input class="sk-input" id="sg-email" type="email" autocomplete="email" aria-invalid="true" aria-describedby="sg-email-err" value="name@">
+          <p class="sk-field__error" id="sg-email-err">Enter a valid email address.</p>
+        </div>
+        <div class="sk-field">
+          <span class="sk-label" id="sg-qty-label">Quantity</span>
+          <div class="sk-qty" role="group" aria-labelledby="sg-qty-label">
+            <button type="button" aria-label="Decrease quantity" disabled><svg class="sk-icon" viewBox="0 0 24 24" style="--icon: 1rem;" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <input type="number" value="1" min="1" aria-label="Quantity" inputmode="numeric">
+            <button type="button" aria-label="Increase quantity"><svg class="sk-icon" viewBox="0 0 24 24" style="--icon: 1rem;" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Card, accordion, panel {%- endcomment -%}
+  <section class="sk-section sk-section--tight" aria-labelledby="sg-cards">
+    <div class="sk-container sk-stack" style="--stack-gap: var(--space-6);">
+      <h2 id="sg-cards" class="sk-h2">Card, accordion, panels</h2>
+      <div class="sk-grid" style="--cols-mobile: 2; --cols-tablet: 3; --cols-desktop: 4;">
+        {%- if sample != blank -%}
+          <article class="sk-card" data-sk-reveal>
+            <a href="{{ sample.url }}" class="sk-media sk-media--contain" aria-hidden="true" tabindex="-1">
+              {%- if sample.featured_media -%}
+                {{ sample.featured_media | image_url: width: 900 | image_tag: widths: '300,450,600,900', sizes: '(min-width: 1100px) 25vw, (min-width: 750px) 33vw, 50vw', loading: 'lazy', alt: '' }}
+              {%- endif -%}
+            </a>
+            <div class="sk-stack" style="--stack-gap: var(--space-1);">
+              <p class="sk-eyebrow">{{ sample.type }}</p>
+              <h3 class="sk-title-ui"><a href="{{ sample.url }}" class="sk-link sk-link--quiet">{{ sample.title }}</a></h3>
+              <p class="sk-price sk-small">{{ sample.price | money }}</p>
+            </div>
+          </article>
+        {%- endif -%}
+        {%- for i in (1..2) -%}
+          <div class="sk-card" aria-hidden="true">
+            <div class="sk-media sk-skeleton"></div>
+            <div class="sk-skeleton" style="height: 0.75rem; width: 40%;"></div>
+            <div class="sk-skeleton" style="height: 1rem; width: 85%;"></div>
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="sk-grid" style="--cols-mobile: 1; --cols-desktop: 2;">
+        <div class="sk-accordion">
+          <details open><summary>How to use</summary><div class="sk-accordion__body sk-rte"><p>Accordion body uses the muted text colour and a hairline between items.</p></div></details>
+          <details><summary>Key ingredients</summary><div class="sk-accordion__body"><p>Content from product metafields in Phase 6.</p></div></details>
+          <details><summary>Shipping and returns</summary><div class="sk-accordion__body"><p>Policy text from Admin.</p></div></details>
+        </div>
+        <div class="sk-stack">
+          <div class="sk-panel"><p class="sk-title-ui">Mist panel</p><p class="sk-small sk-muted">Routine and ingredient surfaces.</p></div>
+          <div class="sk-panel sk-panel--lemon"><p class="sk-title-ui">Lemon-soft panel</p><p class="sk-small sk-muted">Savings and bundle highlight only.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Spacing {%- endcomment -%}
+  <section class="sk-section sk-section--mist sk-section--tight" aria-labelledby="sg-space">
+    <div class="sk-container sk-stack" style="--stack-gap: var(--space-5);">
+      <h2 id="sg-space" class="sk-h2">Spacing</h2>
+      <ul class="sk-stack" role="list" style="--stack-gap: var(--space-2);">
+        {%- for n in (1..10) -%}
+          <li class="sk-cluster"><code class="sk-small sk-muted" style="width: 6.5rem;">--space-{{ n }}</code><span class="sg-bar" style="width: var(--space-{{ n }});"></span></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+</div>
+
+<style>
+  .sk-styleguide li > span, .sk-styleguide li > code { display: block; }
+  .sk-styleguide .sg-swatch { display: block; aspect-ratio: 3 / 2; border-radius: var(--radius-card); border: var(--border-hairline); }
+  .sk-styleguide .sg-bar { display: block; height: 0.75rem; background: var(--color-glacier-deep); border-radius: var(--radius-control); }
+  .sk-styleguide code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+<script type="module">
+  document.querySelectorAll('.sk-styleguide [data-sg-demo]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const done = window.Skinterro && window.Skinterro.setBusy ? window.Skinterro.setBusy(btn) : null;
+      if (done) window.setTimeout(() => done('success'), 900);
+    });
+  });
+  document.querySelectorAll('.sk-styleguide .sg-var').forEach((el) => {
+    const value = getComputedStyle(document.documentElement).getPropertyValue(el.dataset.var).trim();
+    if (value) el.textContent = el.dataset.var + ' · ' + value.toUpperCase();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Style guide",
+  "class": "sk-section-wrap",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Internal reference for the Skinterro design system. Not linked in navigation."
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Sample product for the card"
+    }
+  ],
+  "presets": [{ "name": "Style guide" }]
+}
+{% endschema %}
