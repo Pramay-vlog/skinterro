@@ -1,0 +1,14 @@
+{%- comment -%} Builds a srcset. Capped at 2000px so phones and laptops never download the original upload. {%- endcomment -%}
+{%- if image != blank -%}
+	{%- if sizes == blank -%}{% assign sizes = '375,540,780,1080,1296,1512,2000' %}{%- endif -%}
+	{%- assign imgsizes = sizes | remove: " " | split: ',' -%}
+	{%- assign maxw = image.width | at_most: 2000 -%}
+	{%- capture srcs -%}
+		{%- for size in imgsizes -%}
+			{%- assign lsize = size | plus: 0 -%}
+			{%- if lsize < maxw -%}{{ image | image_url: width: lsize }} {{ lsize }}w,{%- endif -%}
+		{%- endfor -%}
+		{{- image | image_url: width: maxw }} {{ maxw }}w
+	{%- endcapture -%}
+	{{- srcs | strip -}}
+{%- endif -%}

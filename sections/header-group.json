@@ -1,0 +1,479 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header Group",
+  "sections": {
+    "scroling_text_H3fmFn": {
+      "type": "scroling-text",
+      "blocks": {
+        "text_LLaKcE": {
+          "type": "text",
+          "settings": {
+            "icon": "none",
+            "rounded": "round-sm",
+            "text": "GLOW WITH CONFIDENCE EVERY DAY",
+            "outline": false
+          }
+        },
+        "text_nyJmeP": {
+          "type": "text",
+          "settings": {
+            "icon": "none",
+            "rounded": "round-sm",
+            "text": "SUITABLE FOR ALL SKIN TYPES",
+            "outline": false
+          }
+        },
+        "text_K6UaHK": {
+          "type": "text",
+          "settings": {
+            "icon": "none",
+            "rounded": "round-sm",
+            "text": "HEALTHY SKIN STARTS WITH SKINTERRO",
+            "outline": false
+          }
+        },
+        "text_mXDjr9": {
+          "type": "text",
+          "settings": {
+            "icon": "none",
+            "rounded": "round-sm",
+            "text": "PREMIUM SKINCARE ESSENTIALS FOR EVERYDAY CARE",
+            "outline": false
+          }
+        },
+        "text_prepaid5a": {
+          "type": "text",
+          "settings": {
+            "icon": "none",
+            "rounded": "round-sm",
+            "text": "BUY 1 GET 1 FREE • CASH ON DELIVERY AVAILABLE",
+            "outline": false
+          }
+        },
+        "text_prepaid5b": {
+          "type": "text",
+          "settings": {
+            "icon": "none",
+            "rounded": "round-sm",
+            "text": "CASH ON DELIVERY AVAILABLE • 5% OFF PREPAID WITH CODE PREPAID5 (NOT WITH B1G1)",
+            "outline": false
+          }
+        }
+      },
+      "block_order": [
+        "text_prepaid5a",
+        "text_LLaKcE",
+        "text_nyJmeP",
+        "text_prepaid5b",
+        "text_K6UaHK",
+        "text_mXDjr9"
+      ],
+      "name": "Scrolling content",
+      "settings": {
+        "ff": "ft3",
+        "fs": 12,
+        "fsm": 11,
+        "fw": "400",
+        "cl": "#ffffff",
+        "space": 35,
+        "icon": "sparkle",
+        "icns": 12,
+        "icon-size": 35,
+        "icon-sizem": 35,
+        "speed": 30,
+        "speedm": 30,
+        "fullwidth": true,
+        "npd": true,
+        "addbg": true,
+        "bg": "#1b93ca",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 12,
+        "ssb": 12,
+        "sstm": 10,
+        "ssbm": 10
+      }
+    },
+    "scroling_text_NENTJX": {
+      "type": "scroling-text",
+      "blocks": {
+        "text_y4VnLH": {
+          "type": "text",
+          "settings": {
+            "icon": "none",
+            "rounded": "round-sm",
+            "text": "BUY 1 GET 1 FREE • CASH ON DELIVERY AVAILABLE",
+            "outline": false
+          }
+        },
+        "text_LjnxDT": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "icon": "none",
+            "rounded": "round-sm",
+            "text": "SUITABLE FOR ALL SKIN TYPES",
+            "outline": false
+          }
+        },
+        "text_WtAxHw": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "icon": "none",
+            "rounded": "round-sm",
+            "text": "HEALTHY SKIN STARTS WITH SKINTERRO",
+            "outline": false
+          }
+        },
+        "text_DECxBM": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "icon": "none",
+            "rounded": "round-sm",
+            "text": "PREMIUM SKINCARE ESSENTIALS FOR EVERYDAY CARE",
+            "outline": false
+          }
+        }
+      },
+      "block_order": [
+        "text_y4VnLH",
+        "text_LjnxDT",
+        "text_WtAxHw",
+        "text_DECxBM"
+      ],
+      "disabled": true,
+      "name": "Scrolling content",
+      "settings": {
+        "ff": "ft3",
+        "fs": 12,
+        "fsm": 11,
+        "fw": "400",
+        "cl": "#ffffff",
+        "space": 35,
+        "icon": "sparkle",
+        "icns": 12,
+        "icon-size": 35,
+        "icon-sizem": 35,
+        "speed": 30,
+        "speedm": 30,
+        "fullwidth": true,
+        "npd": true,
+        "addbg": true,
+        "bg": "#1b93ca",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 12,
+        "ssb": 12,
+        "sstm": 10,
+        "ssbm": 10
+      }
+    },
+    "promotion_bar_UEidbw": {
+      "type": "offer-bar",
+      "blocks": {
+        "bar_Mee3Bn": {
+          "type": "bar",
+          "settings": {
+            "title": "3 DAYS FREE TRIAL THEN ENJOY 3 MONTHS OF SHOPIFY FOR $1/MONTH",
+            "date": "06/20/2026",
+            "btn_txt": "Shop Now",
+            "link": "https://shopify.pxf.io/qn6kKy",
+            "new_tab": true,
+            "hdbtn": true
+          }
+        }
+      },
+      "block_order": [
+        "bar_Mee3Bn"
+      ],
+      "disabled": true,
+      "name": "Promotion bar",
+      "settings": {
+        "fontFm": "ft1",
+        "fts": 12,
+        "ftsm": 12,
+        "fw": "500",
+        "lh": 1.4,
+        "cl": "#ffffff",
+        "clhl": "#ffde00",
+        "cnt_txt": "#e74646",
+        "btn-style": "btn1",
+        "btn-size": "btn-md",
+        "fade": true,
+        "autoplay": false,
+        "speed": 5,
+        "arrow": true,
+        "arrowm": false,
+        "arr_show": "hover",
+        "fullwidth": false,
+        "addbg": true,
+        "bg": "#746661",
+        "bgg": "",
+        "overlay": "#3d4246",
+        "hidem": false,
+        "hided": false,
+        "sst": 12,
+        "ssb": 12,
+        "sstm": 10,
+        "ssbm": 10
+      }
+    },
+    "header_menu_inline_Ned4rC": {
+      "type": "header-menu-inline",
+      "blocks": {
+        "slink_PfAndA": {
+          "type": "slink",
+          "settings": {
+            "title": "Home",
+            "url": "/"
+          }
+        },
+        "m1_gGLBGr": {
+          "type": "m1",
+          "disabled": true,
+          "settings": {
+            "title": "Home",
+            "url": "/",
+            "menu": "",
+            "mcol": 4,
+            "callPos": "bottom",
+            "colWd": 65,
+            "icol": 1,
+            "iTtl1": "",
+            "imgurl1": "shopify://collections/women",
+            "new_tab": false,
+            "iTtl2": "",
+            "imgurl2": "",
+            "new_tab2": false,
+            "iTtl3": "",
+            "imgurl3": "",
+            "new_tab3": false,
+            "iTtl4": "",
+            "imgurl4": "",
+            "new_tab4": false,
+            "icnbr": 0,
+            "overlay_lbl": true,
+            "ttcl": "#000000",
+            "ttbg": "#ffffff",
+            "ttfs": 13,
+            "ttfw": "600",
+            "ttla": "tc",
+            "cwd": true,
+            "bxwd": "800",
+            "mmal": "left",
+            "bxsz": true
+          }
+        },
+        "m1_GUpQcM": {
+          "type": "m1",
+          "disabled": true,
+          "settings": {
+            "title": "Shop",
+            "url": "shopify://collections",
+            "menu": "quick-shop",
+            "mcol": 5,
+            "callPos": "right",
+            "colWd": 24,
+            "icol": 1,
+            "iTtl1": "FLAT 50% OFF",
+            "imgurl1": "shopify://collections/women",
+            "new_tab": false,
+            "iTtl2": "",
+            "imgurl2": "",
+            "new_tab2": false,
+            "iTtl3": "",
+            "imgurl3": "",
+            "new_tab3": false,
+            "iTtl4": "",
+            "imgurl4": "",
+            "new_tab4": false,
+            "icnbr": 13,
+            "overlay_lbl": true,
+            "ttcl": "#111111",
+            "ttbg": "#ffffff",
+            "ttfs": 13,
+            "ttfw": "600",
+            "ttla": "tc",
+            "cwd": false,
+            "bxwd": "600",
+            "mmal": "center",
+            "bxsz": true
+          }
+        },
+        "m1_jma8EQ": {
+          "type": "m1",
+          "disabled": true,
+          "settings": {
+            "title": "Features",
+            "url": "",
+            "menu": "",
+            "mcol": 5,
+            "callPos": "right",
+            "colWd": 30,
+            "icol": 2,
+            "iTtl1": "",
+            "imgurl1": "",
+            "new_tab": false,
+            "iTtl2": "",
+            "imgurl2": "",
+            "new_tab2": false,
+            "iTtl3": "",
+            "imgurl3": "",
+            "new_tab3": false,
+            "iTtl4": "",
+            "imgurl4": "",
+            "new_tab4": false,
+            "icnbr": 0,
+            "overlay_lbl": false,
+            "ttcl": "#111111",
+            "ttbg": "#ffffff",
+            "ttfs": 13,
+            "ttfw": "600",
+            "ttla": "tc",
+            "cwd": false,
+            "bxwd": "600",
+            "mmal": "center",
+            "bxsz": true
+          }
+        },
+        "m4_66KeCX": {
+          "type": "m4",
+          "disabled": true,
+          "settings": {
+            "title": "New In [label2]",
+            "url": "",
+            "menu": "",
+            "icn": false,
+            "icn1": false,
+            "icnsz": 36,
+            "icnbr": 100,
+            "fs": 13,
+            "sicnsz": 30,
+            "sicnbr": 100,
+            "sfs": 13,
+            "tps": "1",
+            "mcol": 2,
+            "showpr": true,
+            "grid": 2,
+            "prlimit": 6,
+            "prColwd": 50,
+            "cwd": false,
+            "bxwd": "600",
+            "mmal": "center",
+            "bxsz": true
+          }
+        },
+        "dd_jtVTzT": {
+          "type": "dd",
+          "settings": {
+            "title": "Shop",
+            "url": "shopify://collections",
+            "menu": "quick-shop"
+          }
+        },
+        "dd_89tFn7": {
+          "type": "dd",
+          "settings": {
+            "title": "Policies",
+            "url": "",
+            "menu": "policies"
+          }
+        },
+        "slink_6gtEe9": {
+          "type": "slink",
+          "settings": {
+            "title": "About Us",
+            "url": "shopify://pages/about-us"
+          }
+        },
+        "slink_ykia3d": {
+          "type": "slink",
+          "settings": {
+            "title": "Contact Us",
+            "url": "shopify://pages/contact"
+          }
+        },
+        "slink_playglow": {
+          "type": "slink",
+          "settings": {
+            "title": "Play & Glow",
+            "url": "shopify://pages/glow-catch"
+          }
+        }
+      },
+      "block_order": [
+        "slink_PfAndA",
+        "m1_gGLBGr",
+        "m1_GUpQcM",
+        "m1_jma8EQ",
+        "m4_66KeCX",
+        "dd_jtVTzT",
+        "slink_playglow",
+        "dd_89tFn7",
+        "slink_6gtEe9",
+        "slink_ykia3d"
+      ],
+      "settings": {
+        "ht": 70,
+        "hdrStyle": "5",
+        "logo": "shopify://shop_images/Skinterro.png",
+        "logowd": 120,
+        "icntyp": "1",
+        "icon": 16,
+        "fs": 11,
+        "cl": "#333333",
+        "clh": "#1b93ca",
+        "gap": 30,
+        "sticky_type": "top",
+        "sticky_shadow": true,
+        "thcl": "#111111",
+        "trhead": false,
+        "trheadcl": false,
+        "trheadbg": false,
+        "trheadar": false,
+        "htm": 50,
+        "logowdm": 100,
+        "cntlogo": true,
+        "spnav": false,
+        "mbmenu": "",
+        "catnav": false,
+        "catmenu": "quick-shop",
+        "sicnm": true,
+        "icnm": 40,
+        "icnrad": 30,
+        "help": "",
+        "fullwidth": true,
+        "bg": "#ffffff",
+        "bgg": "",
+        "bgrepeat": "no-repeat",
+        "bgposition": "center_center",
+        "bgsize": "auto",
+        "hdrbd": false,
+        "hdrbd_cl": "#eeeeee"
+      }
+    }
+  },
+  "order": [
+    "scroling_text_H3fmFn",
+    "scroling_text_NENTJX",
+    "promotion_bar_UEidbw",
+    "header_menu_inline_Ned4rC"
+  ]
+}

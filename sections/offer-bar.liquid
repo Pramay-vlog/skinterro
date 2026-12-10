@@ -1,0 +1,413 @@
+{%- capture promotion_bar -%}
+{%- assign section_st = section.settings -%}
+{%- if section_st.arr_show == 'forever' -%}
+<style>.arrow-bare .swiper-arrows { opacity:0.7;}</style>  
+{%- endif -%}
+<div id="{{ section.id }}" class="section-cover {% render 'sec-settings', section_st:section_st, class: true %}" style="{% render 'sec-settings', section_st:section_st, styles: true %}" {% render 'sec-settings', section_st:section_st, bgimage: true %}>
+  <div id="{{ section.id }}" class="{% if section_st.fullwidth %}fw-section{% else %}page-width{% endif %} arrow-bare zi1 pr" style="--fs:{{ section_st.fts }}px;--fs_dot:{{ section_st.fts | minus : 1 }}px;--fsl:{{ section_st.fts }}px;--fsm:{{ section_st.ftsm }}px;--lh:{{ section_st.lh }};--fw:{{ section_st.fw }};--mwidth:22px;--cl:{{ section_st.cl }};--clhl:{{ section_st.clhl }};">
+	
+  	{% if section.blocks.size > 1 %}
+        <slide-section class="flslieds swiper" data-swiper='{ "slidesPerView":"1", "loop":true, {% if section_st.autoplay %}"autoplay":{ "delay":"{{ section_st.speed | times: 1000 }}" },{% endif %}{% if section_st.fade %}"effect":"fade",{% endif %} "navigation":{ "nextEl":".swn{{ section.id }}","prevEl":".swp{{ section.id }}" }}'>
+        <div class="swiper-wrapper f-aic">
+    {% endif %}
+	
+	{% for block in section.blocks limit: section.blocks.size %}
+        {% assign block_st = block.settings %}
+      	<div class="swiper-slide w-100 fckSl" id="{{ block.id }}" {{ block.shopify_attributes }}>
+      	{% capture countdown %}
+      		{% if block_st.title contains '[countdown]' %}
+         		<countdown-time class="adth-timer fl f-aic text-upper" style="--cl:{{ section_st.cnt_txt }};" data-date="{{ block_st.date }}" data-complete="false">
+                    <span><span class="tm days">00</span> {{ 'date_formats.days_short' | t }} <span class="colon">:</span></span>
+                    <span><span class="tm hours">00</span> {{ 'date_formats.hours_short' | t }} <span class="colon">:</span></span>
+                    <span><span class="tm minutes">00</span> {{ 'date_formats.minuts_short' | t }} <span class="colon">:</span></span>
+                    <span><span class="seconds">00</span> {{ 'date_formats.seconds_short' | t }}</span>
+                </countdown-time>
+      		{% endif %}
+      	{% endcapture %}
+
+      	{% capture button %}
+      		{% if block_st.title contains '[button]' and block_st.btn_txt != blank -%}
+          		<span class="pr btn {{ section_st.btn-style }} {{ section_st.btn-size }}{% if block_st.hdbtn %} hide-sm{% endif %} mt10 mt0-md">{{ block_st.btn_txt }}</span>        
+      		{% endif %}
+      	{% endcapture %}
+
+      	{% if block_st.title != blank %}
+			   <a {% if block_st.link != blank %}href="{{ block_st.link }}" {% if block_st.new_tab %} target="_blank"{% endif%}{% else %}role="link" aria-disabled="true"{% endif %} class="offer-text reg-text fl f-jcc f-aic {{ section_st.fontFm }} tc" style="--gap:20px;--gapm:10px">
+        		{{ block_st.title | replace:"[countdown]", countdown | replace:"[button]", button }}
+      		</a>
+      	{% endif %}
+      	</div>
+	{% endfor %}	
+  	{% if section.blocks.size > 1 %}
+        </div>
+        {% render 'swiper-navigation', id:section.id, section_st:section_st %}
+        </slide-section>
+    {% endif %}
+    </div>
+</div>
+{%- endcapture -%}
+{{- promotion_bar | strip_newlines | remove: '  ' | remove: '	' -}}
+{% schema %}
+{
+  "name": "Offer Bar",
+  "disabled_on": {
+    "groups": ["custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Text appearance"
+    },
+    {
+      "type": "select",
+      "id": "fontFm",
+      "label": "Font family",
+      "default": "ft1",
+      "options": [
+        { "value": "ft1", "label": "Font 1" },
+        { "value": "ft2", "label": "Font 2" },
+        { "value": "ft3", "label": "Font 3" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "fts",
+      "label": "Font size",
+      "default": 16,
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "ftsm",
+      "label": "Font size (mobile)",
+      "default": 13,
+      "min": 10,
+      "max": 50,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "fw",
+      "label": "Font weight",
+      "default": "600",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "lh",
+      "label": "Line height",
+      "default": 1.0,
+      "min": 1.0,
+      "max": 2.0,
+      "step": 0.1
+    },
+    {
+      "type": "color",
+      "id": "cl",
+      "label": "Text color",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "clhl",
+      "label": "Highlight text",
+      "default": "#ffde00"
+    },
+    {
+      "type": "color",
+      "id": "cnt_txt",
+      "label": "Countdown text",
+      "default": "#e74646"
+    },
+    {
+      "type": "select",
+      "id": "btn-style",
+      "label": "Button design",
+      "default": "btn1",
+      "options": [
+        {
+          "label": "Button 1",
+          "value": "btn1"
+        },
+        {
+          "label": "Button 2",
+          "value": "btn2"
+        },
+        {
+          "label": "Button 3",
+          "value": "btn3"
+        },
+        {
+          "label": "Outline Button 1",
+          "value": "btn4"
+        },
+        {
+          "label": "Outline Button 2",
+          "value": "btn5"
+        },       
+        {
+          "label": "Link",
+          "value": "btn-link"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "btn-size",
+      "label": "Buttons size",
+      "default": "btn-md",
+      "options": [
+        {
+          "label": "Small",
+          "value": "btn-sm"
+        },
+        {
+          "label": "Medium",
+          "value": "btn-md"
+        },
+        {
+          "label": "Large",
+          "value": "btn-lg"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Slider settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "fade",
+      "label": "Slide fade effect",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-rotate slide",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Change slide every",
+      "default": 5,
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "unit": "Sec",
+      "visible_if": "{{ section.settings.autoplay }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "arrow",
+      "label": "Show arrows (desktop)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "arrowm",
+      "label": "Show arrows (mobile)",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "arr_show",
+      "label": "Arrows visibility",
+      "default": "hover",
+      "options": [
+        {
+          "value": "hover",
+          "label": "Show on hover"
+        },
+        {
+          "value": "forever",
+          "label": "Always show"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "fullwidth",
+      "label": "Fullwidth?",
+      "default": false
+    }, 
+    {
+      "type": "checkbox",
+      "id": "addbg",
+      "label": "Add background?",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#111",
+      "visible_if": "{{ section.settings.addbg }}"
+    },
+    {
+      "type": "color_background",
+      "id": "bgg",
+      "label": "Gradient background",
+      "visible_if": "{{ section.settings.addbg }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg-image",
+      "label": "Background image",
+      "visible_if": "{{ section.settings.addbg }}"
+    },
+    {
+      "type": "color",
+      "id": "overlay",
+      "label": "Image overlay",
+      "alpha": true,
+      "visible_if": "{{ section.settings.addbg and section.settings.bg-image != blank }}"
+    },  
+    {
+      "type": "checkbox",
+      "id": "hidem",
+      "label": "Hide on mobile?",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hided",
+      "label": "Hide on desktop?",
+      "default": false
+    },
+     {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "sst",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "Top padding",
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "ssb",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "Bottom padding",
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "sstm",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "Top padding (mobile)",
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "ssbm",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "Bottom padding (mobile)",
+      "unit": "px",
+      "default": 10
+    }  
+  ],
+  "blocks": [
+    {
+      "type": "bar",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Text",
+          "default": "UP TO 80% OFF ON THE ENTIRE STORE! hurry up!",
+          "info": "Use shortcode [countdown] to show Countdown, [button] to show button and <span class=\"hl\">text</span> for text highlight "
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "End date",
+          "info": "Format: yyyy-mm-dd hh:mm:ss",
+          "default": "06\/20\/2026"
+        },
+        {
+          "type": "text",
+          "id": "btn_txt",
+          "label": "Button text",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button link"
+        },
+        {
+          "type": "checkbox",
+          "id": "new_tab",
+          "label": "Open in new tab??",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "hdbtn",
+          "label": "Hide button on mobile?",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Offer bar",
+      "category": "Text",
+      "blocks": [
+        {
+          "type": "bar"
+        },
+        {
+          "type": "bar"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

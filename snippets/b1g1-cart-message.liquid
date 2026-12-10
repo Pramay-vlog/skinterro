@@ -1,0 +1,61 @@
+{%- comment -%}
+  Buy 1 Get 1 cart message. Settings: Theme settings > B1G1 cart message.
+  Odd number of offer units -> nudge to add one more (it will be free).
+  Discount applied and nothing left to pair -> confirmation with amount saved.
+{%- endcomment -%}
+{%- if settings.b1g1_enable and cart.item_count > 0 -%}
+  {%- liquid
+    assign b1g1_units = 0
+    assign b1g1_saved = 0
+    assign b1g1_handles = settings.b1g1_products | map: 'handle'
+    for item in cart.items
+      if b1g1_handles contains item.product.handle
+        assign b1g1_counts = true
+        if settings.b1g1_single_only
+          assign b1g1_first_id = item.product.variants.first.id
+          if item.variant.id != b1g1_first_id
+            assign b1g1_counts = false
+          endif
+        endif
+        if b1g1_counts
+          assign b1g1_units = b1g1_units | plus: item.quantity
+        endif
+      endif
+      for allocation in item.line_level_discount_allocations
+        if allocation.discount_application.title == settings.b1g1_discount_title
+          assign b1g1_saved = b1g1_saved | plus: allocation.amount
+        endif
+      endfor
+    endfor
+    assign b1g1_odd = b1g1_units | modulo: 2
+    assign b1g1_saved_money = b1g1_saved | money
+  -%}
+  {%- if b1g1_odd == 1 or b1g1_saved > 0 -%}
+    <style>
+      .b1g1-msg{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.35}
+      .b1g1-msg--nudge{background:#eaf6fd;border:1.5px dashed #1b92cf;color:#0d3b57}
+      .b1g1-msg--done{background:#eaf8ef;border:1.5px solid #3aa364;color:#17532f}
+      .b1g1-msg__icon{font-size:22px;line-height:1;flex:0 0 auto}
+      .b1g1-msg__text{display:flex;flex-direction:column;gap:2px;flex:1 1 auto}
+      .b1g1-msg__text strong{font-weight:700;font-size:15px}
+      .b1g1-msg__link{flex:0 0 auto;padding:7px 12px;border-radius:30px;background:#1b92cf;color:#fff !important;font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap}
+    </style>
+    {%- if b1g1_odd == 1 -%}
+      <div class="b1g1-msg b1g1-msg--nudge" role="status">
+        <span class="b1g1-msg__icon" aria-hidden="true">🎁</span>
+        <div class="b1g1-msg__text">
+          <strong>{{ settings.b1g1_nudge }}</strong>
+          {%- if settings.b1g1_nudge_sub != blank -%}<span>{{ settings.b1g1_nudge_sub }}</span>{%- endif -%}
+        </div>
+        {%- if settings.b1g1_link != blank and settings.b1g1_link_text != blank -%}
+          <a href="{{ settings.b1g1_link }}" class="b1g1-msg__link">{{ settings.b1g1_link_text }}</a>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <div class="b1g1-msg b1g1-msg--done" role="status">
+        <span class="b1g1-msg__icon" aria-hidden="true">🎉</span>
+        <div class="b1g1-msg__text"><strong>{{ settings.b1g1_success | replace: '[amount]', b1g1_saved_money }}</strong></div>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

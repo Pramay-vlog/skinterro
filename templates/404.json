@@ -1,0 +1,269 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "disabled": true,
+      "settings": {}
+    },
+    "1631963288f1d4f5e2": {
+      "type": "richtext",
+      "blocks": {
+        "image_HQQNAC": {
+          "type": "image",
+          "name": "Image",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-06-22_at_10.21.05_AM.jpg",
+            "hide_mb": false,
+            "url": "",
+            "newtab": false,
+            "width": "fill",
+            "ct_width": "500px",
+            "widthm": "custom",
+            "ct_widthm": "200px",
+            "isbg": true,
+            "bdr": "solid",
+            "brd_sz": 1,
+            "bdr-cl": "#1B93CA",
+            "rounded": "round-md",
+            "ispd": true,
+            "pd": 10,
+            "pdm": 10,
+            "mb": 30,
+            "mbm": 20
+          },
+          "blocks": {}
+        },
+        "heading_VdNfbY": {
+          "type": "heading",
+          "name": "Heading",
+          "settings": {
+            "text": "Page Not Found",
+            "htag": "h2",
+            "hide_mb": false,
+            "cl": "#000000",
+            "preset": "h2",
+            "fs": 20,
+            "fsm": 18,
+            "ff": "ft2",
+            "fw": "700",
+            "text-upper": false,
+            "lh": 1.2,
+            "ls": 0,
+            "isbg": false,
+            "bg": "#ffffff",
+            "bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "ispd": false,
+            "pd-lr": 20,
+            "pd-tb": 5,
+            "pd-lrm": 15,
+            "pd-tbm": 5,
+            "mb": 20,
+            "mbm": 20
+          },
+          "blocks": {}
+        },
+        "text_V6TdcJ": {
+          "type": "text",
+          "name": "Text",
+          "settings": {
+            "text": "<p>The page you requested does not exist</p>",
+            "hide_br": false,
+            "hide_mb": false,
+            "cl": "",
+            "preset": "default",
+            "fs": 14,
+            "fsm": 13,
+            "ff": "ft1",
+            "fw": "400",
+            "lh": 1.6,
+            "tac": false,
+            "mb": 30,
+            "mbm": 20
+          },
+          "blocks": {}
+        },
+        "5c697a1d-1760-4f5e-81ec-43899b8b727c": {
+          "type": "button",
+          "settings": {
+            "text": "Continue Shopping",
+            "url": "/",
+            "newtab": false,
+            "btn-style": "btn1",
+            "btn-size": "btn-md",
+            "hide_desk": false,
+            "hide_mb": false,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "image_HQQNAC",
+        "heading_VdNfbY",
+        "text_V6TdcJ",
+        "5c697a1d-1760-4f5e-81ec-43899b8b727c"
+      ],
+      "settings": {
+        "maxwd": 600,
+        "align": "center",
+        "alignm": "center",
+        "fullwidth": false,
+        "addbg": false,
+        "bg": "#fafafa",
+        "bgg": "",
+        "overlay": "#000000",
+        "hidem": false,
+        "hided": false,
+        "sst": 50,
+        "ssb": 50,
+        "sstm": 40,
+        "ssbm": 20
+      }
+    },
+    "collection_list_gradient_overlay_xjgr9J": {
+      "type": "collection-list-gradient-overlay",
+      "blocks": {
+        "collection_aKj8zM": {
+          "type": "collection",
+          "settings": {
+            "collection": "facewash",
+            "title": "Facewash",
+            "text": "",
+            "button_label": "",
+            "url": ""
+          }
+        },
+        "collection_TpbY4y": {
+          "type": "collection",
+          "settings": {
+            "collection": "toner",
+            "title": "Toner",
+            "text": "",
+            "button_label": "",
+            "url": ""
+          }
+        },
+        "collection_QejAHy": {
+          "type": "collection",
+          "settings": {
+            "collection": "serum",
+            "title": "Serum",
+            "text": "",
+            "button_label": "",
+            "url": ""
+          }
+        },
+        "collection_NDT4kK": {
+          "type": "collection",
+          "settings": {
+            "collection": "moisturizer",
+            "title": "Moisturizer",
+            "text": "",
+            "button_label": "",
+            "url": ""
+          }
+        },
+        "collection_PTaRa7": {
+          "type": "collection",
+          "settings": {
+            "collection": "sun-screen",
+            "title": "Sunscreen",
+            "text": "",
+            "button_label": "",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_aKj8zM",
+        "collection_TpbY4y",
+        "collection_QejAHy",
+        "collection_NDT4kK",
+        "collection_PTaRa7"
+      ],
+      "name": "Collections : Gradient overlay",
+      "settings": {
+        "subtitle": "",
+        "title": "Lets get you back on track...",
+        "text": "",
+        "gspace": 40,
+        "gspacem": 20,
+        "grid": 5,
+        "gridtb": 3,
+        "gridmb": 2,
+        "style": "3",
+        "ratio": "140",
+        "img_overlay": "#1b93ca85",
+        "ovr-direction": "bottom",
+        "irounded": "round-full",
+        "zoom": true,
+        "count": false,
+        "preset": "custom-hd",
+        "fs": 18,
+        "fsm": 16,
+        "ff": "ft1",
+        "fw": "500",
+        "lh": 1.2,
+        "ls": 0,
+        "preset_text": "default",
+        "fs_text": 13,
+        "fsm_text": 12,
+        "ff_text": "ft2",
+        "fw_text": "400",
+        "lh_text": 1.2,
+        "cl": "#ffffff",
+        "tbg": "#000000",
+        "text_position": "left-50 translate-x50 tc",
+        "text_align": "left-50 translate-x50 tc",
+        "text_padding": 30,
+        "text_padding_tb": 30,
+        "align": "center",
+        "text_margin": 20,
+        "text_margin_mobile": 15,
+        "btn-style": "btn1",
+        "btn-size-desk": "btn-sm",
+        "rounded": "none",
+        "carousel": true,
+        "loop": true,
+        "autoplay": true,
+        "speed": 3,
+        "arrow": true,
+        "arrowm": false,
+        "dot": false,
+        "dotm": false,
+        "fullwidth": true,
+        "npd": true,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 80,
+        "ssb": 40,
+        "sstm": 25,
+        "ssbm": 25
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1631963288f1d4f5e2",
+    "collection_list_gradient_overlay_xjgr9J"
+  ]
+}

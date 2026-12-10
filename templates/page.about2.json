@@ -1,0 +1,750 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "disabled": true,
+      "settings": {
+        "cl": "#111111",
+        "bg": "#f9f9f9",
+        "fsz": 13,
+        "case": false,
+        "fullwidth": false,
+        "tc": false,
+        "hidemb": false
+      }
+    },
+    "page_banner_RhPPti": {
+      "type": "page-banner",
+      "blocks": {
+        "heading_L6mJJX": {
+          "type": "heading",
+          "name": "Heading",
+          "settings": {
+            "text": "{{ page.title }}",
+            "htag": "h2",
+            "hide_mb": false,
+            "cl": "#000000",
+            "preset": "custom-hd",
+            "fs": 22,
+            "fsm": 18,
+            "ff": "ft2",
+            "fw": "600",
+            "text-upper": true,
+            "lh": 1.2,
+            "ls": 0,
+            "isbg": false,
+            "bg": "",
+            "bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "ispd": false,
+            "pd-lr": 0,
+            "pd-tb": 0,
+            "pd-lrm": 0,
+            "pd-tbm": 0,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_L6mJJX"
+      ],
+      "name": "Page banner",
+      "settings": {
+        "height_desk": 180,
+        "height_tab": 180,
+        "height_mob": 80,
+        "image": "shopify://shop_images/Untitled_design_8.png",
+        "ovr": "rgba(0,0,0,0)",
+        "bg": "#f5f5f5",
+        "bgg": "",
+        "contwd": 1400,
+        "gap": 10,
+        "gapm": 10,
+        "txtpos": "f-aic-md f-jcc-md",
+        "txtposm": "f-aic f-jcc",
+        "align": "center",
+        "alignm": "center"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "hidettl": false,
+        "hide_hdft": false,
+        "maxwd": 1200,
+        "fullwidth": false,
+        "addbg": false,
+        "bg": "",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "sst": 50,
+        "ssb": 0,
+        "sstm": 30,
+        "ssbm": 0
+      }
+    },
+    "richtext_cY66d8": {
+      "type": "richtext",
+      "blocks": {
+        "text_J8Ua7m": {
+          "type": "text",
+          "settings": {
+            "text": "<p>As a certified Shopify Partner, we have been consistently creating top-performing premium Shopify themes since 2017. With over 15,000 satisfied merchants, our themes are highly praised for their user-friendly interface, strong capabilities, and dependable performance. Our carefully crafted themes provide all the necessary features to ensure the success of your Shopify store in an effortless manner.</p>",
+            "hide_br": false,
+            "hide_mb": false,
+            "cl": "#000000",
+            "preset": "custom",
+            "fs": 15,
+            "fsm": 14,
+            "ff": "ft1",
+            "fw": "400",
+            "lh": 1.6,
+            "tac": false,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_J8Ua7m"
+      ],
+      "disabled": true,
+      "settings": {
+        "maxwd": 700,
+        "align": "center",
+        "alignm": "center",
+        "fullwidth": false,
+        "addbg": false,
+        "bg": "#ffffff",
+        "bgg": "",
+        "overlay": "#3d4246",
+        "hidem": false,
+        "hided": false,
+        "sst": 0,
+        "ssb": 0,
+        "sstm": 0,
+        "ssbm": 0
+      }
+    },
+    "image_with_text_MMtTAL": {
+      "type": "image-with-text",
+      "blocks": {
+        "image_text_row_e3CWrD": {
+          "type": "_image-text-row",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-06-22_at_10.21.05_AM.jpg",
+            "layout": "left",
+            "bnrwd": 50,
+            "rounded": "round-md",
+            "link": "",
+            "bg": "#def4ff",
+            "bgg": "",
+            "position": "f-aic",
+            "align": "left",
+            "txtpd": false,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {
+            "group_AdAn8W": {
+              "type": "group",
+              "name": "Group",
+              "settings": {
+                "direction": "f-col-md",
+                "wrap": false,
+                "horizontal_position": "f-ais-md",
+                "horizontal_align": "f-jcs-md",
+                "vertical_align": "f-ais-md t-left-md",
+                "width": "fill",
+                "ct_width": "500px",
+                "gap": 20,
+                "hide_group_mobile": false,
+                "direction_mobile": "f-col",
+                "wrapm": false,
+                "horizontal_position_mobile": "f-ais",
+                "horizontal_align_mobile": "f-jcs",
+                "vertical_align_mobile": "f-ais t-left",
+                "widthm": "fill",
+                "ct_widthm": "500px",
+                "gapm": 10,
+                "isbg": false,
+                "bg": "#f5f5f5",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": false,
+                "pd-lr": 20,
+                "pd-lrm": 20,
+                "pd-tb": 20,
+                "pd-tbm": 20
+              },
+              "blocks": {
+                "heading_hBb8ED": {
+                  "type": "heading",
+                  "name": "Heading",
+                  "disabled": true,
+                  "settings": {
+                    "text": "Our Mission",
+                    "htag": "h2",
+                    "hide_mb": false,
+                    "cl": "#000000",
+                    "preset": "custom-hd",
+                    "fs": 20,
+                    "fsm": 18,
+                    "ff": "ft2",
+                    "fw": "600",
+                    "text-upper": true,
+                    "lh": 1.2,
+                    "ls": 0,
+                    "isbg": false,
+                    "bg": "#ffffff",
+                    "bgg": "",
+                    "bdr": "none",
+                    "brd_sz": 1,
+                    "bdr-cl": "",
+                    "rounded": "none",
+                    "ispd": false,
+                    "pd-lr": 20,
+                    "pd-tb": 5,
+                    "pd-lrm": 15,
+                    "pd-tbm": 5,
+                    "mb": 0,
+                    "mbm": 0
+                  },
+                  "blocks": {}
+                },
+                "text_48Yk3m": {
+                  "type": "text",
+                  "name": "Text",
+                  "settings": {
+                    "text": "<p>At <strong>Skinterro</strong>, we believe great skincare starts with simple, effective solutions. Our products are thoughtfully formulated with carefully selected ingredients to help cleanse, hydrate, nourish, and protect your skin every day.</p><p>From <strong>Face Wash</strong> and <strong>Toner</strong> to <strong>Serum</strong>, <strong>Moisturizer</strong>, and <strong>Sunscreen</strong>, our skincare essentials are designed to support healthy, radiant-looking skin for all skin types.</p><p>As we continue to grow, we remain committed to delivering high-quality skincare that combines innovation, quality, and everyday simplicity—helping you feel confident in your skin, every day.</p><p><strong>Skinterro – Healthy Skin, Every Day.</strong></p>",
+                    "hide_br": false,
+                    "hide_mb": false,
+                    "cl": "#222222",
+                    "preset": "custom",
+                    "fs": 14,
+                    "fsm": 13,
+                    "ff": "ft1",
+                    "fw": "400",
+                    "lh": 1.7,
+                    "tac": false,
+                    "mb": 10,
+                    "mbm": 10
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "heading_hBb8ED",
+                "text_48Yk3m"
+              ]
+            }
+          },
+          "block_order": [
+            "group_AdAn8W"
+          ]
+        }
+      },
+      "block_order": [
+        "image_text_row_e3CWrD"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "carousel": false,
+        "autoplay": true,
+        "speed": 5,
+        "fade": false,
+        "arrow": true,
+        "arrowm": false,
+        "dot": false,
+        "dotm": true,
+        "fullwidth": false,
+        "npd": true,
+        "srounded": "none",
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 50,
+        "ssb": 50,
+        "sstm": 25,
+        "ssbm": 25
+      }
+    },
+    "custom_block_masonry_GaPzBg": {
+      "type": "custom-block-masonry",
+      "blocks": {
+        "masonry_column_eXGpeB": {
+          "type": "_masonry-column",
+          "settings": {
+            "width": "wd50",
+            "widthm": "wd100",
+            "align": "center",
+            "alignm": "center",
+            "bg": "",
+            "rounded": "none",
+            "pad_lr": 20,
+            "pad_tb": 20,
+            "pad_lrm": 10,
+            "pad_tbm": 10
+          },
+          "blocks": {
+            "heading_w4erAi": {
+              "type": "heading",
+              "settings": {
+                "text": "Our Mission",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#000",
+                "preset": "h4",
+                "fs": 20,
+                "fsm": 18,
+                "ff": "ft2",
+                "fw": "700",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": false,
+                "bg": "#fff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": false,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 10,
+                "mbm": 5
+              },
+              "blocks": {}
+            },
+            "text_UNKHxx": {
+              "type": "text",
+              "settings": {
+                "text": "<p>At <strong>Skinterro</strong>, our mission is to create high-quality skincare solutions that combine carefully selected ingredients with science-inspired formulations to support healthy, radiant-looking skin. We are committed to providing safe, effective, and easy-to-use products that empower individuals to build a simple and consistent skincare routine with confidence.</p>",
+                "hide_br": false,
+                "hide_mb": false,
+                "cl": "",
+                "preset": "default",
+                "fs": 14,
+                "fsm": 13,
+                "ff": "ft1",
+                "fw": "400",
+                "lh": 1.6,
+                "tac": false,
+                "mb": 25,
+                "mbm": 15
+              },
+              "blocks": {}
+            },
+            "button_wb4FFB": {
+              "type": "button",
+              "disabled": true,
+              "settings": {
+                "text": "Shop Now",
+                "url": "",
+                "newtab": false,
+                "btn-style": "btn1",
+                "btn-size": "btn-md",
+                "hide_desk": false,
+                "hide_mb": false,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading_w4erAi",
+            "text_UNKHxx",
+            "button_wb4FFB"
+          ]
+        },
+        "masonry_column_484JxG": {
+          "type": "_masonry-column",
+          "settings": {
+            "width": "wd50",
+            "widthm": "wd100",
+            "align": "center",
+            "alignm": "center",
+            "bg": "",
+            "rounded": "none",
+            "pad_lr": 20,
+            "pad_tb": 20,
+            "pad_lrm": 10,
+            "pad_tbm": 10
+          },
+          "blocks": {
+            "image_banner_UGabbr": {
+              "type": "image-banner",
+              "settings": {
+                "image": "shopify://shop_images/Untitled_300_x_400_px.png",
+                "ovr": "rgba(0,0,0,0)",
+                "ovr-direction": "full",
+                "irounded": "round-sm",
+                "ol_link": false,
+                "image_link": "",
+                "width": "fit",
+                "ct_width": 300,
+                "widthm": "fit",
+                "ct_widthm": 300,
+                "txtpos": "f-aic-md f-jcc-md",
+                "txtposm": "f-aic f-jcc",
+                "align": "center",
+                "alignm": "center",
+                "isbg": false,
+                "box_bg": "#111",
+                "box_bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "round-sm",
+                "gap": 5,
+                "gapm": 5,
+                "ispd": false,
+                "pd-lr": 30,
+                "pd-tb": 25,
+                "pd-lrm": 25,
+                "pd-tbm": 20,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image_banner_UGabbr"
+          ]
+        },
+        "masonry_column_QHJL3c": {
+          "type": "_masonry-column",
+          "settings": {
+            "width": "wd50",
+            "widthm": "wd100",
+            "align": "center",
+            "alignm": "center",
+            "bg": "",
+            "rounded": "none",
+            "pad_lr": 20,
+            "pad_tb": 20,
+            "pad_lrm": 10,
+            "pad_tbm": 10
+          },
+          "blocks": {
+            "image_banner_BAmqyi": {
+              "type": "image-banner",
+              "settings": {
+                "image": "shopify://shop_images/Untitled_300_x_400_px_1.png",
+                "ovr": "rgba(0,0,0,0)",
+                "ovr-direction": "full",
+                "irounded": "round-sm",
+                "ol_link": false,
+                "image_link": "",
+                "width": "fit",
+                "ct_width": 300,
+                "widthm": "fit",
+                "ct_widthm": 300,
+                "txtpos": "f-aic-md f-jcc-md",
+                "txtposm": "f-aic f-jcc",
+                "align": "center",
+                "alignm": "center",
+                "isbg": false,
+                "box_bg": "#111",
+                "box_bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "round-sm",
+                "gap": 5,
+                "gapm": 5,
+                "ispd": false,
+                "pd-lr": 30,
+                "pd-tb": 25,
+                "pd-lrm": 25,
+                "pd-tbm": 20,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image_banner_BAmqyi"
+          ]
+        },
+        "masonry_column_7gw6Ph": {
+          "type": "_masonry-column",
+          "settings": {
+            "width": "wd50",
+            "widthm": "wd100",
+            "align": "center",
+            "alignm": "center",
+            "bg": "",
+            "rounded": "none",
+            "pad_lr": 20,
+            "pad_tb": 20,
+            "pad_lrm": 10,
+            "pad_tbm": 10
+          },
+          "blocks": {
+            "heading_6KfY4k": {
+              "type": "heading",
+              "settings": {
+                "text": "Our Vision",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#000",
+                "preset": "h4",
+                "fs": 20,
+                "fsm": 18,
+                "ff": "ft2",
+                "fw": "700",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": false,
+                "bg": "#fff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": false,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 10,
+                "mbm": 5
+              },
+              "blocks": {}
+            },
+            "text_egaWML": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Our vision is to become a trusted and innovative skincare brand recognized for quality, transparency, and customer satisfaction. We strive to continuously develop skincare solutions that meet evolving skin needs while helping people feel confident in their natural beauty every day.</p>",
+                "hide_br": false,
+                "hide_mb": false,
+                "cl": "",
+                "preset": "default",
+                "fs": 14,
+                "fsm": 13,
+                "ff": "ft1",
+                "fw": "400",
+                "lh": 1.6,
+                "tac": false,
+                "mb": 25,
+                "mbm": 15
+              },
+              "blocks": {}
+            },
+            "button_Qa3hRj": {
+              "type": "button",
+              "disabled": true,
+              "settings": {
+                "text": "Shop Now",
+                "url": "",
+                "newtab": false,
+                "btn-style": "btn1",
+                "btn-size": "btn-md",
+                "hide_desk": false,
+                "hide_mb": false,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading_6KfY4k",
+            "text_egaWML",
+            "button_Qa3hRj"
+          ]
+        }
+      },
+      "block_order": [
+        "masonry_column_eXGpeB",
+        "masonry_column_484JxG",
+        "masonry_column_QHJL3c",
+        "masonry_column_7gw6Ph"
+      ],
+      "name": "Custom content : masonry",
+      "settings": {
+        "subtitle": "",
+        "title": "",
+        "text": "",
+        "gspace": 0,
+        "gspacem": 0,
+        "gspace-col": 2,
+        "fullwidth": false,
+        "npd": false,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    },
+    "featured_banner_XWqeEc": {
+      "type": "featured-banner",
+      "blocks": {
+        "feature_Awmxmk": {
+          "type": "feature",
+          "settings": {
+            "icon": "check2",
+            "title": "🧪 Science-Inspired Formulations",
+            "text": "<p>Carefully developed with trusted active ingredients to support healthy, radiant-looking skin.</p>"
+          }
+        },
+        "feature_KVeVNr": {
+          "type": "feature",
+          "settings": {
+            "icon": "check2",
+            "title": "🌿 Skin-Friendly Ingredients",
+            "text": "<p>Thoughtfully selected ingredients that are gentle on the skin and suitable for everyday use.</p>"
+          }
+        },
+        "feature_96jeDw": {
+          "type": "feature",
+          "settings": {
+            "icon": "check2",
+            "title": "✨ Suitable for All Skin Types",
+            "text": "<p>Our products are designed to complement the needs of normal, oily, dry, combination, and sensitive skin.</p>"
+          }
+        },
+        "feature_TkyWdc": {
+          "type": "feature",
+          "settings": {
+            "icon": "check2",
+            "title": "💧 Daily Skincare Essentials",
+            "text": "<p>From cleansing to sun protection, we offer everything you need for a complete skincare routine.</p>"
+          }
+        },
+        "feature_GV83fW": {
+          "type": "feature",
+          "settings": {
+            "icon": "check2",
+            "title": "🛡️ Quality You Can Trust",
+            "text": "<p>Every product is created with a focus on quality, consistency, and customer satisfaction.</p>"
+          }
+        },
+        "feature_tmRHbE": {
+          "type": "feature",
+          "settings": {
+            "icon": "check2",
+            "title": "❤️ Made for Everyday Confidence",
+            "text": "<p>Simple, effective skincare that helps you feel confident in your skin every day.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "feature_Awmxmk",
+        "feature_KVeVNr",
+        "feature_96jeDw",
+        "feature_TkyWdc",
+        "feature_GV83fW",
+        "feature_tmRHbE"
+      ],
+      "name": "Featured banner",
+      "settings": {
+        "image": "shopify://shop_images/Untitled_300_x_400_px_3.png",
+        "layout": "left",
+        "irounded": "round-md",
+        "tbg": "#def4ff",
+        "tbgg": "",
+        "talign": "tl",
+        "talignv": "f-aic",
+        "txtpd": false,
+        "title": "Why Choose Skinterro?",
+        "preset": "h2",
+        "fs": 20,
+        "fsm": 18,
+        "ff": "ft2",
+        "fw": "700",
+        "lh": 1.2,
+        "ls": 0,
+        "text": "<p>We are committed to continuously improving our products and expanding our collection to meet the evolving needs of our customers.</p>",
+        "tpreset": "default",
+        "tfs": 13,
+        "tfsm": 13,
+        "tff": "ft1",
+        "tfw": "400",
+        "tlh": 1.5,
+        "style": "stl2",
+        "showicn": true,
+        "icns": 30,
+        "icnsm": 30,
+        "icn_cl": "#000",
+        "preset_ttl": "h5",
+        "ttl_fs": 15,
+        "ttl_fsm": 13,
+        "ttl_ff": "ft2",
+        "ttl_fw": "600",
+        "ttl_lh": 1.3,
+        "preset_text": "default",
+        "text_fs": 13,
+        "text_fsm": 13,
+        "text_fw": "400",
+        "text_lh": 1.5,
+        "cl": "#222222",
+        "grid": 1,
+        "gridtb": 1,
+        "gridmb": 1,
+        "btn": "Shop Now",
+        "link": "shopify://collections/all",
+        "btn-style": "btn1",
+        "btn-size": "btn-md",
+        "fullwidth": false,
+        "npd": true,
+        "rounded": "round-md",
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "page_banner_RhPPti",
+    "main",
+    "richtext_cY66d8",
+    "image_with_text_MMtTAL",
+    "custom_block_masonry_GaPzBg",
+    "featured_banner_XWqeEc"
+  ]
+}

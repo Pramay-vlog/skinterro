@@ -1,0 +1,353 @@
+{%- liquid
+    assign block_st = block.settings
+    assign product = closest.product
+    assign current_variant = product.selected_or_first_available_variant
+    assign product_form_id = 'product-form-' | append: section.id
+    assign cart_qty = cart | item_count_for_variant: current_variant.id
+-%}
+{%- unless settings.catalog-mode -%}
+    <div class="mb{{ block_st.mbm }} mb{{ block_st.mb }}-md" {{ block.shopify_attributes }}>
+        {%- liquid
+            assign gift_card_recipient_feature_active = false
+            if block.settings.gift_recipient and product.gift_card?
+                assign gift_card_recipient_feature_active = true
+            endif
+
+            assign show_dynamic_checkout = false
+            if block_st.dynamic_btn and gift_card_recipient_feature_active == false
+                assign show_dynamic_checkout = true
+            endif
+        -%}
+        <product-form class="db product-form" data-hide-errors="{{ gift_card_recipient_feature_active }}" data-section-id="{{ section.id }}">
+            <div class="product-form__error-message-wrapper ermsg mb15" role="alert" hidden>
+                {{ 'icon-error.svg' | inline_asset_content }} <span class="product-form__error-message"></span>
+            </div>
+            {%- if product != blank -%}
+                {%- form 'product', product, id: product_form_id, class: 'form', novalidate: 'validate', data-product-id: product.id, data-type: 'add-to-cart-form' -%}
+                    {%- liquid
+                        assign check_against_inventory = true
+                        if current_variant.inventory_management != 'shopify' or current_variant.inventory_policy == 'continue'
+                            assign check_against_inventory = false
+                        endif
+                        if current_variant.quantity_rule.min > current_variant.inventory_quantity and check_against_inventory
+                            assign quantity_rule_soldout = true
+                        endif
+                    -%}
+                    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" {% if product.selected_or_first_available_variant.available == false
+                        or quantity_rule_soldout or product.selected_or_first_available_variant == null %}disabled{% endif %} class="product-variant-id">
+
+                    {%- if gift_card_recipient_feature_active -%}
+                        {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
+                    {%- endif -%}
+
+                    {% if product.metafields.custom.external_link_text != blank and product.metafields.custom.external_link != blank %} 
+                        <a href="{{ product.metafields.custom.external_link }}"  class="exlink btn product-buttons {{ block.settings.ext-btn }}" target="_blank">{{ product.metafields.custom.external_link_text }}</a>
+                    {% else %}
+                    <div class="product-form__buttons">
+                        <div class="fl gap mb10" style="--gap:10px;">
+                            {%- if block_st.qty_sel -%}
+                                <quantity-input class="qty-field quantity" data-url="{{ product.url }}" data-section="{{ section.id }}">
+                                    <label class="hide" for="Quantity-{{ section.id }}">
+                                        {{ 'products.product.quantity.label' | t }}
+                                        <span class="quantity__rules-cart no-js-hidden{% if cart_qty == 0 %} hidden{% endif %}"><span class="loading__spinner hidden"><svg class="at-icon at-spin"><use xlink:href="#icon-loading"></use></svg></span><span> ({{- 'products.product.quantity.in_cart_html' | t: quantity: cart_qty -}})</span></span>
+                                    </label>
+                                    <button type="button" class="qty-btn linkQty minus" name="minus" aria-label="{{ 'products.product.quantity.decrease' | t: product: product.title }}"><svg class="at-icon"><use xlink:href="#icon-minus"></use></svg></button>
+                                    <input class="pr_input qty linkInput mianQty" type="number" name="quantity" id="Quantity-{{ section.id }}" data-cart-quantity="{{ cart_qty }}"
+                                        data-min="{{ current_variant.quantity_rule.min }}" min="{{ current_variant.quantity_rule.min }}"
+                                        {% if current_variant.quantity_rule.max != null %}
+                                            data-max="{{ current_variant.quantity_rule.max }}" max="{{ current_variant.quantity_rule.max }}"
+                                        {% endif %}
+                                        step="{{ current_variant.quantity_rule.increment }}" value="{{ current_variant.quantity_rule.min }}" form="{{ product_form_id }}">
+                                    <button type="button" class="qty-btn linkQty plus" name="plus" aria-label="{{ 'products.product.quantity.increase' | t: product: product.title }}"><svg class="at-icon"><use xlink:href="#icon-plus"></use></svg></button>
+                                </quantity-input>
+                            {%- endif -%}
+                            <button id="ProductSubmitButton-{{ section.id }}" type="submit" name="add" class="btn {{ block.settings.atc-style }} fl1 product-buttons product-form__submit{% if block_st.btn_zoom %} btnzoom{% endif %}"
+                                {% if current_variant.available == false or quantity_rule_soldout %}disabled{% endif %}>
+                                <span class="txt">
+                                    {%- if current_variant.available == false or quantity_rule_soldout -%}
+                                        {{ 'products.product.sold_out' | t }}
+                                    {%- elsif current_variant.available and current_variant.inventory_quantity < 1 and current_variant.inventory_management == "shopify" -%}
+                                        {{ 'products.product.pre_order' | t }}
+                                    {%- else -%}
+                                        {{ 'products.product.add_to_cart' | t }}
+                                    {%- endif -%}
+                                </span>
+                                <div class="loading__spinner"><svg class="at-icon at-spin"><use xlink:href="#icon-loading"></use></svg></div>
+                            </button>
+                        </div>
+                        {%- if show_dynamic_checkout -%}
+                            {%- if settings.terms_checkbox -%}
+                                <label for="prTerms" class="cart-term fl mt15 mb15 f-aic">
+                                    <input type="checkbox" name="tearm" id="prTerms" class="checkbox custCheck tearmCheck" value="tearm" />
+                                    <span class="checkbox"></span> {{ settings.terms_text }}
+                                </label>
+                            {%- endif -%}
+                            <div style="--btnbg :{{ block_st.btnbg }};--btntext :{{ block_st.btntext }};--btnbdr :{{ block_st.btnbdr }};">{{ form | payment_button }}</div>
+                        {%- endif -%}                                              
+                    </div>
+                    {% endif %}
+                {%- endform -%}
+            {%- else -%}
+                <div class="fl gap mb15" style="--gap:10px;">
+                    <button id="ProductSubmitButton-{{ section.id }}" type="submit" name="add" class="btn {{ block.settings.atc-style }} product-buttons product-form__submit" disabled>
+                        <span class="txt">{{ 'products.product.sold_out' | t }}</span>
+                        <div class="loading__spinner"><svg class="at-icon at-spin"><use xlink:href="#icon-loading"></use></svg></div>
+                    </button>
+                </div>
+            {%- endif -%}
+        </product-form>
+    </div>
+{%- else -%}
+    <button type="button" class="btn product-buttons btn-enquire fl f-aic f-jcc popup-link mb{{ block_st.bm }}" data-popup="inquiry" aria-haspopup="dialog">
+        <svg class="at-icon mr5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M256 340c-15.464 0-28 12.536-28 28s12.536 28 28 28 28-12.536 28-28-12.536-28-28-28zm7.67-24h-16c-6.627 0-12-5.373-12-12v-.381c0-70.343 77.44-63.619 77.44-107.408 0-20.016-17.761-40.211-57.44-40.211-29.144 0-44.265 9.649-59.211 28.692-3.908 4.98-11.054 5.995-16.248 2.376l-13.134-9.15c-5.625-3.919-6.86-11.771-2.645-17.177C185.658 133.514 210.842 116 255.67 116c52.32 0 97.44 29.751 97.44 80.211 0 67.414-77.44 63.849-77.44 107.408V304c0 6.627-5.373 12-12 12zM256 40c118.621 0 216 96.075 216 216 0 119.291-96.61 216-216 216-119.244 0-216-96.562-216-216 0-119.203 96.602-216 216-216m0-32C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8z"/></svg>
+        {{ 'products.enquiry.link' | t }}
+    </button>
+{%- endunless -%}
+{%- liquid
+    assign is_backinstock = false
+    for variant in product.variants
+        unless variant.available
+            assign is_backinstock = true
+        endunless
+    endfor
+-%}
+{%- if block_st.bis and is_backinstock -%}
+    {%- render 'back-in-stock', block_st: block_st, product:product, current_variant:current_variant -%}
+{%- endif -%}
+{% schema %}
+{
+  "name": "Quantity & Buy buttons",
+  "tag": null,
+  "settings": [
+    {
+        "type":"header",
+        "content":"Quantity"
+    },
+    {
+        "type": "checkbox",
+        "id": "qty_sel",
+        "label": "Show quantity selector?",
+        "default": true
+    },
+    {
+        "type": "checkbox",
+        "id": "qlbl",
+        "label": "Hide quantity label?",
+        "default": true,
+        "visible_if": "{{ block.settings.qty_sel }}"
+    },
+    {
+        "type":"header",
+        "content":"Gift cards recipient"
+    },
+    {
+        "type": "checkbox",
+        "id": "gift_recipient",
+        "label": "Show form?",
+        "default": false,
+        "info": "Allows buyers to send gift cards on a scheduled date along with a personal message. [Learn more](https://help.shopify.com/manual/online-store/themes/customizing-themes/add-gift-card-recipient-fields)"
+    },
+    {
+        "type":"header",
+        "content":"Buttons style"
+    },
+    {
+        "type": "select",
+        "id": "atc-style",
+        "label": "Add to cart",
+        "default": "btn1",
+        "options": [
+            {
+          "label": "Button 1",
+          "value": "btn1"
+        },
+        {
+          "label": "Button 2",
+          "value": "btn2"
+        },
+        {
+          "label": "Button 3",
+          "value": "btn3"
+        },
+        {
+          "label": "Outline Button 1",
+          "value": "btn4"
+        },
+        {
+          "label": "Outline Button 2",
+          "value": "btn5"
+        },       
+        {
+          "label": "Link",
+          "value": "btn-link"
+        }
+     ]
+    },   
+    {
+        "type": "checkbox",
+        "id":"btn_zoom",
+        "label": "Zoom animation (add to cart)?",
+        "default":true
+    },  
+    {
+        "type": "select",
+        "id": "ext-btn",
+        "label": "External button",
+        "default": "btn4",
+        "info":"[how to add external product link?](https://www.adornthemes.com/knowledge-base/how-to-add-external-product-link/)",
+        "options": [
+           {
+            "label": "Button 1",
+            "value": "btn1"
+            },
+            {
+            "label": "Button 2",
+            "value": "btn2"
+            },
+            {
+            "label": "Button 3",
+            "value": "btn3"
+            },
+            {
+            "label": "Outline Button 1",
+            "value": "btn4"
+            },
+            {
+            "label": "Outline Button 2",
+            "value": "btn5"
+            },       
+            {
+            "label": "Link",
+            "value": "btn-link"
+            }
+        ]
+    },  
+    {
+        "type":"paragraph",
+        "content":"----------------------------------------------"	
+    },
+    {
+        "type": "checkbox",
+        "id": "dynamic_btn",
+        "label": "Show dynamic checkout?",
+        "info": "Lets customers checkout directly using a familiar payment method. [Learn more](https:\/\/help.shopify.com\/manual\/using-themes\/change-the-layout\/dynamic-checkout)",
+        "default": false
+    }, 
+    {
+        "type": "color",
+        "id": "btnbg",
+        "label": "Button background",
+        "default": "#CA192C",
+        "visible_if": "{{ block.settings.dynamic_btn }}"
+    },
+    {
+        "type": "color",
+        "id": "btntext",
+        "label": "Button text",
+        "default": "#fff",
+        "visible_if": "{{ block.settings.dynamic_btn }}"
+    },
+    {
+        "type": "color",
+        "id": "btnbdr",
+        "label": "Button border",
+        "default": "#CA192C",
+        "visible_if": "{{ block.settings.dynamic_btn }}"
+    },                                                           
+    {
+        "type": "header",
+        "content": "Back in stock notify"
+    },
+    {
+        "type": "checkbox",
+        "id": "bis",
+        "default": false,
+        "label": "Display?"
+    },
+    {
+        "type": "color",
+        "id": "bis_cl",
+        "label": "Text color",
+        "default": "#444444",
+        "visible_if": "{{ block.settings.bis }}"
+    },
+    {
+        "type": "color",
+        "id": "bg",
+        "label": "Background",
+        "default": "#fafafa",
+        "visible_if": "{{ block.settings.bis }}"
+    },
+    {
+        "type": "color",
+        "id": "bd",
+        "label": "Border color",
+        "default": "#eee",
+        "visible_if": "{{ block.settings.bis }}"
+    },     
+    {
+      "type": "select",
+      "id": "rounded",
+      "label": "Box rounded",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "round-xs",
+          "label": "Extra small"
+        },
+        {
+          "value": "round-sm",
+          "label": "Small"
+        },
+        {
+          "value": "round-md",
+          "label": "Medium"
+        },
+        {
+          "value": "round-lg",
+          "label": "Large"
+        },
+        {
+          "value": "round-full",
+          "label": "Full"
+        }
+      ],
+      "visible_if": "{{ block.settings.bis }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "-----------------------------------------------"
+    },
+    {
+      "type": "range",
+      "id": "mb",
+      "label": "Bottom margin",
+      "default": 20,
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mbm",
+      "label": "Bottom margin (mobile)",
+      "default": 15,
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Quantity & Buy buttons",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

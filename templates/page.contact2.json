@@ -1,0 +1,336 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_banner_6UVUtx": {
+      "type": "page-banner",
+      "blocks": {
+        "heading_nyzmCj": {
+          "type": "heading",
+          "settings": {
+            "text": "Contact us",
+            "htag": "h2",
+            "hide_mb": false,
+            "cl": "#000000",
+            "preset": "h3",
+            "fs": 26,
+            "fsm": 20,
+            "ff": "ft2",
+            "fw": "700",
+            "text-upper": true,
+            "lh": 1.2,
+            "ls": 0,
+            "isbg": false,
+            "bg": "",
+            "bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "ispd": false,
+            "pd-lr": 0,
+            "pd-tb": 0,
+            "pd-lrm": 0,
+            "pd-tbm": 0,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_nyzmCj"
+      ],
+      "name": "Page banner",
+      "settings": {
+        "height_desk": 180,
+        "height_tab": 180,
+        "height_mob": 80,
+        "image": "shopify://shop_images/Untitled_design_8.png",
+        "ovr": "rgba(0,0,0,0)",
+        "bg": "#f5f5f5",
+        "bgg": "",
+        "contwd": 1400,
+        "gap": 10,
+        "gapm": 10,
+        "txtpos": "f-aic-md f-jcc-md",
+        "txtposm": "f-aic f-jcc",
+        "align": "center",
+        "alignm": "center"
+      }
+    },
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "disabled": true,
+      "settings": {
+        "cl": "#111111",
+        "bg": "#f9f9f9",
+        "fsz": 13,
+        "case": false,
+        "fullwidth": false,
+        "tc": false,
+        "hidemb": false
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "hidettl": true,
+        "hide_hdft": false,
+        "maxwd": 1300,
+        "fullwidth": false,
+        "addbg": false,
+        "bg": "",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "sst": 30,
+        "ssb": 30,
+        "sstm": 15,
+        "ssbm": 15
+      }
+    },
+    "contact_form_xY8t98": {
+      "type": "contact-form",
+      "blocks": {
+        "group_Uyf9Aw": {
+          "type": "group",
+          "name": "Group",
+          "settings": {
+            "direction": "f-col-md",
+            "wrap": false,
+            "horizontal_position": "f-ais-md",
+            "horizontal_align": "f-jcs-md",
+            "vertical_align": "f-ais-md t-left-md",
+            "width": "fill",
+            "ct_width": "500px",
+            "gap": 20,
+            "hide_group_mobile": false,
+            "direction_mobile": "f-col",
+            "wrapm": false,
+            "horizontal_position_mobile": "f-ais",
+            "horizontal_align_mobile": "f-jcs",
+            "vertical_align_mobile": "f-ais t-left",
+            "widthm": "fill",
+            "ct_widthm": "500px",
+            "gapm": 20,
+            "isbg": false,
+            "bg": "#f5f5f5",
+            "bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "ispd": true,
+            "pd-lr": 40,
+            "pd-lrm": 0,
+            "pd-tb": 0,
+            "pd-tbm": 0
+          },
+          "blocks": {
+            "heading_cyHKa8": {
+              "type": "heading",
+              "name": "Heading",
+              "settings": {
+                "text": "How Can We Help?",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#000000",
+                "preset": "h3",
+                "fs": 20,
+                "fsm": 18,
+                "ff": "ft2",
+                "fw": "700",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": false,
+                "bg": "#ffffff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": false,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            },
+            "text_7HXiUK": {
+              "type": "text",
+              "name": "Text",
+              "settings": {
+                "text": "<p>Have a question about our products or your order? Our team is here to assist you. Reach out to us for product inquiries, order support, or general assistance—we're happy to help.</p>",
+                "hide_br": false,
+                "hide_mb": false,
+                "cl": "",
+                "preset": "default",
+                "fs": 14,
+                "fsm": 13,
+                "ff": "ft1",
+                "fw": "400",
+                "lh": 1.6,
+                "tac": false,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            },
+            "text_AzXec8": {
+              "type": "text",
+              "name": "Text",
+              "settings": {
+                "text": "<p><strong>ADDRESS:</strong><br/>1310, 13th Floor, Cyber City, Nr. Silver Trade Center, Utran, surat-394105<br/><strong>PHONE</strong>: <a href=\"tel:+91 91991 70370\" title=\"tel:+91 91991 70370\">+91 91991 70370</a><br/><strong>EMAIL</strong>: <a href=\"mailto:glow@skinterro.com\" title=\"mailto:glow@skinterro.com\">glow@skinterro.com</a></p>",
+                "hide_br": false,
+                "hide_mb": false,
+                "cl": "",
+                "preset": "custom",
+                "fs": 13,
+                "fsm": 13,
+                "ff": "ft1",
+                "fw": "400",
+                "lh": 2,
+                "tac": false,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            },
+            "divider_hQEtKc": {
+              "type": "divider",
+              "name": "Divider",
+              "settings": {
+                "type": "line",
+                "lns": "solid",
+                "lht": 1,
+                "bdr": "#eeeeee",
+                "width": "fill",
+                "ct_width": "500px",
+                "widthm": "fill",
+                "ct_widthm": "500px",
+                "hide_mb": false,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            },
+            "text_MgEtTY": {
+              "type": "text",
+              "name": "Text",
+              "settings": {
+                "text": "<p><strong>OPENING HOURS</strong><br/>Mon - Sat : 9:00 AM - 6:00 PM<br/></p>",
+                "hide_br": false,
+                "hide_mb": false,
+                "cl": "",
+                "preset": "custom",
+                "fs": 13,
+                "fsm": 13,
+                "ff": "ft1",
+                "fw": "400",
+                "lh": 2,
+                "tac": false,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            },
+            "social_media_VidQLR": {
+              "type": "social-media",
+              "name": "Social media",
+              "settings": {
+                "style": "2",
+                "sz": 12,
+                "gap": 10,
+                "cl": "#333333",
+                "bg": "#ffffff",
+                "bd": "#cccccc",
+                "clh": "#333333",
+                "bgh": "#f4f4f4",
+                "bdh": "#cccccc",
+                "bdr": 30,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading_cyHKa8",
+            "text_7HXiUK",
+            "text_AzXec8",
+            "divider_hQEtKc",
+            "text_MgEtTY",
+            "social_media_VidQLR"
+          ]
+        }
+      },
+      "block_order": [
+        "group_Uyf9Aw"
+      ],
+      "name": "Contact form",
+      "settings": {
+        "subtitle": "",
+        "title": "",
+        "text": "",
+        "page_width": 1200,
+        "form_title": "",
+        "form_text": "",
+        "show_phone": false,
+        "show_subject": false,
+        "btn-style": "btn1",
+        "dt": true,
+        "form_align": "right",
+        "cwd": 460,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 100,
+        "ssb": 50,
+        "sstm": 25,
+        "ssbm": 25
+      }
+    },
+    "map_kaPkYB": {
+      "type": "map",
+      "settings": {
+        "gmap": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5259.379771794293!2d72.865812180574!3d21.234104747064123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04f395c135803%3A0x761a9432397122ae!2sCyber%20City%2C%20709-711%2C%20near%20SMC%20Moon%20Garden%2C%20Utran%2C%20Surat%2C%20Gujarat%20394105!5e0!3m2!1sen!2sin!4v1785309047555!5m2!1sen!2sin\" width=\"100%\" height=\"500\n\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>",
+        "fullwidth": true,
+        "addbg": false,
+        "bg": "#ffffff",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 50,
+        "ssb": 50,
+        "sstm": 30,
+        "ssbm": 30
+      }
+    }
+  },
+  "order": [
+    "page_banner_6UVUtx",
+    "breadcrumb",
+    "main",
+    "contact_form_xY8t98",
+    "map_kaPkYB"
+  ]
+}

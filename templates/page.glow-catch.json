@@ -1,0 +1,28 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "game": {
+      "type": "skinterro-glow-catch",
+      "settings": {
+        "heading": "Glow Catch",
+        "subheading": "Take your skin from dry to glass skin. Catch what your skin loves, dodge the sun, pollution and junk food, and score 2,000 to win 25% OFF.",
+        "product": "skinterromoisturizer-50ml-all-skin-types",
+        "card_text": "Rice Water, Niacinamide 10% & Matmarine. For all skin types, hydrates and nourishes skin.",
+        "show_side": true,
+        "bottle_image": "shopify://shop_images/skinterro-moisturizer-bottle.png",
+        "reward_code": "GLOWMASTER50"
+      }
+    }
+  },
+  "order": [
+    "game"
+  ]
+}

@@ -1,0 +1,263 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "settings": {
+        "cl": "#111111",
+        "bg": "#def4ff",
+        "fsz": 13,
+        "case": false,
+        "fullwidth": false,
+        "tc": false,
+        "hidemb": false
+      }
+    },
+    "offer_bar_columns_GnAaXN": {
+      "type": "offer-bar-columns",
+      "blocks": {
+        "text_block_GEMCxw": {
+          "type": "text_block",
+          "settings": {
+            "title": "Get 10% Discount on any product using the \"SKINTERRO10\" Coupon Code.",
+            "text": "",
+            "btn": "Use \"SKINTERRO10\"",
+            "url": "",
+            "cl": "#d8598c",
+            "btn-cl": "#ffffff",
+            "btn-bg": "#d8598c",
+            "boxbg": "#fafafa",
+            "boxbgg": "linear-gradient(241deg, rgba(255, 248, 232, 1), rgba(255, 236, 254, 1) 100%)",
+            "bdr": "#ccc",
+            "bdr-style": "dashed",
+            "width": "w-100"
+          }
+        }
+      },
+      "block_order": [
+        "text_block_GEMCxw"
+      ],
+      "disabled": true,
+      "name": "Offer bar : columns",
+      "settings": {
+        "col-gap": 20,
+        "row-gap": 10,
+        "rounded": "round-xs",
+        "htag": "h3",
+        "preset": "h4",
+        "fs": 20,
+        "fsm": 18,
+        "ff": "ft2",
+        "fw": "700",
+        "lh": 1.2,
+        "tpreset": "default",
+        "tfs": 13,
+        "tfsm": 13,
+        "tff": "ft1",
+        "tfw": "400",
+        "tlh": 1.5,
+        "btn-size": "btn-md",
+        "fullwidth": false,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 15,
+        "ssb": 15,
+        "sstm": 10,
+        "ssbm": 10
+      }
+    },
+    "main": {
+      "type": "main-cart",
+      "blocks": {
+        "ship_AMKjy7": {
+          "type": "ship",
+          "settings": {
+            "bm": 20
+          }
+        },
+        "sub_A4QgEy": {
+          "type": "sub",
+          "settings": {
+            "shippingTax": false,
+            "save": true,
+            "cl": "#1b93ca",
+            "bm": 20
+          }
+        },
+        "btn_nmdQej": {
+          "type": "btn",
+          "settings": {
+            "btnco": "btn1",
+            "additionalCheckout": false,
+            "continue": false,
+            "btncn": "btn4",
+            "bm": 5
+          }
+        },
+        "img_TJMMLR": {
+          "type": "img",
+          "settings": {
+            "shopp": true,
+            "bm": 0
+          }
+        }
+      },
+      "block_order": [
+        "ship_AMKjy7",
+        "sub_A4QgEy",
+        "btn_nmdQej",
+        "img_TJMMLR"
+      ],
+      "custom_css": [
+        ".bs-alert {color: #ffffff !important; background-color: #1b93ca !important; border: 1px solid #1b93ca !important;}"
+      ],
+      "settings": {
+        "layout": "1",
+        "pagewidth": 1190,
+        "cart-border": "#1b93ca",
+        "cart-summery": "#def4ff",
+        "headings-fs": 13,
+        "headings-fw": "600",
+        "headings-case": "uppercase",
+        "cart-count": true,
+        "countTime": 30,
+        "countMsg": "Please, hurry! These products are limited, checkout within [time]",
+        "txtcl": "#1b93ca",
+        "timer": "#1b93ca",
+        "txtbg": "#def4ff",
+        "timer_border": "#1b93ca",
+        "shipCalc": false,
+        "shipTtl": "Get Shipping Estimates",
+        "default_country": "India",
+        "shipping-btn": "btn1",
+        "sst": 60,
+        "ssb": 0,
+        "sstm": 30,
+        "ssbm": 0
+      }
+    },
+    "products_rows_bbdNfx": {
+      "type": "products-rows",
+      "name": "Products : rows",
+      "settings": {
+        "collection": "",
+        "products": [
+          "skinterro-facewash-100ml-all-skin-types",
+          "skinterro-toner-100ml-all-skin-types",
+          "skinterro-serum-30ml-all-skin-types",
+          "skinterromoisturizer-50ml-all-skin-types",
+          "skinterro-sunscreen-50ml-all-skin-types"
+        ],
+        "subtitle": "",
+        "title": "DISCOVER OUR BESTSELLERS",
+        "text": "<p>Explore skincare essentials formulated to cleanse, hydrate, brighten, and protect every skin type.</p>",
+        "prbox_style": "grid-6",
+        "show_color_swatch": true,
+        "show_vendor": false,
+        "grid": 5,
+        "gridtb": 3,
+        "gridmb": 2,
+        "rows": 10,
+        "show_view_all": "",
+        "btn-style": "btn4",
+        "btn-size": "btn-md",
+        "fullwidth": true,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    },
+    "products_rows_8XFD6T": {
+      "type": "products-rows",
+      "name": "Products : rows",
+      "settings": {
+        "collection": "combo-products",
+        "products": [],
+        "subtitle": "",
+        "title": "EXPLORE OUR COMBOS",
+        "text": "",
+        "prbox_style": "grid-6",
+        "show_color_swatch": true,
+        "show_vendor": false,
+        "grid": 5,
+        "gridtb": 3,
+        "gridmb": 2,
+        "rows": 10,
+        "show_view_all": "view all combo products",
+        "btn-style": "btn4",
+        "btn-size": "btn-md",
+        "fullwidth": true,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    },
+    "recommanded": {
+      "type": "product-recommendations",
+      "settings": {
+        "subtitle": "",
+        "title": "Recommended products",
+        "text": "",
+        "grid": 5,
+        "gridtb": 3,
+        "gridmb": 2,
+        "limit": 5,
+        "carousel": true,
+        "loop": true,
+        "autoplay": true,
+        "speed": 5,
+        "arrow": true,
+        "arrowm": true,
+        "dot": false,
+        "dotm": false,
+        "fullwidth": true,
+        "addbg": false,
+        "bg": "",
+        "bgg": "",
+        "headings_cl": "#111111",
+        "hidem": false,
+        "hided": false,
+        "sst": 80,
+        "ssb": 50,
+        "sstm": 25,
+        "ssbm": 25
+      }
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "offer_bar_columns_GnAaXN",
+    "main",
+    "products_rows_bbdNfx",
+    "products_rows_8XFD6T",
+    "recommanded"
+  ]
+}

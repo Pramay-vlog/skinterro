@@ -1,0 +1,116 @@
+{%- liquid
+  assign sw_size = settings.sw_size
+  if section.id == 'quick-view'
+    assign sw_size = settings.qvsw_size
+  endif
+-%}
+{%- for value in option.values -%}
+  {%- liquid
+    if settings.b1g1_hide_option_on and option.selected_value != value
+      assign b1g1_opt_name = option.name | downcase | strip
+      assign b1g1_hide_name = settings.b1g1_hide_option | downcase | strip
+      assign b1g1_val = value | append: "" | strip
+      assign b1g1_hide_val = settings.b1g1_hide_value | strip
+      if b1g1_opt_name == b1g1_hide_name and b1g1_val == b1g1_hide_val
+        continue
+      endif
+    endif
+  -%}
+  {%- liquid
+    comment
+      Reset each loop: Liquid keeps assigns from the previous iteration if we do not overwrite them,
+      so a value without a variant image or swatch image would otherwise inherit the prior value's URLs.
+    endcomment
+
+    capture input_dataset
+        if value.product_url != blank
+          echo 'data-product-url="' | append: value.product_url | append: '"'
+        endif
+        echo 'data-option-value-id="' | append: value.id | append: '"'
+    endcapture
+
+    assign swatch_vi_img = nil
+    assign swatch_img = nil
+
+    assign option_disabled = true
+    if value.available
+      assign option_disabled = false
+    endif
+
+    comment
+      product.variants is capped at 250 in Liquid — prefer value.variant; if combo is impossible
+      (e.g. Black+Medium) value.variant may be nil — use any variant with this color for the swatch image.
+    endcomment
+    if value.variant.image != blank
+      assign swatch_vi_img = value.variant.image
+    elsif is_color and product.variants.size > 0
+      assign opt_pos = option.position
+      for v in product.variants
+        assign vr_media = false
+        if opt_pos == 1 and v.option1 == value
+          assign vr_media = true
+        elsif opt_pos == 2 and v.option2 == value
+          assign vr_media = true
+        elsif opt_pos == 3 and v.option3 == value
+          assign vr_media = true
+        endif
+        if vr_media and v.image != blank
+          assign swatch_vi_img = v.image
+          break
+        endif
+      endfor
+    endif
+
+    assign clr_name = value | handle
+    assign swatch_clr = value.swatch.color | default: clr_name
+    if value.swatch.image != blank
+      assign swatch_img = value.swatch.image | image_url: width: 70
+      assign swatch_clr = 'url(' | append: swatch_img | append: ')'
+    endif
+  -%}
+  {%- capture input_id -%}
+    {{ section_id }}-{{ option.position }}-{{ forloop.index0 -}}
+  {%- endcapture -%}
+
+  {%- capture label_unavailable %}
+    <span class="hidden label-unavailable">{{- 'products.product.variant_sold_out_or_unavailable' | t -}}</span>
+  {%- endcapture %}
+
+  {%- if is_color -%}
+      <input type="radio" id="{{ input_id }}" name="{{ option.name }}" value="{{ value | escape }}" form="{{ product_form_id }}"
+          {% if option.selected_value == value %}checked{% endif %} class="swatch-input clr dn{% if option_disabled %} disabled{% endif %}" {{ input_dataset }}>
+      {%- if cltype == 'cs' -%}
+        <label class="swatch-lbl color swatch-{{ value | handle }} {{ sw_size }}" for="{{ input_id }}" style="background:{{ swatch_clr }};">
+            <span class="tooltip-label top">{{ value -}}{%- if option_disabled %}{{ label_unavailable }}{% endif -%}</span>
+        </label>
+      {%- elsif cltype == 'vi' -%}
+        <label class="swatch-lbl color swatch-{{ value | handle }} {{ sw_size }} pr of-hidden" for="{{ input_id }}">
+          {%- if swatch_vi_img != blank -%}
+            {{ swatch_vi_img | image_url: width: 200 | image_tag: class: 'img-fit', loading: 'lazy', widths: '100, 140, 200', sizes: "70px", alt: value | escape }}
+          {%- elsif swatch_img != blank -%}
+            {{ value.swatch.image | image_url: width: 200 | image_tag: class: 'img-fit', loading: 'lazy', widths: '100, 140, 200', sizes: "70px", alt: value | escape }}
+          {%- endif -%}
+          <span class="tooltip-label top">{{ value -}}{%- if option_disabled %}{{ label_unavailable }}{% endif -%}</span>
+        </label>
+      {%- elsif cltype == 'ts' -%}
+        <label class="swatch-lbl" for="{{ input_id }}">
+            {{ value -}}{%- if option_disabled %}{{ label_unavailable }}{% endif -%}
+        </label>
+      {%- elsif cltype == 'tc' -%}
+        <label class="swatch-lbl pill fl f-aic" for="{{ input_id }}">
+            <span class="color swatch-{{ value | handle }}" style="background:{{ swatch_clr }};"></span>
+            {{ value -}}{%- if option_disabled %}{{ label_unavailable }}{% endif -%}
+        </label>
+      {%- elsif cltype == 'ts' -%}
+        <label class="swatch-lbl fl f-aic" for="{{ input_id }}">{{ value -}}{%- if option_disabled %}{{ label_unavailable }}{% endif -%}</label>
+      {%- elsif cltype == 'dd' -%}
+        <option value="{{ value | escape }}" {% if option.selected_value == value %}selected="selected"{% endif %} class="variant-opt clr{% if option_disabled %} disabled{% endif %}" {{ input_dataset }}>{{- value -}}</option>
+      {%- endif -%}
+  {%- elsif othervr == 'sw' and is_color == false -%}
+    <input type="radio" id="{{ input_id }}" name="{{ option.name }}" value="{{ value | escape }}" form="{{ product_form_id }}"
+      {% if option.selected_value == value %}checked{% endif %} class="swatch-input dn{% if option_disabled %} disabled{% endif %}" {{ input_dataset }}>
+      <label class="swatch-lbl" for="{{ input_id }}">{{ value -}}{%- if option_disabled %}{{ label_unavailable }}{% endif -%}</label>
+  {%- else -%}
+    <option value="{{ value | escape }}" {% if option.selected_value == value %}selected="selected"{% endif %} class="variant-opt{% if option_disabled %} disabled{% endif %}" {{ input_dataset }}>{{- value -}}</option>
+  {%- endif -%}
+{%- endfor -%}

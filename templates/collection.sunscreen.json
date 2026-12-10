@@ -1,0 +1,537 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "collection-page-banner",
+      "blocks": {
+        "heading_jR6Ukt": {
+          "type": "heading",
+          "name": "Heading",
+          "settings": {
+            "text": "{{ closest.collection.title }}",
+            "htag": "h1",
+            "hide_mb": false,
+            "cl": "#000000",
+            "preset": "custom-hd",
+            "fs": 22,
+            "fsm": 18,
+            "ff": "ft2",
+            "fw": "600",
+            "text-upper": true,
+            "lh": 1.2,
+            "ls": 0,
+            "isbg": false,
+            "bg": "",
+            "bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "ispd": false,
+            "pd-lr": 0,
+            "pd-tb": 0,
+            "pd-lrm": 0,
+            "pd-tbm": 0,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_jR6Ukt"
+      ],
+      "settings": {
+        "height_desk": 180,
+        "height_tab": 180,
+        "height_mob": 80,
+        "image": "shopify://shop_images/Untitled_design_8.png",
+        "ovr": "rgba(0,0,0,0)",
+        "bg": "#f5f5f5",
+        "bgg": "",
+        "contwd": 1400,
+        "gap": 10,
+        "gapm": 10,
+        "txtpos": "f-aic-md f-jcc-md",
+        "txtposm": "f-aic f-jcc",
+        "align": "center",
+        "alignm": "center",
+        "fullwidth": true,
+        "npd": true,
+        "rounded": "none"
+      }
+    },
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "disabled": true,
+      "settings": {
+        "cl": "#111111",
+        "bg": "#f9f9f9",
+        "fsz": 12,
+        "case": false,
+        "fullwidth": false,
+        "tc": false,
+        "hidemb": false
+      }
+    },
+    "sub-collections": {
+      "type": "sub-collections",
+      "disabled": true,
+      "settings": {
+        "collection": [
+          "best-seller",
+          "clothing",
+          "dresses",
+          "ethnic-wear",
+          "men",
+          "bottoms"
+        ],
+        "gspace": 30,
+        "gspacem": 20,
+        "grid": 6,
+        "gridtb": 5,
+        "gridmb": 2,
+        "style": "1",
+        "ratio": "120",
+        "img_overlay": "#000000",
+        "ovr-direction": "bottom",
+        "irounded": "round-xs",
+        "zoom": true,
+        "count": false,
+        "preset": "custom-hd",
+        "fs": 13,
+        "fsm": 13,
+        "ff": "ft2",
+        "fw": "500",
+        "text-upper": true,
+        "lh": 1.3,
+        "ls": 0,
+        "cl": "#000000",
+        "tbg": "#ffffff",
+        "text_position": "left-50 translate-x50",
+        "text_align": "left-50 translate-x50 tc",
+        "text_padding": 30,
+        "text_padding_tb": 12,
+        "text_margin": 20,
+        "text_margin_mobile": 15,
+        "align": "center",
+        "rounded": "none",
+        "carousel": true,
+        "loop": true,
+        "autoplay": false,
+        "speed": 5,
+        "arrow": true,
+        "arrowm": false,
+        "dot": false,
+        "dotm": false,
+        "fullwidth": false,
+        "npd": false,
+        "addbg": false,
+        "bg": "rgba(0,0,0,0)",
+        "bgg": "",
+        "overlay": "#000000",
+        "hidem": false,
+        "hided": false,
+        "sst": 30,
+        "ssb": 20,
+        "sstm": 15,
+        "ssbm": 0
+      }
+    },
+    "collection": {
+      "type": "main-collection",
+      "blocks": {
+        "menu_sidebar_EFqUDG": {
+          "type": "_menu-sidebar",
+          "name": "Menu",
+          "settings": {
+            "title": "Categories",
+            "side_categories": "",
+            "hidemb": true
+          },
+          "blocks": {}
+        },
+        "filters_hMURwX": {
+          "type": "_filters",
+          "name": "Dynamic filters",
+          "settings": {
+            "flpcnt": false,
+            "clopt": "Color, Colour",
+            "flpill": "Size",
+            "flcolumn": "Size, Brand, Product type",
+            "bar": "#d4d4d4",
+            "bara": "#111111"
+          },
+          "blocks": {}
+        },
+        "products_sidebar_Qq8eLC": {
+          "type": "_products-sidebar",
+          "name": "Products",
+          "settings": {
+            "title": "POPULAR PRODUCTS",
+            "products": [
+              "moonlight-bay-knit",
+              "button-up-top-black",
+              "innerbloom-puffer-jacket",
+              "glove-heel-black"
+            ],
+            "type": "list",
+            "autoplay": true,
+            "speed": 5,
+            "is_btn": false,
+            "btn_txt": "View More",
+            "url": "",
+            "hidemb": true
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "menu_sidebar_EFqUDG",
+        "filters_hMURwX",
+        "products_sidebar_Qq8eLC"
+      ],
+      "settings": {
+        "clttl": false,
+        "climg": false,
+        "des_pos": "1",
+        "talign": false,
+        "pcount": false,
+        "gridicn": true,
+        "sortby": true,
+        "grid": 5,
+        "gridtb": 3,
+        "gridmb": 2,
+        "prpp": 12,
+        "pagination": "button",
+        "filters": false,
+        "sbpos": "left",
+        "flbdr": "#f5f5f5",
+        "flshadow": false,
+        "sdgap": 25,
+        "sdgapm": 20,
+        "show_toggle_icon": false,
+        "ttl_cl": "#111111",
+        "ttlpreset": "custom-hd",
+        "wdTtl": 15,
+        "wdTtlm": 15,
+        "wdTtlft": "ft1",
+        "wdTtlwt": "600",
+        "text_case": "text-upper",
+        "bottom_border": false,
+        "flbtmbdr": "#eeeeee",
+        "opt_fs": 13,
+        "opt_text_case": "ttn",
+        "opt_cl": "#333333",
+        "opt_cl_hov": "#1b93ca",
+        "sw_bdr": "#eeeeee",
+        "sw_bdra": "#000000",
+        "swatch_size": 20,
+        "swatch_rounded": 30,
+        "active_filter_lbl": "#111111",
+        "active_filter_border": "#dddddd",
+        "clear_btn": "#fafafa",
+        "clear_btn_bg": "#111111",
+        "fullwidth": true,
+        "addbg": false,
+        "bg": "#ffffff",
+        "bgg": "",
+        "overlay": "#111111",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    },
+    "faq_TGYbrr": {
+      "type": "faq",
+      "blocks": {
+        "faqs_7GAqqk": {
+          "type": "faqs",
+          "settings": {
+            "title": "What is Skinterro Sunscreen?",
+            "answer": "<p>Skinterro Sunscreen is an <strong>SPF 50, PA+++ broad-spectrum sunscreen</strong> designed to provide daily UV protection while offering a lightweight, comfortable finish. It is formulated with <strong>Niacinamide 10%, Hyaluronic Acid and Beetroot Extract</strong> and is positioned for oily and combination skin.</p>",
+            "open": false
+          }
+        },
+        "faqs_Qmb4Pc": {
+          "type": "faqs",
+          "settings": {
+            "title": "What SPF does Skinterro Sunscreen provide?",
+            "answer": "<p>Skinterro Sunscreen provides <strong>SPF 50</strong> protection and is labeled <strong>PA+++</strong> for broad-spectrum UV protection.</p>",
+            "open": false
+          }
+        },
+        "faqs_CPtf8Y": {
+          "type": "faqs",
+          "settings": {
+            "title": "Is Skinterro Sunscreen suitable for oily skin?",
+            "answer": "<p>Yes. The product is specifically positioned for <strong>oily and combination skin</strong> and has a lightweight texture designed to avoid a heavy, sticky or greasy feel.</p>",
+            "open": false
+          }
+        },
+        "faqs_8fEbqL": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Sunscreen on combination skin?",
+            "answer": "<p>Yes. Skinterro Sunscreen is formulated for <strong>oily and combination skin</strong> and can be incorporated into a daily skincare routine.</p>",
+            "open": false
+          }
+        },
+        "faqs_fQD44L": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Sunscreen contain Niacinamide?",
+            "answer": "<p>Yes. The formula contains <strong>10% Niacinamide</strong>, one of its highlighted ingredients.</p>",
+            "open": false
+          }
+        },
+        "faqs_3i3qjC": {
+          "type": "faqs",
+          "settings": {
+            "title": "What does Niacinamide 10% do in Skinterro Sunscreen?",
+            "answer": "<p>Niacinamide is a well-known skincare ingredient commonly used in routines focused on balanced-looking, healthy-looking and more even-looking skin. Skinterro Sunscreen contains it at a <strong>10% concentration</strong>.</p>",
+            "open": false
+          }
+        },
+        "faqs_d6NURz": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Sunscreen contain Hyaluronic Acid?",
+            "answer": "<p>Yes. The ingredient list contains <strong>Sodium Hyaluronate</strong>, a form of Hyaluronic Acid commonly used in skincare formulations to support hydration and a moisturized skin feel.</p>",
+            "open": false
+          }
+        },
+        "faqs_bpJkLB": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Sunscreen contain Beetroot Extract?",
+            "answer": "<p>Yes. <strong>Beetroot Extract</strong> is included in the formula and is one of the highlighted ingredients of the product.</p>",
+            "open": false
+          }
+        },
+        "faqs_PqE8CC": {
+          "type": "faqs",
+          "settings": {
+            "title": "Is Skinterro Sunscreen lightweight?",
+            "answer": "<p>Yes. The product is described as having a <strong>lightweight, fast-absorbing texture</strong> designed to absorb without leaving a heavy, sticky or greasy feel.</p>",
+            "open": false
+          }
+        },
+        "faqs_dnLiyc": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Sunscreen feel greasy on the skin?",
+            "answer": "<p>The product is designed specifically to avoid a heavy, sticky or greasy feel and is positioned as a lightweight sunscreen suitable for oily and combination skin.</p>",
+            "open": false
+          }
+        },
+        "faqs_mY3ddN": {
+          "type": "faqs",
+          "settings": {
+            "title": "How much sunscreen should I apply?",
+            "answer": "<p>The product directions recommend applying a <strong>generous amount</strong> evenly to your face and neck. Adequate sunscreen application is important for achieving the protection indicated on the product.</p>",
+            "open": false
+          }
+        },
+        "faqs_eBqXKk": {
+          "type": "faqs",
+          "settings": {
+            "title": "How should I apply Skinterro Sunscreen?",
+            "answer": "<p>Apply a generous amount evenly to your face and neck. Spread it thoroughly over exposed areas and allow it to settle comfortably on the skin before continuing with makeup or other products, if applicable.</p>",
+            "open": false
+          }
+        },
+        "faqs_CYteRj": {
+          "type": "faqs",
+          "settings": {
+            "title": "When should I apply Skinterro Sunscreen?",
+            "answer": "<p>Apply Skinterro Sunscreen during your <strong>daytime skincare routine</strong>, preferably as the final step of your skincare routine before sun exposure.</p>",
+            "open": false
+          }
+        },
+        "faqs_jKJDUD": {
+          "type": "faqs",
+          "settings": {
+            "title": "Should I use sunscreen every day?",
+            "answer": "<p>Yes. UV exposure can occur during everyday activities, so sunscreen can be an important part of a daily daytime skincare routine.</p>",
+            "open": false
+          }
+        },
+        "faqs_YFgUhF": {
+          "type": "faqs",
+          "settings": {
+            "title": "How often should I reapply Skinterro Sunscreen?",
+            "answer": "<p>The product directions recommend <strong>reapplying every 2 hours</strong>, or immediately after sweating or swimming.</p>",
+            "open": false
+          }
+        },
+        "faqs_yz6bAN": {
+          "type": "faqs",
+          "settings": {
+            "title": "Do I need to reapply sunscreen after sweating?",
+            "answer": "<p>Yes. The product directions specifically recommend reapplying <strong>immediately after sweating</strong> to maintain your sunscreen routine.</p>",
+            "open": false
+          }
+        },
+        "faqs_AiFBHf": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Sunscreen after swimming?",
+            "answer": "<p>Yes, but the product directions recommend <strong>reapplying immediately after swimming</strong>.</p>",
+            "open": false
+          }
+        },
+        "faqs_bejDnz": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Sunscreen under makeup?",
+            "answer": "<p>Yes. Its lightweight, fast-absorbing texture makes it suitable for use as part of a daytime skincare routine before makeup. Allow the sunscreen to settle before applying makeup.</p>",
+            "open": false
+          }
+        },
+        "faqs_QkFjTU": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Sunscreen after moisturizer?",
+            "answer": "<p>Yes. If you use a moisturizer in your routine, sunscreen should generally be applied <strong>after moisturizer</strong> during the daytime.</p>",
+            "open": false
+          }
+        },
+        "faqs_Q4MATq": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Sunscreen with serum?",
+            "answer": "<p>Yes. A simple daytime routine can be <strong>Face Wash → Serum → Moisturizer → Sunscreen</strong>. Allow each skincare product to absorb before applying the next one.</p>",
+            "open": false
+          }
+        },
+        "faqs_eLz7yH": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can Skinterro Sunscreen help protect skin from sun-related concerns?",
+            "answer": "<p>Yes. The sunscreen is formulated with <strong>SPF 50 and PA+++ broad-spectrum UV protection</strong> and is designed to help protect exposed skin from UV radiation that can contribute to sunburn, tanning and other visible signs of sun exposure.</p>",
+            "open": false
+          }
+        },
+        "faqs_WACQBa": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can Skinterro Sunscreen help with the appearance of sun spots and dark marks?",
+            "answer": "<p>The product is positioned to help protect against UV exposure that can contribute to sun-related skin concerns. It also contains <strong>Niacinamide 10%</strong>, which is commonly used in skincare routines focused on more even-looking skin. Individual results may vary.</p>",
+            "open": false
+          }
+        },
+        "faqs_9FDXhN": {
+          "type": "faqs",
+          "settings": {
+            "title": "Is Skinterro Sunscreen suitable for sensitive skin?",
+            "answer": "<p>The product is primarily positioned for <strong>oily and combination skin</strong>. If you have sensitive skin, perform a patch test before regular use and discontinue use if significant irritation occurs.</p>",
+            "open": false
+          }
+        },
+        "faqs_4J4BzB": {
+          "type": "faqs",
+          "settings": {
+            "title": "Is Skinterro Sunscreen sulphate-free and paraben-free?",
+            "answer": "<p>Yes. The packaging identifies the product as <strong>Sulphate Free, Paraben Free, Cruelty Free and Gluten Free</strong>.</p>",
+            "open": false
+          }
+        },
+        "faqs_iXHBPF": {
+          "type": "faqs",
+          "settings": {
+            "title": "How much Skinterro Sunscreen comes in one pack?",
+            "answer": "<p>Skinterro Sunscreen comes in a <strong>50 ml</strong> pack.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "faqs_7GAqqk",
+        "faqs_Qmb4Pc",
+        "faqs_CPtf8Y",
+        "faqs_8fEbqL",
+        "faqs_fQD44L",
+        "faqs_3i3qjC",
+        "faqs_d6NURz",
+        "faqs_bpJkLB",
+        "faqs_PqE8CC",
+        "faqs_dnLiyc",
+        "faqs_mY3ddN",
+        "faqs_eBqXKk",
+        "faqs_CYteRj",
+        "faqs_jKJDUD",
+        "faqs_YFgUhF",
+        "faqs_yz6bAN",
+        "faqs_AiFBHf",
+        "faqs_bejDnz",
+        "faqs_QkFjTU",
+        "faqs_Q4MATq",
+        "faqs_eLz7yH",
+        "faqs_WACQBa",
+        "faqs_9FDXhN",
+        "faqs_4J4BzB",
+        "faqs_iXHBPF"
+      ],
+      "name": "FAQs",
+      "settings": {
+        "subtitle": "",
+        "title": "FAQs",
+        "text": "",
+        "page_width": 900,
+        "accor": true,
+        "acc_style": "2",
+        "tcl": "#222",
+        "tfs": 22,
+        "tfsm": 20,
+        "tfw": "600",
+        "qu": "#222",
+        "fs": 14,
+        "fsm": 14,
+        "fw": "600",
+        "an": "#333",
+        "fst": 13,
+        "fsmt": 13,
+        "bdr": "#1b93ca",
+        "links": false,
+        "lfs": 15,
+        "lfsm": 14,
+        "lfw": "600",
+        "lcl": "#444",
+        "lclh": "#000",
+        "lbg": "#fff",
+        "lbd": "#1b93ca",
+        "fullwidth": true,
+        "addbg": true,
+        "bg": "#def4ff",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "breadcrumb",
+    "sub-collections",
+    "collection",
+    "faq_TGYbrr"
+  ]
+}

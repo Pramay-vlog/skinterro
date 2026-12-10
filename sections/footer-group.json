@@ -1,0 +1,368 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Footer Group",
+  "type": "footer",
+  "sections": {
+    "apps_jEE7fe": {
+      "type": "apps",
+      "blocks": {
+        "whatmore_shoppable_videos_app_block_pFjKXi": {
+          "type": "shopify://apps/whatmore-shoppable-videos/blocks/app-block/20db8a72-315a-4364-8885-64219ee48303",
+          "settings": {
+            "heading": "",
+            "subheading": "W",
+            "widget-identity": "wgt_default",
+            "template-type": "template-h",
+            "title-font-size": 30,
+            "title-font-size-portrait": 24,
+            "subtitle-font-size": 18,
+            "subtitle-font-size-portrait": 14,
+            "landscape-padding": 40,
+            "top-bottom-padding": 20,
+            "scroll-video-tile-size": 80,
+            "scroll-video-tile-size-portrait": 80,
+            "min-height": 380
+          }
+        }
+      },
+      "block_order": [
+        "whatmore_shoppable_videos_app_block_pFjKXi"
+      ],
+      "settings": {
+        "fullwidth": false,
+        "npd": true,
+        "addbg": false,
+        "bg": "#fff",
+        "bgg": "",
+        "overlay": "#0000004f",
+        "headings_cl": "",
+        "sst": 30,
+        "ssb": 30,
+        "sstm": 15,
+        "ssbm": 15,
+        "hidem": false,
+        "hided": false
+      }
+    },
+    "text_with_icons_GzzPfi": {
+      "type": "text-with-icons",
+      "blocks": {
+        "text_block_6dwxKW": {
+          "type": "text_block",
+          "name": "Column",
+          "settings": {
+            "icon": "custom",
+            "image": "shopify://shop_images/5_0703d8a1-99ca-4a30-a33a-dd9cacbeb328.png",
+            "title": "SULPHATE FREE",
+            "textsub": "",
+            "hide_br": false,
+            "url": ""
+          }
+        },
+        "text_block_9x4nBN": {
+          "type": "text_block",
+          "name": "Column",
+          "settings": {
+            "icon": "custom",
+            "image": "shopify://shop_images/6.png",
+            "title": "PARABEN FREE",
+            "textsub": "",
+            "hide_br": false,
+            "url": ""
+          }
+        },
+        "text_block_gUTx6T": {
+          "type": "text_block",
+          "name": "Column",
+          "settings": {
+            "icon": "custom",
+            "image": "shopify://shop_images/7.png",
+            "title": "CRUELTY FREE",
+            "textsub": "",
+            "hide_br": false,
+            "url": ""
+          }
+        },
+        "text_block_gUkeCt": {
+          "type": "text_block",
+          "name": "Column",
+          "settings": {
+            "icon": "custom",
+            "image": "shopify://shop_images/8.png",
+            "title": "GLUTEN FREE",
+            "textsub": "",
+            "hide_br": false,
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_block_6dwxKW",
+        "text_block_9x4nBN",
+        "text_block_gUTx6T",
+        "text_block_gUkeCt"
+      ],
+      "name": "Text with icons",
+      "settings": {
+        "subtitle": "",
+        "title": "YOUR SAFETY COMES FIRST",
+        "text": "",
+        "col-gap": 50,
+        "row-gap": 20,
+        "grid": 4,
+        "gridtb": 4,
+        "gridmb": 2,
+        "style": "stl1",
+        "showicn": true,
+        "icns": 35,
+        "icnsm": 35,
+        "icn_cl": "#5c4740",
+        "htag": "h3",
+        "preset_ttl": "h6",
+        "ttl_fs": 15,
+        "ttl_fsm": 13,
+        "ttl_ff": "ft2",
+        "ttl_fw": "600",
+        "ttl_lh": 1.3,
+        "preset_text": "custom",
+        "text_fs": 13,
+        "text_fsm": 13,
+        "text_fw": "400",
+        "text_lh": 1.5,
+        "cl": "#222222",
+        "box": false,
+        "boxbg": "#eeeeee",
+        "bdr": "#ffffff",
+        "rounded": "round-sm",
+        "carousel": false,
+        "loop": true,
+        "autoplay": false,
+        "speed": 5,
+        "arrow": false,
+        "arrowm": false,
+        "dot": false,
+        "dotm": false,
+        "fullwidth": false,
+        "addbg": true,
+        "bg": "#def4ff",
+        "bgg": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 80,
+        "ssb": 80,
+        "sstm": 30,
+        "ssbm": 30
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "footer_contact_details_gBjNq8": {
+          "type": "_footer-contact-details",
+          "name": "Contact details",
+          "settings": {
+            "title": "CONTACT US",
+            "logo-wd": 100,
+            "address": "<p><a href=\"https://maps.app.goo.gl/EZNrapB9BkMhKx2T7\" title=\"https://maps.app.goo.gl/EZNrapB9BkMhKx2T7\">1310, 13th Floor, Cyber City,<br/>Near Silver Trade Center,<br/>Utran, Surat – 394105, Gujarat, India.</a></p>",
+            "phone": "Phone : <a href=\"tel:+91 91991 70370\" title=\"tel:+91 91991 70370\">+91 91991 70370</a>",
+            "email": "Email : <a href=\"mailto:glow@skinterro.com\">glow@skinterro.com</a>",
+            "icons": true,
+            "width": "wd20",
+            "hide_desk": false,
+            "hidem": false
+          },
+          "blocks": {
+            "social-media": {
+              "type": "social-media",
+              "disabled": true,
+              "static": true,
+              "settings": {
+                "style": "2",
+                "sz": 12,
+                "gap": 10,
+                "cl": "#333333",
+                "bg": "#f4f4f4",
+                "bd": "#cccccc",
+                "clh": "#333333",
+                "bgh": "#f4f4f4",
+                "bdh": "#cccccc",
+                "bdr": 30,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": []
+        },
+        "footer_menu_6hbD9y": {
+          "type": "_footer-menu",
+          "name": "Menu",
+          "settings": {
+            "title": "QUICK LINKS",
+            "menu": "quick-links",
+            "direction": "vl-links",
+            "width": "wd20",
+            "hide_desk": false,
+            "hidem": false
+          },
+          "blocks": {}
+        },
+        "footer_menu_Lxc4yY": {
+          "type": "_footer-menu",
+          "name": "Menu",
+          "settings": {
+            "title": "QUICK SHOP",
+            "menu": "quick-shop",
+            "direction": "vl-links",
+            "width": "wd20",
+            "hide_desk": false,
+            "hidem": false
+          },
+          "blocks": {}
+        },
+        "footer_menu_X9nkXF": {
+          "type": "_footer-menu",
+          "name": "Menu",
+          "settings": {
+            "title": "POLICIES",
+            "menu": "policies",
+            "direction": "vl-links",
+            "width": "wd20",
+            "hide_desk": false,
+            "hidem": false
+          },
+          "blocks": {}
+        },
+        "footer_custom_block_EtcGmC": {
+          "type": "_footer-custom-block",
+          "name": "Custom block",
+          "settings": {
+            "title": "",
+            "width": "wd25",
+            "hide_desk": false,
+            "hidem": false
+          },
+          "blocks": {
+            "text_KRmbye": {
+              "type": "text",
+              "name": "Text",
+              "settings": {
+                "text": "",
+                "hide_br": false,
+                "hide_mb": false,
+                "cl": "",
+                "preset": "default",
+                "fs": 14,
+                "fsm": 13,
+                "ff": "ft1",
+                "fw": "400",
+                "lh": 1.6,
+                "tac": false,
+                "mb": 20,
+                "mbm": 20
+              },
+              "blocks": {}
+            },
+            "email_signup_kVdMDx": {
+              "type": "email-signup",
+              "name": "Email signup",
+              "disabled": true,
+              "settings": {
+                "style": "def",
+                "rounded": "none",
+                "cl": "#000000",
+                "bg": "#ffffff",
+                "bdr-cl": "#1b93ca",
+                "display": "icon",
+                "text": "Sign Up",
+                "btn-style": "btn1",
+                "width": "fill",
+                "ct_width": "500px",
+                "widthm": "fill",
+                "ct_widthm": "500px",
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            },
+            "social-media": {
+              "type": "social-media",
+              "static": true,
+              "settings": {
+                "style": "1",
+                "sz": 12,
+                "gap": 10,
+                "cl": "#000000",
+                "bg": "#f4f4f4",
+                "bd": "#cccccc",
+                "clh": "#1b93ca",
+                "bgh": "#f4f4f4",
+                "bdh": "#cccccc",
+                "bdr": 30,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_KRmbye",
+            "email_signup_kVdMDx"
+          ]
+        }
+      },
+      "block_order": [
+        "footer_contact_details_gBjNq8",
+        "footer_menu_6hbD9y",
+        "footer_menu_Lxc4yY",
+        "footer_menu_X9nkXF",
+        "footer_custom_block_EtcGmC"
+      ],
+      "settings": {
+        "fullwidth": false,
+        "space": true,
+        "copyright_text": "© [year], Skinterro. All rights reserved.",
+        "show_payment": true,
+        "payimgwd": 300,
+        "m_text_center": false,
+        "m_accordion": true,
+        "bdrm": "#fbf5f0",
+        "tcl": "#1b93ca",
+        "tpreset": "h5",
+        "tfs": 14,
+        "tfsm": 14,
+        "tff": "ft2",
+        "tfw": "600",
+        "tlh": 1.2,
+        "tls": 0,
+        "cl": "#333333",
+        "clh": "#ca192c",
+        "fs": 13,
+        "fsm": 13,
+        "bg": "#ffffff",
+        "bgg": "",
+        "bgrep": "no-repeat",
+        "bgpos": "center_center",
+        "bgsz": "cover",
+        "bgat": "inherit",
+        "bdr": "#eeeeee",
+        "show_designby": true
+      }
+    }
+  },
+  "order": [
+    "apps_jEE7fe",
+    "text_with_icons_GzzPfi",
+    "footer"
+  ]
+}

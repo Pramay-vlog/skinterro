@@ -1,0 +1,546 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "collection-page-banner",
+      "blocks": {
+        "heading_jR6Ukt": {
+          "type": "heading",
+          "name": "Heading",
+          "settings": {
+            "text": "{{ closest.collection.title }}",
+            "htag": "h1",
+            "hide_mb": false,
+            "cl": "#000000",
+            "preset": "custom-hd",
+            "fs": 22,
+            "fsm": 18,
+            "ff": "ft2",
+            "fw": "600",
+            "text-upper": true,
+            "lh": 1.2,
+            "ls": 0,
+            "isbg": false,
+            "bg": "",
+            "bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "ispd": false,
+            "pd-lr": 0,
+            "pd-tb": 0,
+            "pd-lrm": 0,
+            "pd-tbm": 0,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_jR6Ukt"
+      ],
+      "settings": {
+        "height_desk": 180,
+        "height_tab": 180,
+        "height_mob": 80,
+        "image": "shopify://shop_images/Untitled_design_8.png",
+        "ovr": "rgba(0,0,0,0)",
+        "bg": "#f5f5f5",
+        "bgg": "",
+        "contwd": 1400,
+        "gap": 10,
+        "gapm": 10,
+        "txtpos": "f-aic-md f-jcc-md",
+        "txtposm": "f-aic f-jcc",
+        "align": "center",
+        "alignm": "center",
+        "fullwidth": true,
+        "npd": true,
+        "rounded": "none"
+      }
+    },
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "disabled": true,
+      "settings": {
+        "cl": "#111111",
+        "bg": "#f9f9f9",
+        "fsz": 12,
+        "case": false,
+        "fullwidth": false,
+        "tc": false,
+        "hidemb": false
+      }
+    },
+    "sub-collections": {
+      "type": "sub-collections",
+      "disabled": true,
+      "settings": {
+        "collection": [
+          "best-seller",
+          "clothing",
+          "dresses",
+          "ethnic-wear",
+          "men",
+          "bottoms"
+        ],
+        "gspace": 30,
+        "gspacem": 20,
+        "grid": 6,
+        "gridtb": 5,
+        "gridmb": 2,
+        "style": "1",
+        "ratio": "120",
+        "img_overlay": "#000000",
+        "ovr-direction": "bottom",
+        "irounded": "round-xs",
+        "zoom": true,
+        "count": false,
+        "preset": "custom-hd",
+        "fs": 13,
+        "fsm": 13,
+        "ff": "ft2",
+        "fw": "500",
+        "text-upper": true,
+        "lh": 1.3,
+        "ls": 0,
+        "cl": "#000000",
+        "tbg": "#ffffff",
+        "text_position": "left-50 translate-x50",
+        "text_align": "left-50 translate-x50 tc",
+        "text_padding": 30,
+        "text_padding_tb": 12,
+        "text_margin": 20,
+        "text_margin_mobile": 15,
+        "align": "center",
+        "rounded": "none",
+        "carousel": true,
+        "loop": true,
+        "autoplay": false,
+        "speed": 5,
+        "arrow": true,
+        "arrowm": false,
+        "dot": false,
+        "dotm": false,
+        "fullwidth": false,
+        "npd": false,
+        "addbg": false,
+        "bg": "rgba(0,0,0,0)",
+        "bgg": "",
+        "overlay": "#000000",
+        "hidem": false,
+        "hided": false,
+        "sst": 30,
+        "ssb": 20,
+        "sstm": 15,
+        "ssbm": 0
+      }
+    },
+    "collection": {
+      "type": "main-collection",
+      "blocks": {
+        "menu_sidebar_EFqUDG": {
+          "type": "_menu-sidebar",
+          "name": "Menu",
+          "settings": {
+            "title": "Categories",
+            "side_categories": "",
+            "hidemb": true
+          },
+          "blocks": {}
+        },
+        "filters_hMURwX": {
+          "type": "_filters",
+          "name": "Dynamic filters",
+          "settings": {
+            "flpcnt": false,
+            "clopt": "Color, Colour",
+            "flpill": "Size",
+            "flcolumn": "Size, Brand, Product type",
+            "bar": "#d4d4d4",
+            "bara": "#111111"
+          },
+          "blocks": {}
+        },
+        "products_sidebar_Qq8eLC": {
+          "type": "_products-sidebar",
+          "name": "Products",
+          "settings": {
+            "title": "POPULAR PRODUCTS",
+            "products": [
+              "moonlight-bay-knit",
+              "button-up-top-black",
+              "innerbloom-puffer-jacket",
+              "glove-heel-black"
+            ],
+            "type": "list",
+            "autoplay": true,
+            "speed": 5,
+            "is_btn": false,
+            "btn_txt": "View More",
+            "url": "",
+            "hidemb": true
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "menu_sidebar_EFqUDG",
+        "filters_hMURwX",
+        "products_sidebar_Qq8eLC"
+      ],
+      "settings": {
+        "clttl": false,
+        "climg": false,
+        "des_pos": "1",
+        "talign": false,
+        "pcount": false,
+        "gridicn": true,
+        "sortby": true,
+        "grid": 5,
+        "gridtb": 3,
+        "gridmb": 2,
+        "prpp": 12,
+        "pagination": "button",
+        "filters": false,
+        "sbpos": "left",
+        "flbdr": "#f5f5f5",
+        "flshadow": false,
+        "sdgap": 25,
+        "sdgapm": 20,
+        "show_toggle_icon": false,
+        "ttl_cl": "#111111",
+        "ttlpreset": "custom-hd",
+        "wdTtl": 15,
+        "wdTtlm": 15,
+        "wdTtlft": "ft1",
+        "wdTtlwt": "600",
+        "text_case": "text-upper",
+        "bottom_border": false,
+        "flbtmbdr": "#eeeeee",
+        "opt_fs": 13,
+        "opt_text_case": "ttn",
+        "opt_cl": "#333333",
+        "opt_cl_hov": "#1b93ca",
+        "sw_bdr": "#eeeeee",
+        "sw_bdra": "#000000",
+        "swatch_size": 20,
+        "swatch_rounded": 30,
+        "active_filter_lbl": "#111111",
+        "active_filter_border": "#dddddd",
+        "clear_btn": "#fafafa",
+        "clear_btn_bg": "#111111",
+        "fullwidth": true,
+        "addbg": false,
+        "bg": "#ffffff",
+        "bgg": "",
+        "overlay": "#111111",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    },
+    "faq_qkf3NW": {
+      "type": "faq",
+      "blocks": {
+        "faqs_LYGAML": {
+          "type": "faqs",
+          "settings": {
+            "title": "What is Skinterro Rice Water, Niacinamide 10% & Matmarine Moisturizer?",
+            "answer": "<p>Skinterro Moisturizer is a lightweight, fast-absorbing moisturizer formulated to hydrate and nourish the skin. It combines <strong>Rice Water, Niacinamide 10%, Matmarine, Vitamin C, Hyaluronic Acid, Vitamin E and Ferulic Acid</strong> with other skin-conditioning ingredients.</p>",
+            "open": false
+          }
+        },
+        "faqs_LJexgB": {
+          "type": "faqs",
+          "settings": {
+            "title": "Is Skinterro Moisturizer suitable for all skin types?",
+            "answer": "<p>Yes. The product is labeled <strong>for all skin types</strong>. However, individual skin can respond differently to skincare ingredients, so a patch test is recommended before regular use.</p>",
+            "open": false
+          }
+        },
+        "faqs_gVQV8T": {
+          "type": "faqs",
+          "settings": {
+            "title": "What are the key ingredients in Skinterro Moisturizer?",
+            "answer": "<p>The key ingredients highlighted for the product are <strong>Rice Water, Niacinamide 10% and Matmarine</strong>. The formula also contains <strong>Vitamin C, Hyaluronic Acid, Vitamin E, Ferulic Acid, Pro-Vitamin B5, Allantoin and Cucumber Extract</strong>.</p>",
+            "open": false
+          }
+        },
+        "faqs_XHcYLb": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Moisturizer contain Niacinamide?",
+            "answer": "<p>Yes. Skinterro Moisturizer contains <strong>10% Niacinamide</strong>, one of the key ingredients of the formula.</p>",
+            "open": false
+          }
+        },
+        "faqs_KedqAc": {
+          "type": "faqs",
+          "settings": {
+            "title": "What does Niacinamide 10% do in this moisturizer?",
+            "answer": "<p>Niacinamide is a well-known skincare ingredient that complements routines focused on healthy-looking, balanced and more even-looking skin. Skinterro Moisturizer contains it at <strong>10%</strong>.</p>",
+            "open": false
+          }
+        },
+        "faqs_8mGNyn": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Moisturizer contain Vitamin C?",
+            "answer": "<p>Yes. The ingredient list includes <strong>3-O-Ethyl Ascorbic Acid (Vitamin C)</strong>, a stable form of Vitamin C used in skincare formulations.</p>",
+            "open": false
+          }
+        },
+        "faqs_dBBfNN": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Moisturizer contain Hyaluronic Acid?",
+            "answer": "<p>Yes. The formula contains <strong>Sodium Hyaluronate</strong>, a form of Hyaluronic Acid commonly used in skincare to support hydration and a moisturized skin feel.</p>",
+            "open": false
+          }
+        },
+        "faqs_PwV37L": {
+          "type": "faqs",
+          "settings": {
+            "title": "What is Matmarine in the Skinterro Moisturizer?",
+            "answer": "<p>Matmarine is one of the key ingredients highlighted on the product packaging. It is included as part of the formula's skin-conditioning and hydration-focused approach.</p>",
+            "open": false
+          }
+        },
+        "faqs_ydWqFi": {
+          "type": "faqs",
+          "settings": {
+            "title": "What is Rice Water used for in this moisturizer?",
+            "answer": "<p>Rice Water is one of the highlighted ingredients of Skinterro Moisturizer and complements the formula's nourishing and skin-care-focused positioning.</p>",
+            "open": false
+          }
+        },
+        "faqs_Hr6NcR": {
+          "type": "faqs",
+          "settings": {
+            "title": "Is Skinterro Moisturizer suitable for oily skin?",
+            "answer": "<p>Yes. The product is labeled for all skin types and has a <strong>lightweight, fast-absorbing texture</strong>. It can be incorporated into an oily-skin routine, depending on individual skin preferences.</p>",
+            "open": false
+          }
+        },
+        "faqs_7FM3WC": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Moisturizer if I have dry skin?",
+            "answer": "<p>Yes. The moisturizer is designed to hydrate and nourish the skin and contains ingredients such as <strong>Glycerin, Sodium Hyaluronate and Propanediol</strong> that support a hydrated skin feel.</p>",
+            "open": false
+          }
+        },
+        "faqs_xe7XD4": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use this moisturizer on combination skin?",
+            "answer": "<p>Yes. Since the product is labeled for all skin types and has a lightweight texture, it can be incorporated into a combination-skin routine.</p>",
+            "open": false
+          }
+        },
+        "faqs_x7VHgN": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can sensitive skin use Skinterro Moisturizer?",
+            "answer": "<p>The product is labeled for all skin types, but sensitive skin can respond differently to cosmetic ingredients. A patch test before regular use is recommended.</p>",
+            "open": false
+          }
+        },
+        "faqs_GiLRcg": {
+          "type": "faqs",
+          "settings": {
+            "title": "How should I use Skinterro Moisturizer?",
+            "answer": "<p>After cleansing your face, dispense <strong>2–3 drops</strong> onto your fingertips. Apply evenly over your face and neck and gently massage until fully absorbed.</p>",
+            "open": false
+          }
+        },
+        "faqs_e76P3L": {
+          "type": "faqs",
+          "settings": {
+            "title": "When should I use this moisturizer?",
+            "answer": "<p>It can be incorporated into both your <strong>morning and evening skincare routines</strong>. During the daytime, follow your skincare routine with sunscreen for protection.</p>",
+            "open": false
+          }
+        },
+        "faqs_yNHqTt": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Moisturizer after serum?",
+            "answer": "<p>Yes. A simple routine can be:</p><p><strong>Face Wash → Toner → Serum → Moisturizer → Sunscreen (daytime)</strong></p>",
+            "open": false
+          }
+        },
+        "faqs_4RY4cM": {
+          "type": "faqs",
+          "settings": {
+            "title": "Should I apply sunscreen after this moisturizer?",
+            "answer": "<p>Yes. During the daytime, sunscreen should be applied after your moisturizer as the final step of your skincare routine.</p>",
+            "open": false
+          }
+        },
+        "faqs_dPDzXr": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Moisturizer at night?",
+            "answer": "<p>Yes. It can be used as part of your nighttime skincare routine after cleansing and other suitable leave-on skincare products.</p>",
+            "open": false
+          }
+        },
+        "faqs_hGBFhb": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Moisturizer help hydrate the skin?",
+            "answer": "<p>Yes. Hydration is one of the primary purposes of the moisturizer. The formula contains <strong>Sodium Hyaluronate, Glycerin, Propanediol and other moisturizing ingredients</strong> designed to support a hydrated and comfortable skin feel.</p>",
+            "open": false
+          }
+        },
+        "faqs_Y8mjMH": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Moisturizer help with dull-looking skin?",
+            "answer": "<p>The formula is positioned as a brightening-focused moisturizer and contains <strong>Vitamin C and Niacinamide 10%</strong>, ingredients commonly used in skincare routines focused on improving the appearance of dull-looking skin.</p>",
+            "open": false
+          }
+        },
+        "faqs_TFgCDE": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can this moisturizer help improve the appearance of uneven-looking skin?",
+            "answer": "<p>The formula contains <strong>Niacinamide 10% and Vitamin C</strong>, which are commonly included in skincare routines focused on more even-looking skin. Individual results can vary.</p>",
+            "open": false
+          }
+        },
+        "faqs_8XJg3V": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Moisturizer contain Vitamin E?",
+            "answer": "<p>Yes. The ingredient list contains <strong>Tocopheryl Acetate (Vitamin E)</strong>, which is included as part of the moisturizing and skin-conditioning formulation.</p>",
+            "open": false
+          }
+        },
+        "faqs_MqTFtQ": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Moisturizer contain Ferulic Acid?",
+            "answer": "<p>Yes. <strong>Ferulic Acid</strong> is included in the ingredient list and is also mentioned in the product description as part of the advanced serum-like skincare formula.</p>",
+            "open": false
+          }
+        },
+        "faqs_B3QbMi": {
+          "type": "faqs",
+          "settings": {
+            "title": "Is Skinterro Moisturizer sulphate-free and paraben-free?",
+            "answer": "<p>Yes. The product packaging identifies the moisturizer as <strong>Sulphate Free, Paraben Free, Cruelty Free and Gluten Free</strong>.</p>",
+            "open": false
+          }
+        },
+        "faqs_zWcVWq": {
+          "type": "faqs",
+          "settings": {
+            "title": "How much Skinterro Moisturizer comes in one pack?",
+            "answer": "<p>Skinterro Moisturizer comes in a <strong>50 ml</strong> pack.</p>",
+            "open": false
+          }
+        },
+        "faqs_iP7BxU": {
+          "type": "faqs",
+          "settings": {
+            "title": "Should I patch test Skinterro Moisturizer before use?",
+            "answer": "<p>Yes. The product packaging recommends a <strong>patch test before use</strong>. This is especially useful when introducing a new skincare product containing multiple active and skin-conditioning ingredients.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "faqs_LYGAML",
+        "faqs_LJexgB",
+        "faqs_gVQV8T",
+        "faqs_XHcYLb",
+        "faqs_KedqAc",
+        "faqs_8mGNyn",
+        "faqs_dBBfNN",
+        "faqs_PwV37L",
+        "faqs_ydWqFi",
+        "faqs_Hr6NcR",
+        "faqs_7FM3WC",
+        "faqs_xe7XD4",
+        "faqs_x7VHgN",
+        "faqs_GiLRcg",
+        "faqs_e76P3L",
+        "faqs_yNHqTt",
+        "faqs_4RY4cM",
+        "faqs_dPDzXr",
+        "faqs_hGBFhb",
+        "faqs_Y8mjMH",
+        "faqs_TFgCDE",
+        "faqs_8XJg3V",
+        "faqs_MqTFtQ",
+        "faqs_B3QbMi",
+        "faqs_zWcVWq",
+        "faqs_iP7BxU"
+      ],
+      "name": "FAQs",
+      "settings": {
+        "subtitle": "",
+        "title": "FAQs",
+        "text": "",
+        "page_width": 900,
+        "accor": true,
+        "acc_style": "2",
+        "tcl": "#222",
+        "tfs": 22,
+        "tfsm": 20,
+        "tfw": "600",
+        "qu": "#222",
+        "fs": 14,
+        "fsm": 14,
+        "fw": "600",
+        "an": "#333",
+        "fst": 13,
+        "fsmt": 13,
+        "bdr": "#1b93ca",
+        "links": false,
+        "lfs": 15,
+        "lfsm": 14,
+        "lfw": "600",
+        "lcl": "#444",
+        "lclh": "#000",
+        "lbg": "#fff",
+        "lbd": "#1b93ca",
+        "fullwidth": true,
+        "addbg": true,
+        "bg": "#def4ff",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "breadcrumb",
+    "sub-collections",
+    "collection",
+    "faq_qkf3NW"
+  ]
+}

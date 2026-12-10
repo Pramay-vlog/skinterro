@@ -1,0 +1,260 @@
+{%- liquid
+    assign section_st = section.settings
+    assign block_st = block.settings
+	assign drower = ''
+	assign flclass = 'f-wrap col-gap'
+	assign bgttl = ''
+	if section_st.sbpos != 'top'
+		assign drower = 'open'
+		assign flclass = 'f-col w-100'
+		assign bgttl = 'hide'
+	endif
+	assign pageurl = canonical_url | split: '?type=' | last
+-%}
+<form id="CollectionFiltersForm" class="flForm{% unless section_st.sbpos == 'top' %} fl f-col f-ais f-row-md{% endunless %}" {{ block.shopify_attributes }}>
+	{%- if request.page_type == 'search' -%}
+		<input type="hidden" name="q" value="{{ search.terms }}">
+		<input name="options[prefix]" type="hidden" value="last">
+	{%- endif -%}
+	{%- assign total_active_values = 0 -%}
+	{% if section_st.filters %}
+		<div class="closeFilter{% if section_st.sbpos != 'popup' %} hide-lg{% endif %}"><svg class="at-icon"><use xlink:href="#icon-close"></use></svg></div>
+		<div class="filters-item__wrapper fl gap {{ flclass }}" data-url="{{ shop.url }}{{ collection.url | split: "?" | first }}">
+			{%- liquid
+    assign section_st = section.settings
+    assign block_st = block.settings
+
+	assign drower = ''
+	assign bgttl = 'hide-sm'
+	if section_st.sbpos != 'top'
+		assign drower = 'open'
+		assign bgttl = 'hide'
+	endif
+
+	assign clropt = block_st.clopt | downcase | replace:", ","," | replace:" , ","," | replace:" ,","," | split: ","
+-%}
+{%- if block_st.title != blank -%}<label class="{{ section_st.tff }} flby mb20 {{ section_st.bx_ttlw }}{% if section_st.sbpos != 'top' %} col-1{% else %} f-asc mr10{% endif %}">{{ block_st.title }}</label>{%- endif -%}
+            {%- liquid
+                if request.page_type == 'search'
+                  assign filters = search.filters
+                else
+                  assign filters = collection.filters
+                endif
+            -%}
+      		{%- for filter in filters -%}
+              {%- assign total_active_values = total_active_values | plus: filter.active_values.size -%}
+              {%- case filter.type -%}
+                  {%- when 'boolean', 'list' -%}
+                      <details class="sidebar-widget filters-item pr js-filter" data-index="{{ forloop.index }}" {{ drower }}>
+                          <summary class="widget-title filters-title head {{ section_st.ttlpreset }} fl f-jcsb f-aic{% if section_st.bottom_border %} border-bottom mb15{% endif %}">
+                              <span class="{{ section_st.bx_ttlw }} {{ section_st.text_case }} {{ section_st.tff }}">
+                                {{- filter.label | escape -}}
+                                <span class="count-bubble">{% if filter.active_values.size > 0 %}{{ filter.active_values.size }}{% endif %}</span>
+                              </span>
+                              {% if section_st.show_toggle_icon %}
+                                <svg class="at-icon plus"><use xlink:href="#icon-plus"></use></svg>
+                                <svg class="at-icon minus"><use xlink:href="#icon-minus"></use></svg>
+                              {% endif %}
+                          </summary>
+                        
+                          {%- liquid
+                              assign twocol = false
+							  assign iscolors = false
+                              assign ispill = false
+                              assign col_options = block_st.flcolumn | downcase | replace:", ","," | replace:" , ","," | replace:" ,","," | split: ","
+                              assign pill_options = block_st.flpill | downcase | replace:", ","," | replace:" , ","," | replace:" ,","," | split: ","
+                              assign fname = filter.label | downcase
+                              if col_options contains fname
+                                  assign twocol = true
+                              endif
+							  if filter.presentation == 'swatch' or clropt contains fname
+							  	assign iscolors = true
+							  endif
+                              if pill_options contains fname
+							  	assign ispill = true
+							  endif
+                          -%}
+                          <div class="filters-select{% if iscolors %} filters-colors{% endif %}{% if section_st.bottom_border %} mt20{% endif %}">
+                              <div class="filters-select__count fl f-jcsb {{ bgttl }}">
+                                  <span class="facets__selected no-js-hidden">{{ 'collections.general.filters_selected' | t: count: filter.active_values.size }}</span>
+                                  <a href="{{ filter.url_to_remove }}" class="facets__reset link underlined-link js-facet-remove" >{{ 'collections.general.reset' | t }}</a>
+                              </div>
+                              <ul class="filters-select__list {{ section_st.opt_text_case }}{% if iscolors or ispill %} fl f-wrap gap{% endif %}" role="list" style="{% if iscolors or ispill %}--gap:8px;--gapm:8px;{% endif %}{% if twocol %}column-count:2{% endif %}">
+                              {%- for value in filter.values -%}
+                                {%- if iscolors -%}
+                                  {%- liquid
+                                    assign swatch = value.swatch
+                                    assign swatch_value = value.value | handleize
+                                    if swatch.image
+                                      assign image_url = swatch.image | image_url: width: 50
+                                      assign swatch_value = 'url(' | append: image_url | append: ')'
+                                    elsif swatch.color
+                                      assign swatch_value = 'rgb(' | append: swatch.color.rgb | append: ')'
+                                    endif
+                                  -%}
+                                  <li class="color">
+									                    <label for="Filter-{{ filter.label | escape }}-{{ forloop.index }}" class="m0 fl-checkbox{% if value.count == 0 and value.active == false %} disabled{% endif %}">
+                                    	<input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" id="Filter-{{ filter.label | escape }}-{{ forloop.index }}" class="custCheck dyfl"
+                                            {%- if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>{{-  -}}
+                                        <span class="filter-swatch swatch-{{ value.value | handleize }} pr of-hidden clrbox" style="background:{{ swatch_value }};">{%- if value.active %}<svg class="at-icon"><use xlink:href="#icon-tick"></use></svg>{% endif %}</span>
+                                        <span class="tooltip-label top">{{ value.label }}</span>
+                                  	</label>
+                                  </li>
+                              {%- elsif ispill -%}
+                                    <li{% if ispill %} class="pill"{% endif %}>{{-  -}}
+                                  	  <label for="Filter-{{ filter.label | escape }}-{{ forloop.index }}" class="m0 fl-checkbox{% if value.count == 0 and value.active == false %} disabled{% endif %}">{{-  -}}
+                                          <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" id="Filter-{{ filter.label | escape }}-{{ forloop.index }}" class="custCheck dyfl"
+                                          	{%- if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>{{-  -}}
+                                      	  <span class="filter-swatch">{{ value.label | escape }}{% if block_st.flpcnt %}<span class="prcnt">&nbsp;({{ value.count }})</span>{%- endif -%}</span>
+                                      </label>
+                                  </li>
+                              {%- else -%}
+                                  <li>{{-  -}}
+                                  	  <label for="Filter-{{ filter.label | escape }}-{{ forloop.index }}" class="m0 fl-checkbox{% if value.count == 0 and value.active == false %} disabled{% endif %}">{{-  -}}
+                                          <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" id="Filter-{{ filter.label | escape }}-{{ forloop.index }}" class="custCheck dyfl"
+                                          	{%- if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>{{-  -}}
+                                      	  <span class="checkbox"></span> {{ value.label | escape }}{% if block_st.flpcnt %}<span class="prcnt">&nbsp;({{ value.count }})</span>{%- endif -%}
+                                      </label>
+                                  </li>
+                                 {%- endif -%}
+                               {%- endfor -%}
+                              </ul>
+                          </div>
+                      </details>
+                  {%- when 'price_range' -%}
+                      {% liquid
+                          assign currencies_using_comma_decimals = 'ANG,ARS,BRL,BYN,BYR,CLF,CLP,COP,CRC,CZK,DKK,EUR,HRK,HUF,IDR,ISK,MZN,NOK,PLN,RON,RUB,SEK,TRY,UYU,VES,VND' | split: ','
+                          assign uses_comma_decimals = false
+                          if currencies_using_comma_decimals contains cart.currency.iso_code
+                              assign uses_comma_decimals = true
+                          endif
+                      %}
+                      <details class="sidebar-widget filters-item pr{% if section_st.flbg and section_st.optbg %} bxBg{% endif %}" data-index="{{ forloop.index }}" {{ drower }}>
+                          <summary class="widget-title filters-title head {{ section_st.ttlpreset }}{% if section_st.bottom_border %} border-bottom mb15{% endif %}">
+                              <span class="fl f-jcsb f-aic {{ section_st.text_case }}">
+                                  {{- filter.label | escape -}}
+                                  <span class="count-bubble{% if filter.min_value.value or filter.max_value.value %}{{ filter.active_values.size }}{% endif %}"></span>
+                                  {% if section_st.show_toggle_icon %}
+                                    <svg class="at-icon plus"><use xlink:href="#icon-plus"></use></svg>
+                                    <svg class="at-icon minus"><use xlink:href="#icon-minus"></use></svg>
+                                  {% endif %}
+                              </span>
+                          </summary>
+                          <div class="filters-select price-slider pr{% if section_st.bottom_border %} mt20{% endif %}">
+                            <div class="filters-select__count fl f-jcsb {{ bgttl }}">
+								{%- assign max_price_amount = filter.range_max | money -%}
+								<span class="facets__selected">{{ "collections.general.max_price_html" | t: price: max_price_amount }}</span>
+								<a href="{{ filter.url_to_remove }}" class="facets__reset link underlined-link js-facet-remove" >{{ 'collections.general.reset' | t }}</a>
+							</div>
+                            <price-range class="fl f-jcsb f-aic filters-select__list mb20 {{ section_st.opt_text_case }}">
+                              {%- liquid
+                                   assign last_two = filter.range_max | modulo: 100
+                                   assign difference = 100 | minus: last_two
+                                   assign min_value = 0
+                                   assign max_price = filter.range_max | plus: difference | money_without_currency | remove:',' | round
+                                   assign max_value = max_price
+
+                                   if filter.min_value.value
+                                     assign min_value = filter.min_value.value | money_without_currency | remove:',' | round
+                                   endif
+
+                                   if filter.max_value.value
+                                     assign max_value = filter.max_value.value | money_without_currency | remove:',' | round
+                                   endif
+                                   if uses_comma_decimals
+                                     assign max_price = filter.range_max | plus: difference | money_without_currency | remove:'.' | replace:",","." | round
+                                     assign max_value = max_price
+                                     if filter.min_value.value
+                                       assign min_value = filter.min_value.value | money_without_currency | remove:'.' | replace:",","." | round
+                                     endif
+                                     if filter.max_value.value
+                                       assign max_value = filter.max_value.value | money_without_currency | remove:'.' | replace:",","." | round
+                                     endif
+                                   endif
+                              -%}
+                              <div class="field pr">
+                                <label for="Filter-{{ filter.label | escape }}-GTE" class="hidden_txt">{{ filter.label | escape }}-GTE</label>
+                                <input class="price-range w-100" name="{{ filter.min_value.param_name }}" id="Filter-{{ filter.label | escape }}-GTE" type="number" placeholder="0" min="0" value="{% if filter.min_value.value %}{{ min_value }}{% endif %}" max="{{ max_price }}" />
+                              </div>
+                              <span class="ml20 mr20"> - </span>
+                              <div class="field pr">
+                                <label for="Filter-{{ filter.label | escape }}-LTE" class="hidden_txt">{{ filter.label | escape }}-LTE</label>
+                                <input class="price-range w-100" name="{{ filter.max_value.param_name }}" id="Filter-{{ filter.label | escape }}-LTE" type="number" placeholder="{{ max_price }}" min="0" value="{% if filter.max_value.value %}{{ max_value }}{% endif %}" max="{{ max_price }}" />
+                              </div>
+                            </price-range>
+                            <tc-range-slider min="0" max="{{ max_price }}" value1="{{ min_value }}" value2="{{ max_value }}" round="0" mousewheel-disabled="true" slider-width="100%" slider-bg="{{ block_st.bar }}" slider-bg-fill="{{ block_st.bara }}" id="priceSlider"></tc-range-slider>
+                          </div>
+                      </details>
+                  {%- endcase -%}
+              {%- endfor -%}
+		</div>
+	{%- endif -%}
+	{%- if collection.current_vendor or collection.current_type -%}
+		<input type="hidden" name="q" value="{{ collection.current_vendor }}{{ collection.current_type }}">
+	{%- endif -%}
+	<div class="hide">
+		<input type="hidden" class="pageView dyfl" name="type" value="{% if pageurl == 'list' %}list{% else %}grid{% endif %}">
+		<noscript><button type="submit" class="button button--small">{{ 'collections.general.sort_button' | t }}</button></noscript>
+	</div>
+</form>
+{% schema %}
+{
+  "name": "Dynamic filters",
+  "tag": null,
+  "settings": [
+    {
+      "type":"paragraph",
+      "content":"We recommend using Dynamic Product Filters on the collection page."
+    },
+    {
+      "type": "checkbox",
+      "id": "flpcnt",
+      "label": "Show product count in filters?",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "clopt",
+      "label": "Option name to show color swatch",
+      "default": "Color, Colour",
+      "info": "Add option names separated by comma(,)"
+    },
+    {
+      "type": "text",
+      "id": "flpill",
+      "label": "Add filter title names to show in pill style.",
+      "default": "Size",
+      "info": "Each name must be separated by a comma."
+    },
+    {
+      "type": "text",
+      "id": "flcolumn",
+      "label": "Add filter title names to show in two columns.",
+      "default": "Size, Brand, Product type",
+      "info": "Each name must be separated by a comma."
+    },
+    {
+      "type": "header",
+      "content": "Price slider"
+    },
+    {
+      "type": "color",
+      "id": "bar",
+      "label": "Slider bar",
+      "default": "#d4d4d4"
+    },
+    {
+      "type": "color",
+      "id": "bara",
+      "label": "Slider bar (active)",
+      "default": "#111"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dynamic filters",
+      "category": "Sidebar"
+    }
+  ]
+}
+{% endschema %}

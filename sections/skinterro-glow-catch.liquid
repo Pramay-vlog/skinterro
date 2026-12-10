@@ -1,0 +1,422 @@
+{%- comment -%} Skinterro Glow Catch: mini game section. {%- endcomment -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.sgc{--bg:#fbe7dc;--ink:#1d1f3a;--soft:#5b5e7a;--card:#ffffff;--line:#efd3c4;--navy:#2B3990;--gold:#ffb800;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.sgc,.sgc *{box-sizing:border-box;min-width:0}
+.sgc h1,.sgc h2,.sgc h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:0;text-transform:none}
+.sgc button{font:600 16px Poppins,system-ui,sans-serif;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 22px;letter-spacing:0;text-transform:none}
+.sgc button:focus-visible,.sgc a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sgc a.sg-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;text-decoration:none;font:600 16px Poppins,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){.sgc *{animation:none!important;transition:none!important}}
+.sgc .sg-top{padding:22px max(5vw,16px) 10px;max-width:1240px;margin:0 auto}
+.sgc .sg-brand{font-family:"DM Serif Display",Georgia,serif;font-size:20px;color:#2B3990}
+.sgc .sg-top h1{font-size:clamp(32px,5vw,48px)}
+.sgc .sg-top p{margin:4px 0 0;color:var(--soft);max-width:56ch}
+.sgc .sg-wrap{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 48px;display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.sgc .sg-wrap{grid-template-columns:minmax(0,1fr)}.sgc .sg-stage{height:min(calc(100svh - 150px),680px)}}
+.sgc .sg-prod h3{font-size:22px}
+.sgc .sg-stage{position:relative;width:100%;max-width:460px;margin:0 auto;height:min(80vh,740px);min-height:540px;border-radius:28px;overflow:hidden;background:#efd8c8;box-shadow:0 24px 60px -24px rgba(43,57,144,.45),0 0 0 6px #fff inset;touch-action:none;user-select:none;-webkit-user-select:none}
+.sgc .sg-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sgc .sg-hud{position:absolute;left:0;right:0;top:0;padding:12px 12px 0;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;color:#1d1f3a;pointer-events:none}
+.sgc .sg-pill{background:rgba(255,255,255,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:16px;padding:6px 12px;box-shadow:0 4px 14px rgba(80,40,20,.12)}
+.sgc .sg-score{font:700 24px Poppins,sans-serif;font-variant-numeric:tabular-nums;line-height:1.05}
+.sgc .sg-score small{display:block;font:500 12px Poppins,sans-serif;color:#6a5d72}
+.sgc .sg-skin{display:flex;align-items:center;gap:8px;font:600 14px Poppins,sans-serif;white-space:nowrap}
+.sgc .sg-skin i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.15);flex:none}
+.sgc .sg-meter{height:8px;border-radius:99px;background:rgba(43,57,144,.12);overflow:hidden;margin-top:5px}
+.sgc .sg-meter b{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#f0b48f,#ffd36a,#fff1a8);transition:width .25s}
+.sgc .sg-next{font:500 12px Poppins,sans-serif;color:#6a5d72;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgc .sg-ctl{position:absolute;right:12px;top:84px;display:flex;flex-direction:column;gap:8px}
+.sgc .sg-ctl button{width:44px;padding:0;background:rgba(255,255,255,.82);color:var(--navy);font-size:17px;box-shadow:0 4px 10px rgba(43,57,144,.18)}
+.sgc .sg-tag{position:absolute;left:12px;top:84px;font:700 13px Poppins,sans-serif;color:#fff;background:var(--navy);padding:5px 12px;border-radius:99px;opacity:0;transition:opacity .2s}
+.sgc .sg-tag.sg-sh{top:116px;background:#c78a00}
+.sgc .sg-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;padding:24px 20px;text-align:center;background:rgba(251,236,226,.94);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);color:#1d1f3a;overflow-y:auto}
+.sgc .sg-ov[hidden]{display:none}
+.sgc .sg-ov h2{font-size:clamp(28px,4.5vh,38px);color:var(--navy)}
+.sgc .sg-ov p{margin:0;color:#4c4f6b;max-width:32ch}
+.sgc .sg-ov img.sg-b{height:clamp(64px,12vh,120px);filter:drop-shadow(0 12px 14px rgba(43,57,144,.28))}
+.sgc .sg-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:330px}
+.sgc .sg-chips img{width:36px;height:36px}
+.sgc .sg-go{background:var(--navy);color:#fff;font-size:18px;padding:0 30px;box-shadow:0 8px 18px -6px rgba(43,57,144,.6)}
+.sgc .sg-ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px rgba(43,57,144,.25)}
+.sgc .sg-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.sgc .sg-hint{font-size:13px;color:#6a5d72}
+.sgc .sg-warn{font:600 14px Poppins,sans-serif;color:#b3263f}
+.sgc .sg-goal{font-size:14px;color:#4c4f6b;max-width:32ch}
+.sgc .sg-goal b{color:#2B3990}
+.sgc .sg-shop{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;text-decoration:none;font-weight:600}
+.sgc .sg-shop[hidden]{display:none}
+.sgc .sg-code{font:700 30px Poppins,sans-serif;letter-spacing:.06em;color:#2B3990;background:#fff;border:2px dashed #2B3990;border-radius:16px;padding:10px 20px}
+.sgc .sg-timer{font:600 15px Poppins,sans-serif;color:#b3263f;font-variant-numeric:tabular-nums}
+.sgc .sg-won{display:grid;gap:6px;justify-items:center;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 6px 18px rgba(80,40,20,.12)}
+.sgc .sg-won[hidden]{display:none}
+.sgc .sg-won .sg-code{font-size:22px;padding:6px 14px}
+.sgc .sg-tries{font:600 14px Poppins,sans-serif;color:#2B3990}
+.sgc .sg-go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.sgc .sg-cause{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;text-align:left;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 6px 18px rgba(80,40,20,.12);max-width:360px;width:100%}
+.sgc .sg-cause img{width:84px;height:84px}
+.sgc .sg-cause h2{font-size:26px;color:#b3263f}
+.sgc .sg-cause p{font-size:14px;margin-top:4px}
+.sgc .sg-res{display:flex;gap:22px;justify-content:center;align-items:end}
+.sgc .sg-res div{display:grid}
+.sgc .sg-big{font:700 44px Poppins,sans-serif;line-height:1;font-variant-numeric:tabular-nums}
+.sgc .sg-rate{font-family:"DM Serif Display",Georgia,serif;font-size:28px;color:#c26a3f;line-height:1.1}
+.sgc .sg-res small{font-size:12px;color:#6a5d72}
+.sgc .sg-got{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:360px;width:100%}
+.sgc .sg-got div{display:grid;grid-template-columns:34px 1fr;gap:6px;align-items:center;background:rgba(255,255,255,.75);border-radius:14px;padding:5px 8px;text-align:left;font-size:12px;line-height:1.25;color:#4c4f6b}
+.sgc .sg-got img{width:34px;height:34px}
+.sgc .sg-got b{display:block;font-size:13px;color:#1d1f3a}
+.sgc .sg-tip{font-size:14px;background:#eef0fb;color:#2B3990!important;border-radius:14px;padding:8px 12px;max-width:360px!important}
+.sgc .sg-mini{font-size:13px;color:#4c4f6b}
+.sgc .sg-mini b{color:var(--navy)}
+.sgc .sg-side{display:grid;gap:18px}
+.sgc .sg-card{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 0 0 1px var(--line)}
+.sgc .sg-card h3{font-size:26px;margin-bottom:10px}
+.sgc .sg-leg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+@media(max-width:420px){.sgc .sg-leg{grid-template-columns:minmax(0,1fr)}}
+.sgc .sg-leg li{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center}
+.sgc .sg-leg img{width:48px;height:48px}
+.sgc .sg-leg b{display:block;font-weight:600;line-height:1.25}
+.sgc .sg-leg span{font-size:13px;color:var(--soft)}
+.sgc .sg-sub{font:600 13px Poppins,sans-serif;color:var(--soft);margin:14px 0 8px}
+.sgc .sg-sub.sg-bad{color:#b3263f}
+.sgc .sg-steps{margin:0;padding-left:20px;color:var(--soft);font-size:15px}
+.sgc .sg-prod{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center}
+.sgc .sg-prod img{width:96px;filter:drop-shadow(0 10px 12px rgba(43,57,144,.25))}
+.sgc .sg-prod p{margin:4px 0;color:var(--soft);font-size:15px}
+.sgc .sg-price{font:700 28px Poppins,sans-serif;color:#2B3990;white-space:nowrap}
+.sgc .sg-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sgc .sg-tags span{font-size:13px;padding:3px 10px;border-radius:99px;background:#eef0fb;color:#2B3990}
+</style>
+{%- liquid
+  assign bottle = section.settings.bottle_image
+  if bottle == blank and section.settings.product != blank
+    assign bottle = section.settings.product.featured_image
+  endif
+-%}
+<div class="sgc" id="sgc-root" data-bottle="{%- if bottle != blank -%}{{ bottle | image_url: width: 460 }}{%- endif -%}">
+<header class="sg-top">
+  <div class="sg-brand">Skinterro</div>
+  <h1>{{ section.settings.heading | escape }}</h1>
+  <p>{{ section.settings.subheading | escape }}</p>
+</header>
+<div class="sg-wrap">
+  <div class="sg-stage" id="sgc-stage">
+    <canvas id="sgc-cv" aria-label="Glow Catch game area"></canvas>
+    <div id="sgc-cfg" hidden data-c="{{ customer.id }}" data-goal="2000" data-r="{{ section.settings.reward_code | base64_encode }}" data-p="{%- if section.settings.product != blank -%}{{ section.settings.product.url }}{%- endif -%}"></div>
+    <div class="sg-hud">
+      <div class="sg-pill sg-score"><span id="sgc-sc">0</span><small>score</small></div>
+      <div class="sg-pill">
+        <div class="sg-skin"><i id="sgc-sd"></i><span id="sgc-sl">Skin: Dry</span></div>
+        <div class="sg-meter"><b id="sgc-mf"></b></div>
+        <div class="sg-next" id="sgc-nx">Next: Hydrated</div>
+      </div>
+    </div>
+    <div class="sg-tag" id="sgc-cb">x2 combo</div>
+    <div class="sg-tag sg-sh" id="sgc-sh">Shield 6s</div>
+    <div class="sg-ctl"><button id="sgc-pz" aria-label="Pause">❚❚</button><button id="sgc-mu" aria-label="Sound on or off">♪</button></div>
+
+    <div class="sg-ov" id="sgc-ovStart">
+      <img class="sg-b" id="sgc-imgB1" alt="Skinterro Moisturizer">
+      <h2>Glow Catch</h2>
+      <p>Your skin is dry. Drag the bottle (or use the ← → keys) to catch skin-loving ingredients and take your skin all the way to Glass skin.</p>
+      <div class="sg-chips" id="sgc-chips"></div>
+      <div class="sg-warn">Touch the sun, pollution or junk food and it is game over.</div>
+      <div class="sg-goal">Reach <b>2,000</b> points to unlock a <b>25% OFF</b> coupon. You get 3 attempts, so play smart!</div>
+      <button class="sg-go" id="sgc-bStart">Start</button>
+      <div class="sg-tries" id="sgc-tries"></div>
+      <div class="sg-hint" id="sgc-bestS"></div>
+    </div>
+
+    <div class="sg-ov" id="sgc-ovPause" hidden>
+      <h2>Paused</h2>
+      <button class="sg-go" id="sgc-bRes">Resume</button>
+    </div>
+
+    <div class="sg-ov" id="sgc-ovWin" hidden>
+      <h2>Glow Master!</h2>
+      <p>You reached 2,000 points. Here is your 25% OFF coupon for the Skinterro moisturizer:</p>
+      <div class="sg-code" id="sgc-wc"></div>
+      <div class="sg-timer" id="sgc-wt"></div>
+      <div class="sg-row"><button class="sg-go" id="sgc-bCode">Copy code</button><button class="sg-ghost" id="sgc-bKeep">Keep playing</button></div>
+      <a class="sg-go sg-shop" id="sgc-wShop" href="#" hidden>Shop with 25% OFF</a>
+      <p class="sg-hint">One use per customer. Enter the code at checkout.</p>
+    </div>
+
+    <div class="sg-ov" id="sgc-ovEnd" hidden>
+      <div class="sg-cause"><img id="sgc-ci" alt=""><div><h2 id="sgc-ct">Game over</h2><p id="sgc-cd"></p></div></div>
+      <div class="sg-res">
+        <div><span class="sg-big" id="sgc-fs">0</span><small>score</small></div>
+        <div><span class="sg-rate" id="sgc-fr">Dry</span><small>skin reached</small></div>
+      </div>
+      <div class="sg-won" id="sgc-ew" hidden><span>Your 25% OFF coupon</span><span class="sg-code" id="sgc-ewc"></span><span class="sg-timer" id="sgc-ewt"></span></div>
+      <div class="sg-got" id="sgc-fg"></div>
+      <p class="sg-tip" id="sgc-tp"></p>
+      <div class="sg-row"><button class="sg-go" id="sgc-bAgain">Play again</button><button class="sg-ghost" id="sgc-bCopy">Copy score</button></div>
+      <div class="sg-row">{%- if section.settings.product != blank -%}<a class="sg-go" href="{{ section.settings.product.url }}">Buy now · {{ section.settings.product.price | money }}</a>{%- endif -%}</div>
+      <div class="sg-mini"><b>{%- if section.settings.product != blank -%}{{ section.settings.product.title | escape }}{%- else -%}Skinterro Moisturizer{%- endif -%}</b></div>
+      <div class="sg-hint" id="sgc-bestE"></div>
+      <div class="sg-tries" id="sgc-triesE"></div>
+    </div>
+  </div>
+
+  {%- if section.settings.show_side -%}<aside class="sg-side">
+    <section class="sg-card">
+      <h3>How to play</h3>
+      <ol class="sg-steps"><li>Skin levels: Dry → Hydrated → Soft &amp; bright → Dewy glow → Glass skin → Glow Master.</li><li>The game speeds up at every level and gets faster after 1,000 points.</li><li>Every player gets 3 attempts.</li><li>A guaranteed Glow Shield drops at 1,400 points. Catch it!</li><li>Reach 2,000 points to win a 25% OFF coupon on the moisturizer, shown on screen for 10 minutes.</li></ol>
+      <div class="sg-sub">Catch these</div>
+      <ul class="sg-leg" id="sgc-legGood"></ul>
+      <div class="sg-sub sg-bad">Touch = game over</div>
+      <ul class="sg-leg" id="sgc-legBad"></ul>
+      <div class="sg-sub">Bonus</div>
+      <ul class="sg-leg" id="sgc-legBonus"></ul>
+    </section>
+    <section class="sg-card sg-prod">
+      <img id="sgc-imgB2" alt="Skinterro Moisturizer bottle">
+      <div>
+        <h3>{%- if section.settings.product != blank -%}{{ section.settings.product.title | escape }}{%- else -%}Skinterro Moisturizer{%- endif -%}</h3>
+        <p>{{ section.settings.card_text | escape }}</p>
+        <div class="sg-tags"><span>50 ml</span><span>All skin types</span></div>
+        <div class="sg-price">{%- if section.settings.product != blank -%}{{ section.settings.product.price | money }}{%- endif -%}</div>{%- if section.settings.product != blank -%}<a class="sg-go" style="background:#2B3990;color:#fff;padding:0 26px;margin-top:10px" href="{{ section.settings.product.url }}">Buy now</a>{%- endif -%}
+      </div>
+    </section>
+  </aside>{%- endif -%}
+</div>
+</div>
+<script>
+{% raw %}
+{
+const BOTTLE=document.getElementById('sgc-root').dataset.bottle||'';let BR=138/360;
+const $=id=>document.getElementById('sgc-'+id);
+const bimg=new Image();bimg.onload=()=>{if(bimg.naturalHeight)BR=bimg.naturalWidth/bimg.naturalHeight};if(BOTTLE)bimg.src=BOTTLE;$('imgB1').src=BOTTLE;if($('imgB2'))$('imgB2').src=BOTTLE;
+
+const CFG=($('cfg')&&$('cfg').dataset)||{};const GOAL=+(CFG.goal||2000);let CODE='';try{CODE=atob(CFG.r||'')}catch(e){}
+const WIN_MS=10*60*1000;
+const MAX_TRIES=3,TKEY='skinterro_tries'+(CFG.c?'_'+CFG.c:'');
+function used(){try{return +localStorage.getItem(TKEY)||0}catch(e){return 0}}
+function setUsed(n){try{localStorage.setItem(TKEY,n)}catch(e){}}
+function left(){return Math.max(0,MAX_TRIES-used())}
+function showTries(){const l=left(),msg=l>0?`Attempts left: ${l} of ${MAX_TRIES}`:'You have used all 3 attempts. Thanks for playing!';$('tries').textContent=msg;$('triesE').textContent=msg;$('bStart').disabled=l<=0;$('bAgain').disabled=l<=0;$('bAgain').textContent=l>0?`Play again (${l} left)`:'No attempts left'}
+const TYPES={
+  drop:{short:'Water',kind:'good',pts:5,name:'Water drop',fx:'+5 · hydration',w:.26},
+  rice:{short:'Rice Water',kind:'good',pts:10,name:'Rice Water',fx:'+10 · soft, bright look',w:.20},
+  nia:{short:'Niacinamide',kind:'good',pts:10,name:'Niacinamide 10%',fx:'+10 · even tone',w:.15},
+  mat:{short:'Matmarine',kind:'good',pts:10,name:'Matmarine',fx:'+10 · matte, fresh feel',w:.15},
+  sun:{kind:'bad',name:'Harsh sun',fx:'Dries out your skin',w:.072},
+  smog:{kind:'bad',name:'Pollution',fx:'Makes skin look dull',w:.072},
+  junk:{kind:'bad',name:'Junk food',fx:'Can trigger breakouts',w:.06},
+  star:{kind:'bonus',name:'Glow Shield',fx:'6 s protection. A bonus one drops at 1,400 points',w:.035}
+};
+const CAUSE={
+  sun:['Sun damage!','Harsh UV rays pull moisture out of your skin, leaving it dry and dull.','Tip: in the daytime, always follow your moisturizer with sunscreen.'],
+  smog:['Pollution hit!','Dust and smoke settle into pores and make skin look tired.','Tip: cleanse your face at night, then moisturize.'],
+  junk:['Junk food!','Too much oily and sugary food can trigger breakouts for many people.','Tip: drink plenty of water and eat fresh food.']
+};
+const LEVELS=[['Dry',0,'#c9a48c'],['Hydrated',120,'#8fc4e8'],['Soft & bright',320,'#f2d7b6'],['Dewy glow',650,'#ffd36a'],['Glass skin',1100,'#fff6c8'],['Glow Master',2000,'#ffd700']];
+function lvl(s){let i=0;for(let k=0;k<LEVELS.length;k++)if(s>=LEVELS[k][1])i=k;return i}
+
+function rng(seed){return()=>(seed=seed*16807%2147483647)/2147483647}
+function drop(g,s){g.beginPath();g.moveTo(0,-48*s);g.bezierCurveTo(14*s,-26*s,36*s,-4*s,36*s,18*s);g.arc(0,18*s,36*s,0,Math.PI);g.bezierCurveTo(-36*s,-4*s,-14*s,-26*s,0,-48*s);g.closePath()}
+function spec(g,x,y,rx,ry,a=.9){g.save();g.shadowColor='rgba(255,255,255,.9)';g.shadowBlur=8;g.fillStyle=`rgba(255,255,255,${a})`;g.beginPath();g.ellipse(x,y,rx,ry,-.45,0,7);g.fill();g.restore()}
+function softShadow(g,fn,col='rgba(40,30,60,.32)',blur=16,oy=10){g.save();g.translate(-1000,0);g.shadowColor=col;g.shadowBlur=blur;g.shadowOffsetX=1000;g.shadowOffsetY=oy;g.fillStyle='#000';fn();g.fill();g.restore()}
+const draw={
+  drop(g){const s=1.4;g.translate(0,-6);
+    g.save();g.shadowColor='rgba(20,70,130,.35)';g.shadowBlur=16;g.shadowOffsetY=10;drop(g,s);g.fillStyle='rgba(120,190,240,.5)';g.fill();g.restore();
+    drop(g,s);let gr=g.createRadialGradient(-14,30,6,0,22,80);gr.addColorStop(0,'rgba(235,248,255,.75)');gr.addColorStop(.55,'rgba(120,190,240,.7)');gr.addColorStop(1,'rgba(22,96,190,.95)');g.fillStyle=gr;g.fill();
+    g.save();drop(g,s);g.clip();gr=g.createLinearGradient(-50,0,50,0);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(10,50,120,.35)');g.fillStyle=gr;g.fillRect(-60,-80,120,160);
+    gr=g.createRadialGradient(10,62,2,10,62,34);gr.addColorStop(0,'rgba(255,255,255,.85)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.ellipse(10,60,34,16,0,0,7);g.fill();g.restore();
+    drop(g,s);g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.6)';g.stroke();spec(g,-22,4,8,22);spec(g,16,-18,3,3,.8)},
+  rice(g){const s=1.3;g.translate(-8,-8);
+    g.save();g.shadowColor='rgba(90,70,40,.3)';g.shadowBlur=16;g.shadowOffsetY=10;drop(g,s);g.fillStyle='rgba(250,246,238,.9)';g.fill();g.restore();
+    drop(g,s);let gr=g.createRadialGradient(-12,20,6,0,18,74);gr.addColorStop(0,'rgba(255,255,255,.98)');gr.addColorStop(.6,'rgba(246,241,232,.96)');gr.addColorStop(1,'rgba(206,194,172,.98)');g.fillStyle=gr;g.fill();
+    g.save();drop(g,s);g.clip();gr=g.createRadialGradient(8,54,2,8,54,30);gr.addColorStop(0,'rgba(255,250,235,.9)');gr.addColorStop(1,'rgba(255,250,235,0)');g.fillStyle=gr;g.fillRect(-40,20,90,60);g.restore();
+    drop(g,s);g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.8)';g.stroke();spec(g,-20,4,7,19);
+    for(const[x,y,a]of[[40,52,.9],[56,30,.3],[28,74,-.4]]){g.save();g.translate(x,y);g.rotate(a);g.shadowColor='rgba(90,70,40,.35)';g.shadowBlur=6;g.shadowOffsetY=3;
+      g.beginPath();g.moveTo(0,-17);g.bezierCurveTo(8,-15,8,13,0,17);g.bezierCurveTo(-8,13,-8,-15,0,-17);gr=g.createLinearGradient(-8,0,8,0);gr.addColorStop(0,'#e2d4b6');gr.addColorStop(.45,'#fffdf5');gr.addColorStop(1,'#d8c8a6');g.fillStyle=gr;g.fill();g.shadowColor='transparent';
+      g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=1.5;g.beginPath();g.moveTo(-2,-11);g.lineTo(-2,8);g.stroke();g.restore()}},
+  nia(g){g.rotate(-.55);const w=150,h=60,r=30;
+    softShadow(g,()=>{g.beginPath();g.roundRect(-w/2,-h/2,w,h,r)},'rgba(20,20,70,.38)',16,12);
+    g.save();g.beginPath();g.roundRect(-w/2,-h/2,w,h,r);g.clip();
+    let gr=g.createLinearGradient(0,-h/2,0,h/2);gr.addColorStop(0,'#1b2672');gr.addColorStop(.3,'#4357c9');gr.addColorStop(.55,'#2B3990');gr.addColorStop(1,'#121a52');g.fillStyle=gr;g.fillRect(-w/2,-h/2,w/2+2,h);
+    gr=g.createLinearGradient(0,-h/2,0,h/2);gr.addColorStop(0,'#c9cde3');gr.addColorStop(.3,'#ffffff');gr.addColorStop(.6,'#eef0f8');gr.addColorStop(1,'#aeb3cf');g.fillStyle=gr;g.fillRect(0,-h/2,w/2,h);
+    g.fillStyle='rgba(0,0,30,.25)';g.fillRect(-2,-h/2,4,h);
+    gr=g.createLinearGradient(0,-h/2,0,0);gr.addColorStop(0,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.roundRect(-w/2+14,-h/2+6,w-28,14,7);g.fill();g.restore();
+    g.textAlign='center';g.textBaseline='middle';g.font='700 26px Poppins,sans-serif';g.fillStyle='rgba(255,255,255,.95)';g.fillText('B3',-36,3);g.font='700 19px Poppins,sans-serif';g.fillStyle='rgba(43,57,144,.9)';g.fillText('10%',36,3)},
+  mat(g){const R=64;softShadow(g,()=>{g.beginPath();g.arc(0,0,R,0,7)},'rgba(10,80,80,.35)',18,12);
+    let gr=g.createRadialGradient(-18,-20,8,0,0,R);gr.addColorStop(0,'rgba(215,255,247,.55)');gr.addColorStop(.7,'rgba(70,190,178,.55)');gr.addColorStop(1,'rgba(8,104,104,.95)');g.fillStyle=gr;g.beginPath();g.arc(0,0,R,0,7);g.fill();
+    g.save();g.beginPath();g.arc(0,0,R-4,0,7);g.clip();
+    for(const[x,c1,c2,bend]of[[-22,'#2f7f44','#8fcd62',-14],[2,'#3a8f4a','#a6da6a',12],[24,'#2b7340','#7cc35a',-8]]){g.save();g.translate(x,R);const lg=g.createLinearGradient(0,0,0,-100);lg.addColorStop(0,c1);lg.addColorStop(1,c2);g.fillStyle=lg;
+      g.beginPath();g.moveTo(-5,0);g.bezierCurveTo(-10+bend,-40,12+bend,-70,2+bend,-104);g.bezierCurveTo(20+bend,-72,8+bend,-36,6,0);g.closePath();g.fill();g.strokeStyle='rgba(230,255,200,.5)';g.lineWidth=1.5;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-3+bend,-40,8+bend,-70,2+bend,-100);g.stroke();g.restore()}
+    g.fillStyle='rgba(255,255,255,.7)';for(const[x,y,r]of[[-30,-28,5],[30,-4,4],[18,-38,3],[-8,-46,2.5]]){g.beginPath();g.arc(x,y,r,0,7);g.fill()}g.restore();
+    gr=g.createRadialGradient(0,0,R*.7,0,0,R);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(200,255,245,.55)');g.fillStyle=gr;g.beginPath();g.arc(0,0,R,0,7);g.fill();
+    g.save();g.beginPath();g.ellipse(-22,-30,26,14,-.6,0,7);gr=g.createLinearGradient(-22,-44,-22,-16);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,.05)');g.fillStyle=gr;g.fill();g.restore();
+    g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;g.beginPath();g.arc(0,0,R-2,.2,1.3);g.stroke()},
+  sun(g){g.globalCompositeOperation='lighter';
+    let gr=g.createRadialGradient(0,0,0,0,0,96);gr.addColorStop(0,'rgba(255,255,240,1)');gr.addColorStop(.2,'rgba(255,240,150,1)');gr.addColorStop(.36,'rgba(255,180,40,.95)');gr.addColorStop(.6,'rgba(255,110,20,.45)');gr.addColorStop(1,'rgba(255,70,0,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,96,0,7);g.fill();
+    for(let i=0;i<14;i++){g.save();g.rotate(i*Math.PI/7+.1);const lg=g.createLinearGradient(0,0,0,-96);lg.addColorStop(0,'rgba(255,230,140,.55)');lg.addColorStop(1,'rgba(255,140,40,0)');g.fillStyle=lg;g.beginPath();g.moveTo(-5,-20);g.lineTo(0,-(i%2?80:96));g.lineTo(5,-20);g.fill();g.restore()}
+    g.globalCompositeOperation='source-over';gr=g.createRadialGradient(-8,-8,2,0,0,30);gr.addColorStop(0,'#fffef5');gr.addColorStop(1,'rgba(255,230,120,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,30,0,7);g.fill();
+    g.fillStyle='rgba(255,255,255,.5)';for(const[x,y,r]of[[40,40,6],[58,58,3.5]]){g.beginPath();g.arc(x,y,r,0,7);g.fill()}},
+  smog(g){const R=rng(7);for(let i=0;i<20;i++){const a=R()*6.28,d=R()*44,x=Math.cos(a)*d*1.2,y=Math.sin(a)*d*.8,r=22+R()*22;
+      const gr=g.createRadialGradient(x-r*.2,y-r*.3,2,x,y,r);const c=60+R()*30|0;gr.addColorStop(0,`rgba(${c+40},${c+40},${c+48},.85)`);gr.addColorStop(.6,`rgba(${c},${c},${c+8},.6)`);gr.addColorStop(1,`rgba(${c},${c},${c+8},0)`);g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+    for(let i=0;i<7;i++){const x=(R()-.5)*90,y=-20-R()*30,r=10+R()*12,gr=g.createRadialGradient(x,y,1,x,y,r);gr.addColorStop(0,'rgba(190,190,198,.45)');gr.addColorStop(1,'rgba(190,190,198,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+    g.fillStyle='rgba(25,25,30,.75)';for(let i=0;i<26;i++){g.beginPath();g.arc((R()-.5)*150,(R()-.5)*110,.8+R()*2.2,0,7);g.fill()}},
+  junk(g){g.translate(0,6);
+    softShadow(g,()=>{g.beginPath();g.ellipse(0,52,64,10,0,0,7)},'rgba(60,30,10,.45)',14,4);
+    let gr=g.createLinearGradient(0,28,0,56);gr.addColorStop(0,'#e7a95a');gr.addColorStop(1,'#a8601f');g.fillStyle=gr;g.beginPath();g.roundRect(-58,28,116,26,13);g.fill();
+    gr=g.createLinearGradient(0,6,0,32);gr.addColorStop(0,'#7a4321');gr.addColorStop(.5,'#5a2e14');gr.addColorStop(1,'#3a1c0a');g.fillStyle=gr;g.beginPath();g.roundRect(-64,8,128,26,13);g.fill();
+    const R=rng(3);for(let i=0;i<40;i++){g.fillStyle=R()>.5?'rgba(140,80,40,.6)':'rgba(30,12,4,.6)';g.beginPath();g.arc(-58+R()*116,12+R()*18,1+R()*1.6,0,7);g.fill()}
+    gr=g.createLinearGradient(0,-2,0,20);gr.addColorStop(0,'#ffe066');gr.addColorStop(1,'#f0a812');g.fillStyle=gr;g.beginPath();g.moveTo(-60,0);g.lineTo(60,0);g.lineTo(54,10);g.quadraticCurveTo(44,26,38,12);g.lineTo(-10,12);g.quadraticCurveTo(-18,28,-26,12);g.lineTo(-54,10);g.closePath();g.fill();
+    gr=g.createLinearGradient(0,-10,0,4);gr.addColorStop(0,'#e5483b');gr.addColorStop(1,'#a8231a');g.fillStyle=gr;g.beginPath();g.roundRect(-54,-8,108,10,5);g.fill();
+    gr=g.createLinearGradient(0,-18,0,0);gr.addColorStop(0,'#b6e36d');gr.addColorStop(1,'#3f8f23');g.fillStyle=gr;g.beginPath();g.moveTo(-66,-6);for(let x=-66;x<66;x+=12)g.quadraticCurveTo(x+6,6,x+12,-6);g.lineTo(62,-14);g.lineTo(-62,-14);g.closePath();g.fill();
+    gr=g.createRadialGradient(-20,-50,6,0,-22,72);gr.addColorStop(0,'#f8cd86');gr.addColorStop(.6,'#df9a4a');gr.addColorStop(1,'#a35a1c');g.fillStyle=gr;g.beginPath();g.moveTo(-62,-12);g.bezierCurveTo(-62,-66,62,-66,62,-12);g.quadraticCurveTo(0,-4,-62,-12);g.fill();
+    g.save();g.beginPath();g.ellipse(-22,-46,22,9,-.35,0,7);g.fillStyle='rgba(255,255,255,.35)';g.fill();g.restore();
+    for(const[x,y,a]of[[-30,-36,.5],[-8,-48,-.3],[16,-44,.6],[34,-30,-.4],[0,-30,.2],[-40,-22,-.6],[24,-22,.3]]){g.save();g.translate(x,y);g.rotate(a);g.shadowColor='rgba(80,40,10,.5)';g.shadowBlur=3;g.shadowOffsetY=1.5;g.fillStyle='#fff3d6';g.beginPath();g.ellipse(0,0,2.6,5,0,0,7);g.fill();g.restore()}},
+  star(g){g.globalCompositeOperation='lighter';let gr=g.createRadialGradient(0,0,0,0,0,90);gr.addColorStop(0,'rgba(255,250,220,1)');gr.addColorStop(.25,'rgba(255,220,100,.9)');gr.addColorStop(.55,'rgba(255,184,0,.35)');gr.addColorStop(1,'rgba(255,170,0,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,90,0,7);g.fill();
+    g.fillStyle='rgba(255,248,210,.95)';for(const[a,l]of[[0,88],[Math.PI/2,88],[Math.PI/4,52],[-Math.PI/4,52]]){g.save();g.rotate(a);g.beginPath();g.moveTo(-5,0);g.quadraticCurveTo(0,-4,0,-l);g.quadraticCurveTo(0,-4,5,0);g.quadraticCurveTo(0,4,0,l);g.quadraticCurveTo(0,4,-5,0);g.fill();g.restore()}
+    g.globalCompositeOperation='source-over';gr=g.createRadialGradient(-6,-6,1,0,0,20);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'rgba(255,240,180,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,20,0,7);g.fill()}
+};
+const SPR={};
+function paint(){for(const k in draw){const c=SPR[k]||(SPR[k]=document.createElement('canvas'));c.width=c.height=200;const g=c.getContext('2d');g.translate(100,100);draw[k](g)}}
+paint();
+function legend(id,kind){const el=$(id);if(!el)return;el.innerHTML=Object.entries(TYPES).filter(([,t])=>t.kind===kind).map(([k,t])=>`<li><img src="${SPR[k].toDataURL()}" alt=""><div><b>${t.name}</b><span>${t.fx}</span></div></li>`).join('')}
+function buildUI(){legend('legGood','good');legend('legBad','bad');legend('legBonus','bonus');$('chips').innerHTML=Object.keys(TYPES).map(k=>`<img src="${SPR[k].toDataURL()}" alt="${TYPES[k].name}">`).join('')}
+buildUI();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{paint();buildUI()});
+
+let AC=null,muted=false;
+function tone(f,d=.09,type='sine',v=.12,slide=1.4){if(muted||!AC)return;const o=AC.createOscillator(),gn=AC.createGain(),t=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*slide,t+d);gn.gain.setValueAtTime(v,t);gn.gain.exponentialRampToValueAtTime(.001,t+d+.05);o.connect(gn).connect(AC.destination);o.start(t);o.stop(t+d+.06)}
+
+const cv=$('cv'),ctx=cv.getContext('2d'),stage=$('stage');
+let W=0,H=0,DPR=1;const BG=document.createElement('canvas'),RC=document.createElement('canvas');
+const S={running:false,paused:false,t:0,items:[],fx:[],parts:[],px:0,tx:0,shield:0,level:0};
+function counterTop(){return H-Math.max(70,H*.13)}
+function paintBG(){BG.width=W*DPR;BG.height=H*DPR;const g=BG.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);const ct=counterTop();
+  let gr=g.createLinearGradient(0,0,0,ct);gr.addColorStop(0,'#f8ece2');gr.addColorStop(1,'#ecd3c1');g.fillStyle=gr;g.fillRect(0,0,W,ct);
+  g.save();g.globalCompositeOperation='lighter';for(const[x0,w]of[[W*.55,W*.18],[W*.8,W*.12]]){gr=g.createLinearGradient(x0,0,x0-W*.5,ct);gr.addColorStop(0,'rgba(255,248,230,.15)');gr.addColorStop(1,'rgba(255,248,230,0)');g.fillStyle=gr;g.beginPath();g.moveTo(x0,0);g.lineTo(x0+w,0);g.lineTo(x0+w-W*.55,ct);g.lineTo(x0-W*.55,ct);g.fill()}g.restore();
+  g.save();g.shadowColor='rgba(110,70,40,.16)';g.shadowBlur=22;g.shadowOffsetX=10000;g.fillStyle='#000';
+  for(const[x,y,a,l]of[[W*.05,40,.6,90],[W*.18,10,1.1,110],[-10,140,.2,100],[W*.12,120,.9,80]]){g.save();g.translate(x-10000,y);g.rotate(a);g.beginPath();g.ellipse(0,l/2,l*.28,l/2,0,0,7);g.fill();g.restore()}
+  g.lineWidth=5;g.strokeStyle='#000';g.beginPath();g.moveTo(-10000-10,0);g.quadraticCurveTo(-10000+W*.1,60,-10000+W*.2,150);g.stroke();g.restore();
+  const R=rng(11);g.save();g.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const x=R()*W,y=R()*ct*.8,r=14+R()*30;gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,240,220,.22)');gr.addColorStop(.8,'rgba(255,240,220,.12)');gr.addColorStop(1,'rgba(255,240,220,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}g.restore();
+  gr=g.createLinearGradient(0,ct-40,0,ct);gr.addColorStop(0,'rgba(120,70,40,0)');gr.addColorStop(1,'rgba(120,70,40,.22)');g.fillStyle=gr;g.fillRect(0,ct-40,W,40);
+  const top=ct,frontY=ct+(H-ct)*.72;gr=g.createLinearGradient(0,top,0,frontY);gr.addColorStop(0,'#f2eee9');gr.addColorStop(1,'#fbf9f6');g.fillStyle=gr;g.fillRect(0,top,W,frontY-top);
+  g.save();g.beginPath();g.rect(0,top,W,frontY-top);g.clip();
+  for(let i=0;i<10;i++){const x=R()*W,y=top+R()*(frontY-top),r=20+R()*50;gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(215,208,200,.35)');gr.addColorStop(1,'rgba(215,208,200,0)');g.fillStyle=gr;g.beginPath();g.ellipse(x,y,r*1.6,r*.5,0,0,7);g.fill()}
+  for(let i=0;i<5;i++){let x=-20+R()*W*.3,y=top+R()*(frontY-top);g.beginPath();g.moveTo(x,y);for(let k=0;k<4;k++){const nx=x+60+R()*90,ny=y+(R()-.5)*(frontY-top)*.5;g.quadraticCurveTo((x+nx)/2+(R()-.5)*30,(y+ny)/2+(R()-.5)*16,nx,ny);x=nx;y=ny}
+    g.strokeStyle=i===2?'rgba(190,150,90,.35)':`rgba(140,132,124,${.10+R()*.12})`;g.lineWidth=.5+R()*1.1;g.shadowColor='rgba(140,130,120,.5)';g.shadowBlur=4;g.stroke()}g.restore();
+  gr=g.createLinearGradient(0,frontY,0,H);gr.addColorStop(0,'#e4ddd5');gr.addColorStop(1,'#c9bfb4');g.fillStyle=gr;g.fillRect(0,frontY,W,H-frontY);
+  g.fillStyle='rgba(255,255,255,.85)';g.fillRect(0,frontY,W,2);g.fillStyle='rgba(255,255,255,.6)';g.fillRect(0,top,W,1.5)}
+function size(){DPR=Math.min(2,window.devicePixelRatio||1);W=stage.clientWidth;H=stage.clientHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);if(!S.px)S.px=S.tx=W/2;paintBG()}
+let best=0;try{best=+localStorage.getItem('skinterro_best')||0}catch(e){}
+function showBest(){const t=best?`Best: ${best}`:'';$('bestS').textContent=t;$('bestE').textContent=t}
+showBest();showTries();
+const bubbles=Array.from({length:10},()=>({x:Math.random(),y:Math.random(),r:3+Math.random()*7,s:.015+Math.random()*.03}));
+
+function hard(){const o=Math.max(0,(S.score||0)-1000);return S.score>=1000?1.05+o/1000*.4:1}
+function reset(){Object.assign(S,{running:true,paused:false,dying:0,cause:null,score:0,level:0,combo:0,shield:0,t:0,spawn:.8,items:[],fx:[],parts:[],shake:0,flash:0,tint:null,px:W/2,tx:W/2,got:{drop:0,rice:0,nia:0,mat:0,star:0},won:false,winOpen:false,b1400:false});hud()}
+function pick(){const o=Math.max(0,S.score-1000);const badBoost=(1+S.level*.12+S.t/260)*(S.score>=1000?1.05+o/3000:1);let tot=0;const ws={};for(const k in TYPES){if(k==='star'&&S.shield>0)continue;ws[k]=TYPES[k].w*(TYPES[k].kind==='bad'?badBoost:1);tot+=ws[k]}let r=Math.random()*tot;for(const k in ws){r-=ws[k];if(r<0)return k}return 'drop'}
+function spawnItem(){const k=pick(),r=Math.max(22,Math.min(34,W*.072));S.items.push({k,x:r+Math.random()*(W-2*r),y:-r,r,vy:H*(.22+.05*Math.min(S.level,4)+Math.min(S.t,240)*.0012)*hard()*(.85+Math.random()*.3),ph:Math.random()*6,rot:(Math.random()-.5)*.5,vr:(Math.random()-.5)*(k==='nia'?1.6:.6)})}
+function bottleBox(){const bh=Math.min(H*.21,160),bw=bh*BR,base=counterTop()+(H-counterTop())*.38;return{x:S.px,top:base-bh,bw,bh,base}}
+function burst(x,y,col,n=10){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=60+Math.random()*170;S.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,t:0,col,r:2+Math.random()*2.5})}}
+function say(txt,x,y,col){S.fx.push({txt,x:Math.max(70,Math.min(W-70,x)),y,t:0,col})}
+function hud(){const L=lvl(S.score),cur=LEVELS[L],nx=LEVELS[L+1];$('sc').textContent=S.score;$('sl').textContent='Skin: '+cur[0];$('sd').style.background=cur[2];
+  $('mf').style.width=(nx?Math.min(100,(S.score-cur[1])/(nx[1]-cur[1])*100):100)+'%';$('nx').textContent=nx?`Next: ${nx[0]} at ${nx[1]}`:'Max glow reached!';
+  const m=S.score>=1000?(S.combo>=8?2:1):(S.combo>=15?3:S.combo>=8?2:1);$('cb').textContent=`x${m} combo`;$('cb').style.opacity=m>1?1:0;$('sh').textContent=`Shield ${Math.ceil(S.shield)}s`;$('sh').style.opacity=S.shield>0?1:0}
+function catchItem(it){const t=TYPES[it.k];
+  if(t.kind==='good'){S.combo++;S.got[it.k]++;const m=S.score>=1000?(S.combo>=8?2:1):(S.combo>=15?3:S.combo>=8?2:1),p=t.pts*m,before=lvl(S.score);S.score+=p;say(`+${p} ${t.name}`,it.x,it.y,'#2B3990');burst(it.x,it.y,'#ffffff');tone(520+t.pts*20,.08,'sine',.12,1.6);
+    const after=lvl(S.score);if(after>before){S.level=after;say(`Skin: ${LEVELS[after][0]}!`,W/2,H*.38,'#c26a3f');burst(W/2,H*.38,'#ffd36a',26);[660,830,990].forEach((f,i)=>setTimeout(()=>tone(f,.14,'triangle',.12,1.2),i*90))}
+    if(!S.b1400&&S.score>=1400){S.b1400=true;bonus()}if(!S.won&&S.score>=GOAL)win()}
+  else if(t.kind==='bonus'){S.got.star++;S.shield=6;say('Glow Shield!',it.x,it.y,'#c78a00');burst(it.x,it.y,'#ffd36a',18);tone(880,.2,'triangle',.14,1.5)}
+  else if(S.shield>0){S.score+=5;say('Blocked!',it.x,it.y,'#c78a00');burst(it.x,it.y,'#ffe680',14);tone(300,.08,'square',.06,2)}
+  else{S.dying=1.1;S.cause=it.k;S.combo=0;S.shake=.5;S.flash=.6;S.tint=it.k==='sun'?'255,140,30':it.k==='smog'?'90,90,100':'220,60,60';S.hit=it;burst(it.x,it.y,it.k==='smog'?'#555':'#ff9a3a',22);tone(150,.4,'sawtooth',.12,.5)}
+  hud()}
+function bonus(){const r=Math.max(22,Math.min(34,W*.072));S.items.push({k:'star',x:W*(.25+Math.random()*.5),y:-r,r,vy:H*.32,ph:0,rot:0,vr:.4});say('Glow Shield incoming!',W/2,H*.3,'#c78a00');tone(740,.15,'triangle',.12,1.3)}
+function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function win(){S.won=true;S.wonAt=Date.now();S.winOpen=true;S.paused=true;
+  $('wc').textContent=CODE||'Show this screen to claim';burst(W/2,H*.4,'#ffd36a',40);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle',.14,1.1),i*120));
+  if(CFG.p&&CODE){$('wShop').href='/discount/'+encodeURIComponent(CODE)+'?redirect='+encodeURIComponent(CFG.p);$('wShop').hidden=false}
+  $('ovWin').hidden=false;tick()}
+function tick(){if(!S.wonAt)return;const left=WIN_MS-(Date.now()-S.wonAt),ok=left>0;
+  $('wt').textContent=ok?`Valid on screen for ${fmt(left)}`:'Time is up. This coupon is no longer shown.';
+  $('ewt').textContent=ok?`Shown for ${fmt(left)} more`:'Time is up.';
+  if(!ok){$('wc').textContent='Expired';$('ewc').textContent='Expired';$('bCode').disabled=true;$('wShop').hidden=true}}
+setInterval(tick,1000);
+function end(){S.running=false;const c=CAUSE[S.cause]||['Game over','',''];
+  if(S.score>best){best=S.score;try{localStorage.setItem('skinterro_best',best)}catch(e){}}
+  $('ci').src=SPR[S.cause]?SPR[S.cause].toDataURL():'';$('ct').textContent=c[0];$('cd').textContent=c[1];$('tp').textContent=c[2];
+  $('fs').textContent=S.score;$('fr').textContent=LEVELS[lvl(S.score)][0];
+  $('fg').innerHTML=['drop','rice','nia','mat'].map(k=>`<div><img src="${SPR[k].toDataURL()}" alt=""><span><b>${S.got[k]}× ${TYPES[k].short}</b>${TYPES[k].fx.split('· ')[1]}</span></div>`).join('');
+  const wonOk=S.won&&Date.now()-S.wonAt<WIN_MS;$('ew').hidden=!S.won;$('ewc').textContent=wonOk?(CODE||'Show this screen to claim'):'Expired';tick();
+  showBest();showTries();$('ovEnd').hidden=false;$('ovEnd').scrollTop=0}
+
+function step(dt){S.t+=dt;
+  if(S.dying>0){S.dying-=dt;const sd=dt*.12;for(const it of S.items)it.y+=it.vy*sd;stepFx(dt);if(S.dying<=0)end();return}
+  S.spawn-=dt;const every=Math.max(.15,Math.max(.34,.82-.07*Math.min(S.level,4)-Math.min(S.t,240)*.002)/(S.score>=1000?1+(S.score-1000)/5000:1));if(S.spawn<=0){spawnItem();S.spawn=every*(.7+Math.random()*.6)}
+  S.px+=(S.tx-S.px)*Math.min(1,dt*14);let b=bottleBox();S.px=Math.max(b.bw/2+4,Math.min(W-b.bw/2-4,S.px));b=bottleBox();
+  if(S.shield>0)S.shield=Math.max(0,S.shield-dt);
+  for(const it of S.items){it.y+=it.vy*dt;it.x+=Math.sin(S.t*2+it.ph)*14*dt;it.rot+=it.vr*dt;
+    const hr=it.r*.62;if(!it.done&&it.y+hr>=b.top+4&&it.y-hr<=b.base-4&&Math.abs(it.x-b.x)<b.bw/2+hr*.8){it.done=1;catchItem(it);if(S.dying>0)break}
+    if(!it.done&&it.y-it.r>counterTop()){it.done=1;if(TYPES[it.k].kind==='good'&&S.combo){S.combo=0;hud()}}}
+  S.items=S.items.filter(i=>!i.done);stepFx(dt);if(Math.floor(S.t*4)!==Math.floor((S.t-dt)*4))hud()}
+function stepFx(dt){for(const p of S.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt}S.parts=S.parts.filter(p=>p.t<.7);
+  for(const f of S.fx){f.t+=dt;f.y-=40*dt}S.fx=S.fx.filter(f=>f.t<1.1);S.shake=Math.max(0,S.shake-dt);S.flash=Math.max(0,S.flash-dt*.8)}
+
+function render(){if(!W||!H||!BG.width)return;const g=ctx;g.save();g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
+  if(S.shake>0)g.translate((Math.random()-.5)*14*S.shake,(Math.random()-.5)*14*S.shake);
+  g.drawImage(BG,-0,0,W,H);const L=S.running||S.dying?lvl(S.score||0):0;
+  if(L>0){const rg=g.createRadialGradient(W/2,H*.5,10,W/2,H*.5,W);rg.addColorStop(0,`rgba(255,236,170,${.1*L})`);rg.addColorStop(1,'rgba(255,236,170,0)');g.fillStyle=rg;g.fillRect(0,0,W,H)}
+  const ct=counterTop();for(const b of bubbles){const y=((b.y-S.t*b.s)%1+1)%1*ct;g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.arc(b.x*W,y,b.r,0,7);g.fill()}
+  const b=bottleBox();
+  if(bimg.complete&&bimg.naturalWidth){const rw=Math.ceil(b.bw),rh=Math.ceil(b.bh*.45);if(RC.width!==rw||RC.height!==rh){RC.width=rw;RC.height=rh}const r=RC.getContext('2d');r.clearRect(0,0,rw,rh);r.globalCompositeOperation='source-over';r.save();r.translate(0,b.bh);r.scale(1,-1);r.drawImage(bimg,0,0,b.bw,b.bh);r.restore();r.globalCompositeOperation='destination-in';const fg=r.createLinearGradient(0,0,0,rh);fg.addColorStop(0,'rgba(0,0,0,.3)');fg.addColorStop(1,'rgba(0,0,0,0)');r.fillStyle=fg;r.fillRect(0,0,rw,rh);r.globalCompositeOperation='source-over';
+    g.save();g.beginPath();g.rect(0,ct,W,H-ct);g.clip();g.drawImage(RC,b.x-b.bw/2,b.base,b.bw,rh*.85);g.restore()}
+  let sg=g.createRadialGradient(b.x+3,b.base,2,b.x+3,b.base,b.bw*.75);sg.addColorStop(0,'rgba(70,40,25,.42)');sg.addColorStop(1,'rgba(70,40,25,0)');g.fillStyle=sg;g.beginPath();g.ellipse(b.x+3,b.base,b.bw*.75,8,0,0,7);g.fill();
+  if(bimg.complete&&bimg.naturalWidth)g.drawImage(bimg,b.x-b.bw/2,b.top,b.bw,b.bh);
+  if(S.shield>0){const a=Math.min(1,S.shield)*.9;g.save();g.shadowColor='rgba(255,200,60,.9)';g.shadowBlur=18;g.strokeStyle=`rgba(255,200,60,${a})`;g.lineWidth=3;g.fillStyle=`rgba(255,236,150,${a*.18})`;g.beginPath();g.ellipse(b.x,b.top+b.bh*.5,b.bw*.95,b.bh*.62,0,0,7);g.fill();g.stroke();g.restore()}
+  for(const it of S.items){const sz=it.r*2.9;g.save();g.translate(it.x,it.y);g.rotate(it.rot);g.drawImage(SPR[it.k],-sz/2,-sz/2,sz,sz);g.restore()}
+  for(const p of S.parts){g.globalAlpha=1-p.t/.7;g.fillStyle=p.col;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}g.globalAlpha=1;
+  g.textAlign='center';g.font='700 16px Poppins,sans-serif';for(const f of S.fx){g.globalAlpha=Math.min(1,(1.1-f.t)*2.5);g.lineWidth=5;g.strokeStyle='#fff';g.strokeText(f.txt,f.x,f.y);g.fillStyle=f.col;g.fillText(f.txt,f.x,f.y)}g.globalAlpha=1;
+  if(S.tint&&S.dying>0){g.fillStyle=`rgba(${S.tint},${Math.min(.45,(1.1-S.dying)*.6)})`;g.fillRect(-20,-20,W+40,H+40)}
+  if(S.flash>0){g.fillStyle=`rgba(255,255,255,${S.flash*.5})`;g.fillRect(-20,-20,W+40,H+40)}
+  g.restore()}
+
+let last=0;function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(S.running&&!S.paused)step(dt);else if(!S.running)S.t+=dt;render();requestAnimationFrame(loop)}
+function start(){if(left()<=0){showTries();return}setUsed(used()+1);try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}
+  size();reset();['ovStart','ovEnd','ovPause','ovWin'].forEach(i=>$(i).hidden=true);$('bCode').disabled=false;showTries();tone(660,.1,'triangle',.1,1.5)}
+function pause(on){if(!S.running||S.dying>0||S.winOpen)return;S.paused=on;$('ovPause').hidden=!on}
+$('bStart').addEventListener('click',start);$('bAgain').addEventListener('click',start);
+$('bRes').addEventListener('click',()=>pause(false));
+$('bKeep').addEventListener('click',()=>{S.winOpen=false;S.paused=false;$('ovWin').hidden=true});
+$('bCode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(CODE);$('bCode').textContent='Copied!'}catch(e){$('bCode').textContent='Copy not allowed'}setTimeout(()=>$('bCode').textContent='Copy code',1600)});$('pz').addEventListener('click',()=>pause(!S.paused));
+$('mu').addEventListener('click',()=>{muted=!muted;$('mu').textContent=muted?'✕':'♪';$('mu').setAttribute('aria-pressed',muted)});
+$('bCopy').addEventListener('click',async()=>{const t=`I scored ${S.score} in Skinterro Glow Catch and reached "${LEVELS[lvl(S.score)][0]}" skin. Can you beat me?`;try{await navigator.clipboard.writeText(t);$('bCopy').textContent='Copied!'}catch(e){$('bCopy').textContent='Copy not allowed'}setTimeout(()=>$('bCopy').textContent='Copy score',1600)});
+function setX(e){const r=stage.getBoundingClientRect();S.tx=e.clientX-r.left}
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,.sg-ov'))return;setX(e)});
+stage.addEventListener('pointermove',e=>{if(e.target.closest('.sg-ov'))return;if(e.pointerType==='mouse'||e.buttons||e.pressure>0)setX(e)});
+const keys={};addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if(['arrowleft','arrowright','a','d'].includes(k)){keys[k]=1;if(S.running&&!S.paused)e.preventDefault()}if(S.running&&(k==='p'||k==='escape'))pause(!S.paused)});
+addEventListener('keyup',e=>{keys[(e.key||'').toLowerCase()]=0});
+setInterval(()=>{if(!S.running||S.paused)return;const v=W*.05;if(keys.arrowleft||keys.a)S.tx=Math.max(0,S.tx-v);if(keys.arrowright||keys.d)S.tx=Math.min(W,S.tx+v)},16);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
+const ro=new ResizeObserver(size);ro.observe(stage);
+size();requestAnimationFrame(loop);
+}
+{% endraw %}
+</script>
+
+{% schema %}
+{
+  "name": "Skinterro Glow Catch",
+  "tag": "section",
+  "class": "section-skinterro-glow-catch",
+  "settings": [
+    {"type":"text","id":"heading","label":"Heading","default":"Glow Catch"},
+    {"type":"text","id":"subheading","label":"Subheading","default":"Take your skin from dry to glass skin. Catch what your skin loves, dodge the sun, pollution and junk food, and score 2,000 to win 25% OFF."},
+    {"type":"text","id":"reward_code","label":"Winner coupon code (shown at 2,000 points)"},
+    {"type":"product","id":"product","label":"Product for Buy now button"},
+    {"type":"image_picker","id":"bottle_image","label":"Bottle image (transparent PNG)"},
+    {"type":"text","id":"card_text","label":"Product card text","default":"Rice Water, Niacinamide 10% & Matmarine. For all skin types, hydrates and nourishes skin."},
+    {"type":"checkbox","id":"show_side","label":"Show how-to-play and product card","default":true}
+  ],
+  "presets": [{"name":"Skinterro Glow Catch"}]
+}
+{% endschema %}

@@ -1,0 +1,528 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "collection-page-banner",
+      "blocks": {
+        "heading_jR6Ukt": {
+          "type": "heading",
+          "name": "Heading",
+          "settings": {
+            "text": "{{ closest.collection.title }}",
+            "htag": "h1",
+            "hide_mb": false,
+            "cl": "#000000",
+            "preset": "custom-hd",
+            "fs": 22,
+            "fsm": 18,
+            "ff": "ft2",
+            "fw": "600",
+            "text-upper": true,
+            "lh": 1.2,
+            "ls": 0,
+            "isbg": false,
+            "bg": "",
+            "bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "ispd": false,
+            "pd-lr": 0,
+            "pd-tb": 0,
+            "pd-lrm": 0,
+            "pd-tbm": 0,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_jR6Ukt"
+      ],
+      "settings": {
+        "height_desk": 180,
+        "height_tab": 180,
+        "height_mob": 80,
+        "image": "shopify://shop_images/Untitled_design_8.png",
+        "ovr": "rgba(0,0,0,0)",
+        "bg": "#f5f5f5",
+        "bgg": "",
+        "contwd": 1400,
+        "gap": 10,
+        "gapm": 10,
+        "txtpos": "f-aic-md f-jcc-md",
+        "txtposm": "f-aic f-jcc",
+        "align": "center",
+        "alignm": "center",
+        "fullwidth": true,
+        "npd": true,
+        "rounded": "none"
+      }
+    },
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "disabled": true,
+      "settings": {
+        "cl": "#111111",
+        "bg": "#f9f9f9",
+        "fsz": 12,
+        "case": false,
+        "fullwidth": false,
+        "tc": false,
+        "hidemb": false
+      }
+    },
+    "sub-collections": {
+      "type": "sub-collections",
+      "disabled": true,
+      "settings": {
+        "collection": [
+          "best-seller",
+          "clothing",
+          "dresses",
+          "ethnic-wear",
+          "men",
+          "bottoms"
+        ],
+        "gspace": 30,
+        "gspacem": 20,
+        "grid": 6,
+        "gridtb": 5,
+        "gridmb": 2,
+        "style": "1",
+        "ratio": "120",
+        "img_overlay": "#000000",
+        "ovr-direction": "bottom",
+        "irounded": "round-xs",
+        "zoom": true,
+        "count": false,
+        "preset": "custom-hd",
+        "fs": 13,
+        "fsm": 13,
+        "ff": "ft2",
+        "fw": "500",
+        "text-upper": true,
+        "lh": 1.3,
+        "ls": 0,
+        "cl": "#000000",
+        "tbg": "#ffffff",
+        "text_position": "left-50 translate-x50",
+        "text_align": "left-50 translate-x50 tc",
+        "text_padding": 30,
+        "text_padding_tb": 12,
+        "text_margin": 20,
+        "text_margin_mobile": 15,
+        "align": "center",
+        "rounded": "none",
+        "carousel": true,
+        "loop": true,
+        "autoplay": false,
+        "speed": 5,
+        "arrow": true,
+        "arrowm": false,
+        "dot": false,
+        "dotm": false,
+        "fullwidth": false,
+        "npd": false,
+        "addbg": false,
+        "bg": "rgba(0,0,0,0)",
+        "bgg": "",
+        "overlay": "#000000",
+        "hidem": false,
+        "hided": false,
+        "sst": 30,
+        "ssb": 20,
+        "sstm": 15,
+        "ssbm": 0
+      }
+    },
+    "collection": {
+      "type": "main-collection",
+      "blocks": {
+        "menu_sidebar_EFqUDG": {
+          "type": "_menu-sidebar",
+          "name": "Menu",
+          "settings": {
+            "title": "Categories",
+            "side_categories": "",
+            "hidemb": true
+          },
+          "blocks": {}
+        },
+        "filters_hMURwX": {
+          "type": "_filters",
+          "name": "Dynamic filters",
+          "settings": {
+            "flpcnt": false,
+            "clopt": "Color, Colour",
+            "flpill": "Size",
+            "flcolumn": "Size, Brand, Product type",
+            "bar": "#d4d4d4",
+            "bara": "#111111"
+          },
+          "blocks": {}
+        },
+        "products_sidebar_Qq8eLC": {
+          "type": "_products-sidebar",
+          "name": "Products",
+          "settings": {
+            "title": "POPULAR PRODUCTS",
+            "products": [
+              "moonlight-bay-knit",
+              "button-up-top-black",
+              "innerbloom-puffer-jacket",
+              "glove-heel-black"
+            ],
+            "type": "list",
+            "autoplay": true,
+            "speed": 5,
+            "is_btn": false,
+            "btn_txt": "View More",
+            "url": "",
+            "hidemb": true
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "menu_sidebar_EFqUDG",
+        "filters_hMURwX",
+        "products_sidebar_Qq8eLC"
+      ],
+      "settings": {
+        "clttl": false,
+        "climg": false,
+        "des_pos": "1",
+        "talign": false,
+        "pcount": false,
+        "gridicn": true,
+        "sortby": true,
+        "grid": 5,
+        "gridtb": 3,
+        "gridmb": 2,
+        "prpp": 12,
+        "pagination": "button",
+        "filters": false,
+        "sbpos": "left",
+        "flbdr": "#f5f5f5",
+        "flshadow": false,
+        "sdgap": 25,
+        "sdgapm": 20,
+        "show_toggle_icon": false,
+        "ttl_cl": "#111111",
+        "ttlpreset": "custom-hd",
+        "wdTtl": 15,
+        "wdTtlm": 15,
+        "wdTtlft": "ft1",
+        "wdTtlwt": "600",
+        "text_case": "text-upper",
+        "bottom_border": false,
+        "flbtmbdr": "#eeeeee",
+        "opt_fs": 13,
+        "opt_text_case": "ttn",
+        "opt_cl": "#333333",
+        "opt_cl_hov": "#1b93ca",
+        "sw_bdr": "#eeeeee",
+        "sw_bdra": "#000000",
+        "swatch_size": 20,
+        "swatch_rounded": 30,
+        "active_filter_lbl": "#111111",
+        "active_filter_border": "#dddddd",
+        "clear_btn": "#fafafa",
+        "clear_btn_bg": "#111111",
+        "fullwidth": true,
+        "addbg": false,
+        "bg": "#ffffff",
+        "bgg": "",
+        "overlay": "#111111",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    },
+    "faq_wUdyU3": {
+      "type": "faq",
+      "blocks": {
+        "faqs_EH87bX": {
+          "type": "faqs",
+          "settings": {
+            "title": "What is Skinterro Face Serum?",
+            "answer": "<p>Skinterro Face Serum is a brightening-focused facial serum formulated with <strong>Niacinamide 10%, Peptides, Centella Asiatica, Sodium Hyaluronate, Acetyl Glucosamine, PHA and Lactic Acid</strong>. It is designed to complement a routine focused on smoother, clearer and more even-looking skin.</p>",
+            "open": false
+          }
+        },
+        "faqs_yJfyFp": {
+          "type": "faqs",
+          "settings": {
+            "title": "Is Skinterro Serum suitable for all skin types?",
+            "answer": "<p>Yes. The product is labeled <strong>for all skin types</strong>. However, individual skin can respond differently to skincare ingredients, so a patch test is recommended before regular use.</p>",
+            "open": false
+          }
+        },
+        "faqs_HHUpGp": {
+          "type": "faqs",
+          "settings": {
+            "title": "What are the key ingredients in Skinterro Serum?",
+            "answer": "<p>The key ingredients highlighted on the product are <strong>Peptides, Niacinamide 10% and Centella Asiatica</strong>. The formula also contains <strong>Sodium Hyaluronate, Acetyl Glucosamine, Polyhydroxy Acid (PHA) and Lactic Acid</strong>.</p>",
+            "open": false
+          }
+        },
+        "faqs_wPzpRy": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Serum contain Niacinamide?",
+            "answer": "<p>Yes. Skinterro Serum contains <strong>10% Niacinamide</strong>, one of the primary highlighted ingredients.</p>",
+            "open": false
+          }
+        },
+        "faqs_eUNKPN": {
+          "type": "faqs",
+          "settings": {
+            "title": "What does Niacinamide 10% do in the serum?",
+            "answer": "<p>Niacinamide is a well-known skincare ingredient commonly used in routines focused on balanced-looking, smoother and more even-looking skin. Skinterro Serum contains it at a <strong>10% concentration</strong>.</p>",
+            "open": false
+          }
+        },
+        "faqs_9nF78X": {
+          "type": "faqs",
+          "settings": {
+            "title": "What are Peptides used for in this serum?",
+            "answer": "<p>Peptides are commonly used in skincare formulations designed to support the appearance of smoother and firmer-looking skin. They are one of the key ingredients highlighted in Skinterro Serum.</p>",
+            "open": false
+          }
+        },
+        "faqs_eDPngc": {
+          "type": "faqs",
+          "settings": {
+            "title": "What is Centella Asiatica in Skinterro Serum?",
+            "answer": "<p>Centella Asiatica is a popular skincare ingredient known for its skin-comforting and soothing properties. It complements the serum's calming and skin-care-focused formulation.</p>",
+            "open": false
+          }
+        },
+        "faqs_x88fy7": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Serum contain Hyaluronic Acid?",
+            "answer": "<p>Yes. The ingredient list contains <strong>Hydrolyzed Sodium Hyaluronate</strong>, a form of hyaluronic acid used in skincare formulations to support hydration and a moisturized skin feel.</p>",
+            "open": false
+          }
+        },
+        "faqs_anWB3B": {
+          "type": "faqs",
+          "settings": {
+            "title": "What is Acetyl Glucosamine used for in skincare?",
+            "answer": "<p>Acetyl Glucosamine is a skincare ingredient commonly included in formulations focused on improving the appearance of uneven-looking skin and supporting a smoother-looking complexion.</p>",
+            "open": false
+          }
+        },
+        "faqs_aMQXdq": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Serum contain exfoliating ingredients?",
+            "answer": "<p>Yes. The formula contains <strong>Polyhydroxy Acid (PHA) and Lactic Acid</strong>, which are exfoliating ingredients commonly used to help improve the appearance and feel of skin texture.</p>",
+            "open": false
+          }
+        },
+        "faqs_7NNdyQ": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can Skinterro Serum help with dull-looking skin?",
+            "answer": "<p>The serum is positioned as a <strong>brightening-focused formula</strong> and contains ingredients such as Niacinamide, Acetyl Glucosamine and exfoliating acids that complement a routine focused on a fresher and more radiant-looking complexion.</p>",
+            "open": false
+          }
+        },
+        "faqs_GztFPE": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can Skinterro Serum help improve the appearance of uneven-looking skin?",
+            "answer": "<p>The formula contains <strong>Niacinamide 10%, Acetyl Glucosamine, PHA and Lactic Acid</strong>, ingredients commonly used in skincare routines focused on a more even-looking complexion.</p>",
+            "open": false
+          }
+        },
+        "faqs_7r4xzN": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can Skinterro Serum help with the appearance of dark spots?",
+            "answer": "<p>The serum is designed as part of a brightening-focused skincare routine and contains ingredients commonly used for improving the appearance of uneven-looking skin. Individual results can vary, and persistent pigmentation may require professional skincare advice.</p>",
+            "open": false
+          }
+        },
+        "faqs_tKUTfP": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can Skinterro Serum help improve the appearance of skin texture?",
+            "answer": "<p>Yes. The formula contains <strong>PHA and Lactic Acid</strong>, which are exfoliating ingredients, along with other skin-conditioning ingredients that complement a routine focused on smoother-looking skin.</p>",
+            "open": false
+          }
+        },
+        "faqs_fCCjTg": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Serum if I have oily skin?",
+            "answer": "<p>Yes. The product is labeled for all skin types and can be incorporated into an oily-skin routine. Apply the recommended amount and follow with a suitable moisturizer.</p>",
+            "open": false
+          }
+        },
+        "faqs_9Qy4wF": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Serum if I have dry skin?",
+            "answer": "<p>Yes. The product is labeled for all skin types and contains <strong>Hydrolyzed Sodium Hyaluronate</strong> and other skin-conditioning ingredients that complement a hydrating skincare routine.</p>",
+            "open": false
+          }
+        },
+        "faqs_XHpqp3": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Serum on combination skin?",
+            "answer": "<p>Yes. Since the serum is labeled for all skin types, it can be incorporated into a combination-skin routine according to your skin's needs.</p>",
+            "open": false
+          }
+        },
+        "faqs_qGcPED": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can sensitive skin use Skinterro Serum?",
+            "answer": "<p>The product is labeled for all skin types, but it contains exfoliating ingredients such as <strong>PHA and Lactic Acid</strong>. If your skin is sensitive, patch test before regular use and discontinue use if irritation develops.</p>",
+            "open": false
+          }
+        },
+        "faqs_ERJRjd": {
+          "type": "faqs",
+          "settings": {
+            "title": "How should I use Skinterro Serum?",
+            "answer": "<p>Apply <strong>2–3 drops</strong> over a cleansed face and neck. Gently pat the serum into the skin until absorbed. During the daytime, finish your routine with <strong>SPF 30+ sunscreen</strong>.</p>",
+            "open": false
+          }
+        },
+        "faqs_J4aHGL": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Serum before moisturizer?",
+            "answer": "<p>Yes. A simple routine can be:</p><p><strong>Face Wash → Serum → Moisturizer → Sunscreen</strong></p><p>Allow the serum to absorb before applying moisturizer.</p>",
+            "open": false
+          }
+        },
+        "faqs_rQxVQk": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Serum with sunscreen?",
+            "answer": "<p>Yes. The product directions specifically recommend finishing with <strong>SPF 30+ during the day</strong>. Sunscreen is an important part of a daytime routine when using a brightening-focused skincare product.</p>",
+            "open": false
+          }
+        },
+        "faqs_F4LHLy": {
+          "type": "faqs",
+          "settings": {
+            "title": "How much Skinterro Serum should I use?",
+            "answer": "<p>The product directions recommend <strong>2–3 drops</strong> for the face and neck.</p>",
+            "open": false
+          }
+        },
+        "faqs_kb98XG": {
+          "type": "faqs",
+          "settings": {
+            "title": "How often should I use Skinterro Serum?",
+            "answer": "<p>Follow the usage directions provided with the product. If you are new to products containing exfoliating ingredients such as PHA and Lactic Acid, introducing the serum gradually can help you assess how your skin responds.</p>",
+            "open": false
+          }
+        },
+        "faqs_FQUmaQ": {
+          "type": "faqs",
+          "settings": {
+            "title": "What size is Skinterro Serum?",
+            "answer": "<p>Skinterro Serum comes in a <strong>30 ml</strong> pack.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "faqs_EH87bX",
+        "faqs_yJfyFp",
+        "faqs_HHUpGp",
+        "faqs_wPzpRy",
+        "faqs_eUNKPN",
+        "faqs_9nF78X",
+        "faqs_eDPngc",
+        "faqs_x88fy7",
+        "faqs_anWB3B",
+        "faqs_aMQXdq",
+        "faqs_7NNdyQ",
+        "faqs_GztFPE",
+        "faqs_7r4xzN",
+        "faqs_tKUTfP",
+        "faqs_fCCjTg",
+        "faqs_9Qy4wF",
+        "faqs_XHpqp3",
+        "faqs_qGcPED",
+        "faqs_ERJRjd",
+        "faqs_J4aHGL",
+        "faqs_rQxVQk",
+        "faqs_F4LHLy",
+        "faqs_kb98XG",
+        "faqs_FQUmaQ"
+      ],
+      "name": "FAQs",
+      "settings": {
+        "subtitle": "",
+        "title": "FAQs",
+        "text": "",
+        "page_width": 900,
+        "accor": true,
+        "acc_style": "2",
+        "tcl": "#222",
+        "tfs": 22,
+        "tfsm": 20,
+        "tfw": "600",
+        "qu": "#222",
+        "fs": 14,
+        "fsm": 14,
+        "fw": "600",
+        "an": "#333",
+        "fst": 13,
+        "fsmt": 13,
+        "bdr": "#1b93ca",
+        "links": false,
+        "lfs": 15,
+        "lfsm": 14,
+        "lfw": "600",
+        "lcl": "#444",
+        "lclh": "#000",
+        "lbg": "#fff",
+        "lbd": "#1b93ca",
+        "fullwidth": true,
+        "addbg": true,
+        "bg": "#def4ff",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "breadcrumb",
+    "sub-collections",
+    "collection",
+    "faq_wUdyU3"
+  ]
+}

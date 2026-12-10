@@ -1,0 +1,264 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "collection-page-banner",
+      "blocks": {
+        "heading_jR6Ukt": {
+          "type": "heading",
+          "name": "Heading",
+          "settings": {
+            "text": "{{ closest.collection.title }}",
+            "htag": "h1",
+            "hide_mb": false,
+            "cl": "#000000",
+            "preset": "custom-hd",
+            "fs": 22,
+            "fsm": 18,
+            "ff": "ft2",
+            "fw": "600",
+            "text-upper": true,
+            "lh": 1.2,
+            "ls": 0,
+            "isbg": false,
+            "bg": "",
+            "bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "ispd": false,
+            "pd-lr": 0,
+            "pd-tb": 0,
+            "pd-lrm": 0,
+            "pd-tbm": 0,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_jR6Ukt"
+      ],
+      "settings": {
+        "height_desk": 180,
+        "height_tab": 180,
+        "height_mob": 80,
+        "image": "shopify://shop_images/Untitled_design_8.png",
+        "ovr": "rgba(0,0,0,0)",
+        "bg": "#f5f5f5",
+        "bgg": "",
+        "contwd": 1400,
+        "gap": 10,
+        "gapm": 10,
+        "txtpos": "f-aic-md f-jcc-md",
+        "txtposm": "f-aic f-jcc",
+        "align": "center",
+        "alignm": "center",
+        "fullwidth": true,
+        "npd": true,
+        "rounded": "none"
+      }
+    },
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "disabled": true,
+      "settings": {
+        "cl": "#111111",
+        "bg": "#f9f9f9",
+        "fsz": 12,
+        "case": false,
+        "fullwidth": false,
+        "tc": false,
+        "hidemb": false
+      }
+    },
+    "sub-collections": {
+      "type": "sub-collections",
+      "disabled": true,
+      "settings": {
+        "collection": [
+          "best-seller",
+          "clothing",
+          "dresses",
+          "ethnic-wear",
+          "men",
+          "bottoms"
+        ],
+        "gspace": 30,
+        "gspacem": 20,
+        "grid": 6,
+        "gridtb": 5,
+        "gridmb": 2,
+        "style": "1",
+        "ratio": "120",
+        "img_overlay": "#000000",
+        "ovr-direction": "bottom",
+        "irounded": "round-xs",
+        "zoom": true,
+        "count": false,
+        "preset": "custom-hd",
+        "fs": 13,
+        "fsm": 13,
+        "ff": "ft2",
+        "fw": "500",
+        "text-upper": true,
+        "lh": 1.3,
+        "ls": 0,
+        "cl": "#000000",
+        "tbg": "#ffffff",
+        "text_position": "left-50 translate-x50",
+        "text_align": "left-50 translate-x50 tc",
+        "text_padding": 30,
+        "text_padding_tb": 12,
+        "text_margin": 20,
+        "text_margin_mobile": 15,
+        "align": "center",
+        "rounded": "none",
+        "carousel": true,
+        "loop": true,
+        "autoplay": false,
+        "speed": 5,
+        "arrow": true,
+        "arrowm": false,
+        "dot": false,
+        "dotm": false,
+        "fullwidth": false,
+        "npd": false,
+        "addbg": false,
+        "bg": "rgba(0,0,0,0)",
+        "bgg": "",
+        "overlay": "#000000",
+        "hidem": false,
+        "hided": false,
+        "sst": 30,
+        "ssb": 20,
+        "sstm": 15,
+        "ssbm": 0
+      }
+    },
+    "collection": {
+      "type": "main-collection",
+      "blocks": {
+        "menu_sidebar_EFqUDG": {
+          "type": "_menu-sidebar",
+          "name": "Menu",
+          "settings": {
+            "title": "Categories",
+            "side_categories": "quick-shop",
+            "hidemb": true
+          },
+          "blocks": {}
+        },
+        "filters_hMURwX": {
+          "type": "_filters",
+          "name": "Dynamic filters",
+          "settings": {
+            "flpcnt": false,
+            "clopt": "Color, Colour",
+            "flpill": "Size",
+            "flcolumn": "Size, Brand, Product type",
+            "bar": "#d4d4d4",
+            "bara": "#111111"
+          },
+          "blocks": {}
+        },
+        "products_sidebar_Qq8eLC": {
+          "type": "_products-sidebar",
+          "name": "Products",
+          "settings": {
+            "title": "POPULAR PRODUCTS",
+            "products": [
+              "skinterro-facewash-100ml-all-skin-types",
+              "skinterromoisturizer-50ml-all-skin-types",
+              "skinterro-serum-30ml-all-skin-types",
+              "skinterro-sunscreen-50ml-all-skin-types",
+              "skinterro-toner-100ml-all-skin-types"
+            ],
+            "type": "slider",
+            "autoplay": true,
+            "speed": 5,
+            "is_btn": false,
+            "btn_txt": "View More",
+            "url": "",
+            "hidemb": true
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "menu_sidebar_EFqUDG",
+        "filters_hMURwX",
+        "products_sidebar_Qq8eLC"
+      ],
+      "settings": {
+        "clttl": false,
+        "climg": false,
+        "des_pos": "1",
+        "talign": false,
+        "pcount": false,
+        "gridicn": true,
+        "sortby": true,
+        "grid": 5,
+        "gridtb": 3,
+        "gridmb": 2,
+        "prpp": 10,
+        "pagination": "button",
+        "filters": false,
+        "sbpos": "left",
+        "flbdr": "#f5f5f5",
+        "flshadow": false,
+        "sdgap": 25,
+        "sdgapm": 20,
+        "show_toggle_icon": false,
+        "ttl_cl": "#111111",
+        "ttlpreset": "custom-hd",
+        "wdTtl": 15,
+        "wdTtlm": 15,
+        "wdTtlft": "ft1",
+        "wdTtlwt": "600",
+        "text_case": "text-upper",
+        "bottom_border": false,
+        "flbtmbdr": "#eeeeee",
+        "opt_fs": 13,
+        "opt_text_case": "ttn",
+        "opt_cl": "#333333",
+        "opt_cl_hov": "#1b93ca",
+        "sw_bdr": "#eeeeee",
+        "sw_bdra": "#000000",
+        "swatch_size": 20,
+        "swatch_rounded": 30,
+        "active_filter_lbl": "#111111",
+        "active_filter_border": "#dddddd",
+        "clear_btn": "#fafafa",
+        "clear_btn_bg": "#111111",
+        "fullwidth": true,
+        "addbg": false,
+        "bg": "#ffffff",
+        "bgg": "",
+        "overlay": "#111111",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "breadcrumb",
+    "sub-collections",
+    "collection"
+  ]
+}

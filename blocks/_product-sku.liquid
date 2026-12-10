@@ -1,0 +1,28 @@
+{%- liquid
+    assign block_st = block.settings
+    assign product = closest.product
+    assign current_variant = product.selected_or_first_available_variant
+-%}
+<div class="product-sku fl f-aic{% if current_variant.sku.size == 0 %} hidden{% endif %}" id="Sku-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
+    {% if block_st.islabel %}<span class="lbl mr5">{{ 'products.product.sku' | t }}</span> {% endif %}<span class="variant-sku">{{ current_variant.sku }}</span>
+</div>
+{% schema %}
+{
+  "name": "SKU",
+  "tag": null,
+  "settings": [
+    {
+        "type": "checkbox",
+        "id": "islabel",
+        "label": "Show label?",
+        "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "SKU",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

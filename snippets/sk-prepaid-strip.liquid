@@ -1,0 +1,23 @@
+{%- comment -%} Sliding "prepaid offer" strip shown above the product. {%- endcomment -%}
+{%- if section.settings.sk_strip_show and section.settings.sk_strip_text != blank -%}
+  {%- capture sk_item -%}
+    <span class="sk-strip__item"><span class="sk-strip__badge">{{ section.settings.sk_strip_text }}</span>{%- if section.settings.sk_strip_sub != blank -%}<span class="sk-strip__sub">{{ section.settings.sk_strip_sub }}</span>{%- endif -%}</span>
+  {%- endcapture -%}
+  <div class="sk-strip" style="--sk-bg:{{ section.settings.sk_strip_bg }};--sk-fg:{{ section.settings.sk_strip_fg }};" role="note" aria-label="{{ section.settings.sk_strip_text | escape }}">
+    <div class="sk-strip__track" aria-hidden="true">
+      {%- for i in (1..6) -%}{{ sk_item }}{%- endfor -%}
+      {%- for i in (1..6) -%}{{ sk_item }}{%- endfor -%}
+    </div>
+  </div>
+  <style>
+    .sk-strip{position:relative;overflow:hidden;background:var(--sk-bg);color:var(--sk-fg);border-radius:10px;margin:0 0 14px;padding:9px 0;font-weight:700;font-size:14px;line-height:1.2}
+    .sk-strip__track{display:flex;width:max-content;animation:sk-slide 22s linear infinite}
+    .sk-strip:hover .sk-strip__track{animation-play-state:paused}
+    .sk-strip__item{display:inline-flex;align-items:center;gap:8px;padding:0 22px;white-space:nowrap}
+    .sk-strip__item:before{content:"✦";opacity:.85}
+    .sk-strip__badge{background:var(--sk-fg);color:var(--sk-bg);padding:3px 10px;border-radius:999px;font-weight:800;letter-spacing:.2px}
+    .sk-strip__sub{opacity:.95;font-weight:600}
+    @keyframes sk-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @media (prefers-reduced-motion:reduce){.sk-strip__track{animation:none;justify-content:center;width:100%}.sk-strip__item:nth-child(n+2){display:none}}
+  </style>
+{%- endif -%}

@@ -1,0 +1,454 @@
+{%- liquid
+  assign block_st = block.settings
+  capture font_styles
+    if block_st.preset == 'custom'
+      echo '--fs:' | append: block_st.fs | append: 'px;--fsm:' | append: block_st.fsm | append: 'px;--lh:' | append: block_st.lh | append: ';--fw:' | append: block_st.fw | append: ';'
+    endif
+  endcapture
+
+-%}
+
+<div id="blk-{{ block.id }}" class="ovtxt-wrap reg-text rte{% if block_st.preset == 'custom' %} {{ block_st.ff }}{% endif %}{% if block_st.hide_mb %} hide-sm{% endif %}"
+  style="--cl:{{ block_st.cl }};--ovtxt-cl:{{ block_st.cl }};{{ font_styles }}--ovtxt-x:{{ block_st.pos_x }}px;--ovtxt-y:{{ block_st.pos_y }}px;--ovtxt-w:{% if block_st.width_unit == 'percent' %}{{ block_st.width_pct }}%{% else %}{{ block_st.width_px }}px{% endif %};--ovtxt-h:{% if block_st.height_auto %}auto{% else %}{{ block_st.height_px }}px{% endif %};--ovtxt-min-h:{% if block_st.height_auto %}{{ block_st.height_px }}px{% else %}auto{% endif %};--ovtxt-z:{{ block_st.z_index }};{% if block_st.bg_type == 'color' %}--ovtxt-bg:{{ block_st.bg_color }};{% endif %}--ovtxt-pd-tb:{{ block_st.pd_tb }}px;--ovtxt-pd-lr:{{ block_st.pd_lr }}px;position:absolute;left:0;top:0;box-sizing:border-box;transform:translate(var(--ovtxt-x),var(--ovtxt-y));width:var(--ovtxt-w);min-height:var(--ovtxt-min-h);height:var(--ovtxt-h);z-index:var(--ovtxt-z);color:var(--ovtxt-cl);pointer-events:auto;"
+  {{ block.shopify_attributes }}>
+  <div class="fl f-jcc f-aic ovtxt-box t-center {{ block_st.rounded }}{% if block_st.bg_type == 'image' and block_st.bg_image != blank %} ovtxt-box--img{% endif %}">
+    {{- block_st.text -}}
+  </div>
+</div>
+
+<style>
+  #blk-{{ block.id }}.ovtxt-wrap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: var(--ovtxt-z);
+    width: var(--ovtxt-w);
+    min-height: var(--ovtxt-min-h);
+    height: var(--ovtxt-h);
+    transform: translate(var(--ovtxt-x), var(--ovtxt-y));
+    box-sizing: border-box;
+    color: var(--ovtxt-cl);
+    pointer-events: auto;
+  }
+
+  {%- if block_st.preset == 'custom' -%}
+  @media (min-width: 768px) {
+    #blk-{{ block.id }}.ovtxt-wrap {
+      font-size: var(--fs);
+      line-height: var(--lh);
+      font-weight: var(--fw);
+    }
+  }
+  @media (max-width: 767px) {
+    #blk-{{ block.id }}.ovtxt-wrap {
+      font-size: var(--fsm);
+      line-height: var(--lh);
+      font-weight: var(--fw);
+    }
+  }
+  {%- endif -%}
+
+  #blk-{{ block.id }} .ovtxt-box {
+    width: 100%;
+    box-sizing: border-box;
+    padding: var(--ovtxt-pd-tb) var(--ovtxt-pd-lr);
+    overflow: auto;
+  }
+
+  {%- unless block_st.height_auto -%}
+  #blk-{{ block.id }} .ovtxt-box {
+    height: 100%;
+    min-height: inherit;
+  }
+  {%- endunless -%}
+
+  {%- if block_st.bg_type == 'color' -%}
+  #blk-{{ block.id }} .ovtxt-box {
+    background: var(--ovtxt-bg);
+  }
+  {%- elsif block_st.bg_type == 'image' and block_st.bg_image != blank -%}
+  #blk-{{ block.id }} .ovtxt-box.ovtxt-box--img {
+    background-color: transparent;
+    background-image: url('{{ block_st.bg_image | image_url: width: 2000 }}');
+    background-repeat: no-repeat;
+    background-size: {{ block_st.bg_size }};
+    background-position: {{ block_st.bg_position }};
+  }
+  {%- else -%}
+  #blk-{{ block.id }} .ovtxt-box {
+    background: transparent;
+  }
+  {%- endif -%}
+</style>
+
+{% schema %}
+{
+  "name": "Overlay text",
+  "tag": null,
+  "settings": [
+    {
+      "type":"paragraph",
+      "content":"Overlay text positioned absolutely within the parent container"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Overlay <br/>text",
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mb",
+      "label": "Hide on mobile",
+      "default": false      
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "select",
+      "id": "preset",
+      "label": "Preset",
+      "info": "Edit default presets in [theme settings](/editor?context=theme&category=Typography and Colors)",
+      "default": "custom",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "cl",
+      "label": "Color",
+      "default": "#111111"
+    },    
+    {
+      "type": "range",
+      "id": "fs",
+      "label": "Font size",
+      "default": 16,
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "visible_if": "{{ block.settings.preset == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "fsm",
+      "label": "Font size (mobile)",
+      "default": 14,
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "visible_if": "{{ block.settings.preset == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "ff",
+      "label": "Font family",
+      "default": "ft1",
+      "visible_if": "{{ block.settings.preset == 'custom' }}",
+      "options": [
+        {
+          "value": "ft1",
+          "label": "Font 1"
+        },
+        {
+          "value": "ft2",
+          "label": "Font 2"
+        },
+        {
+          "value": "ft3",
+          "label": "Font 3"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "fw",
+      "label": "Font weight",
+      "default": "600",
+      "visible_if": "{{ block.settings.preset == 'custom' }}",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "lh",
+      "label": "Line height",
+      "default": 1.1,
+      "min": 0.7,
+      "max": 2.0,
+      "step": 0.1,
+      "visible_if": "{{ block.settings.preset == 'custom' }}"
+    },        
+    {
+      "type": "select",
+      "id": "bg_type",
+      "label": "Background type",
+      "default": "color",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "color",
+          "label": "Color"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "alpha": true,
+      "default": "#ffffff",
+      "visible_if": "{{ block.settings.bg_type == 'color' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image",
+      "visible_if": "{{ block.settings.bg_type == 'image' }}"
+    },
+    {
+      "type": "select",
+      "id": "bg_size",
+      "label": "Image size",
+      "default": "cover",
+      "visible_if": "{{ block.settings.bg_type == 'image' }}",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "100% 100%",
+          "label": "Stretch"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "bg_position",
+      "label": "Image position",
+      "default": "center center",
+      "visible_if": "{{ block.settings.bg_type == 'image' }}",
+      "options": [
+        {
+          "value": "center center",
+          "label": "Center"
+        },
+        {
+          "value": "top center",
+          "label": "Top"
+        },
+        {
+          "value": "bottom center",
+          "label": "Bottom"
+        },
+        {
+          "value": "center left",
+          "label": "Left"
+        },
+        {
+          "value": "center right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "rounded",
+      "label": "Corner radius",
+      "default": "round-full",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "round-xs",
+          "label": "Extra small"
+        },
+        {
+          "value": "round-sm",
+          "label": "Small"
+        },
+        {
+          "value": "round-md",
+          "label": "Medium"
+        },
+        {
+          "value": "round-lg",
+          "label": "Large"
+        },
+        {
+          "value": "round-full",
+          "label": "Full"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Size"
+    },
+    {
+      "type": "select",
+      "id": "width_unit",
+      "label": "Width in",
+      "default": "pixel",
+      "options": [
+        {
+          "value": "pixel",
+          "label": "Pixels"
+        },
+        {
+          "value": "percent",
+          "label": "Percent"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "width_px",
+      "label": "Width",
+      "default": 100,
+      "min": 50,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "visible_if": "{{ block.settings.width_unit == 'pixel' }}"
+    },
+    {
+      "type": "range",
+      "id": "width_pct",
+      "label": "Width",
+      "default": 100,
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "visible_if": "{{ block.settings.width_unit == 'percent' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "height_auto",
+      "label": "Auto height",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "height_px",
+      "label": "Min-height",
+      "default": 100,
+      "min": 50,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "visible_if":"{{ block.settings.height_auto != true}}"      
+    },
+    {
+      "type": "range",
+      "id": "pd_lr",
+      "label": "Padding X",
+      "default": 0,
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "pd_tb",
+      "label": "Padding Y",
+      "default": 0,
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px"
+    },    
+    {
+      "type": "header",
+      "content": "Position"
+    },
+    {
+      "type": "paragraph",
+      "content": "Position from the top/left and left/right"
+    },
+    {
+      "type": "range",
+      "id": "pos_x",
+      "label": "Offset X",
+      "default": 0,
+      "min": -700,
+      "max": 700,
+      "step": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "pos_y",
+      "label": "Offset Y",
+      "default": 0,
+      "min": -700,
+      "max": 700,
+      "step": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "z_index",
+      "label": "Z-index",
+      "default": 6,
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "info":"optional"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Overlay text"     
+    }
+  ]
+}
+{% endschema %}

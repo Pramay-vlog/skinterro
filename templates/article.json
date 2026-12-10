@@ -1,0 +1,324 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "article-banner",
+      "blocks": {
+        "heading_LGUtYJ": {
+          "type": "heading",
+          "name": "Heading",
+          "settings": {
+            "text": "{{ closest.article.title }}",
+            "htag": "h1",
+            "hide_mb": false,
+            "cl": "#ffffff",
+            "preset": "custom-hd",
+            "fs": 22,
+            "fsm": 16,
+            "ff": "ft2",
+            "fw": "600",
+            "text-upper": false,
+            "lh": 1.2,
+            "ls": 0,
+            "isbg": false,
+            "bg": "",
+            "bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "ispd": false,
+            "pd-lr": 0,
+            "pd-tb": 0,
+            "pd-lrm": 0,
+            "pd-tbm": 0,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        },
+        "article_publish_detail_QQjC9Y": {
+          "type": "_article-publish-detail",
+          "name": "Article Publish Detail",
+          "settings": {
+            "author": true,
+            "date": true,
+            "post_sep": "1",
+            "post_case": false,
+            "cl": "#ffffff",
+            "mb": 10,
+            "mbm": 5
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_LGUtYJ",
+        "article_publish_detail_QQjC9Y"
+      ],
+      "disabled": true,
+      "settings": {
+        "height_desk": 180,
+        "height_tab": 180,
+        "height_mob": 120,
+        "bg": "#f4f4f4",
+        "bgg": "",
+        "ovr": "#00000061",
+        "contwd": 1400,
+        "gap": 10,
+        "gapm": 10,
+        "txtpos": "f-aic-md f-jcc-md",
+        "txtposm": "f-aic f-jcc",
+        "align": "center",
+        "alignm": "center"
+      }
+    },
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "settings": {
+        "cl": "#111111",
+        "bg": "#f9f9f9",
+        "fsz": 13,
+        "case": false,
+        "fullwidth": false,
+        "tc": false,
+        "hidemb": false
+      }
+    },
+    "main": {
+      "type": "main-article",
+      "blocks": {
+        "search_sidebar_eXRHAM": {
+          "type": "_search-sidebar",
+          "name": "Search",
+          "settings": {
+            "title": "",
+            "sph": "Search...",
+            "border_cl": "#eeeeee",
+            "icon_cl": "#333333",
+            "hidemb": true,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        },
+        "menu_sidebar_yeqDPd": {
+          "type": "_menu-sidebar",
+          "name": "Menu",
+          "settings": {
+            "title": "Categories",
+            "side_categories": "",
+            "hidemb": true
+          },
+          "blocks": {}
+        },
+        "recent_posts_sidebar_bwRDKF": {
+          "type": "_recent-posts-sidebar",
+          "name": "Recent Posts",
+          "settings": {
+            "title": "Recent Posts",
+            "count": 5,
+            "divider": "#f5f5f5",
+            "hidemb": true,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        },
+        "blog_tags_sidebar_j9HQ7j": {
+          "type": "_blog-tags-sidebar",
+          "name": "Tags",
+          "settings": {
+            "title": "Tags",
+            "cl": "#666666",
+            "bd": "#eeeeee",
+            "cla": "#000000",
+            "bda": "#666666",
+            "bdr": 7,
+            "hidemb": true,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        },
+        "products_sidebar_VPrEEY": {
+          "type": "_products-sidebar",
+          "name": "Products",
+          "settings": {
+            "title": "Popular Products",
+            "products": [
+              "button-up-top-black",
+              "crop-top-green",
+              "casual-indigo-shirt"
+            ],
+            "type": "list",
+            "autoplay": true,
+            "speed": 5,
+            "is_btn": false,
+            "btn_txt": "View More",
+            "url": "",
+            "hidemb": true
+          },
+          "blocks": {}
+        },
+        "image_banner_j9MdDt": {
+          "type": "image-banner",
+          "name": "Image Banner",
+          "settings": {
+            "ovr": "rgba(0,0,0,0)",
+            "ovr-direction": "full",
+            "irounded": "none",
+            "ol_link": false,
+            "image_link": "",
+            "width": "fit",
+            "ct_width": 300,
+            "widthm": "fit",
+            "ct_widthm": 300,
+            "txtpos": "f-aie-md f-jcs-md",
+            "txtposm": "f-aie f-jcs",
+            "align": "left",
+            "alignm": "left",
+            "isbg": false,
+            "box_bg": "#111111",
+            "box_bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "gap": 10,
+            "gapm": 10,
+            "ispd": false,
+            "pd-lr": 0,
+            "pd-tb": 0,
+            "pd-lrm": 0,
+            "pd-tbm": 0,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        },
+        "image_banner_pG4xbL": {
+          "type": "image-banner",
+          "name": "Image Banner",
+          "settings": {
+            "ovr": "rgba(0,0,0,0)",
+            "ovr-direction": "full",
+            "irounded": "none",
+            "ol_link": false,
+            "image_link": "",
+            "width": "fit",
+            "ct_width": 300,
+            "widthm": "fit",
+            "ct_widthm": 300,
+            "txtpos": "f-aie-md f-jcs-md",
+            "txtposm": "f-aie f-jcs",
+            "align": "left",
+            "alignm": "left",
+            "isbg": false,
+            "box_bg": "#111111",
+            "box_bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "gap": 10,
+            "gapm": 10,
+            "ispd": false,
+            "pd-lr": 0,
+            "pd-tb": 0,
+            "pd-lrm": 0,
+            "pd-tbm": 0,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "search_sidebar_eXRHAM",
+        "menu_sidebar_yeqDPd",
+        "recent_posts_sidebar_bwRDKF",
+        "blog_tags_sidebar_j9HQ7j",
+        "products_sidebar_VPrEEY",
+        "image_banner_j9MdDt",
+        "image_banner_pG4xbL"
+      ],
+      "settings": {
+        "ftimg": true,
+        "irounded": "round-md",
+        "post_ttl": true,
+        "hdcl": "#000000",
+        "htag": "h1",
+        "preset": "h2",
+        "tfs": 25,
+        "tfsm": 18,
+        "tff": "ft1",
+        "tfw": "700",
+        "lh": 1.5,
+        "tcase": false,
+        "author": true,
+        "date": true,
+        "comment": true,
+        "post_sep": "2",
+        "post_case": true,
+        "tags": true,
+        "show_share_buttons": true,
+        "show_rlpr": true,
+        "related_title": "Related Products",
+        "related_sub_title": "",
+        "products": [
+          "skinterro-facewash-100ml-all-skin-types",
+          "skinterro-toner-100ml-all-skin-types",
+          "skinterro-serum-30ml-all-skin-types",
+          "skinterromoisturizer-50ml-all-skin-types",
+          "skinterro-sunscreen-50ml-all-skin-types"
+        ],
+        "grid": 3,
+        "gridtb": 3,
+        "gridmb": 2,
+        "rpauto": true,
+        "auto_speed": 5,
+        "ccl": "#1B93CA",
+        "cbg": "#DEF4FF",
+        "sidebar": false,
+        "sbposi": "left",
+        "sidem": false,
+        "sdgap": 30,
+        "sdgapm": 20,
+        "wdTtlcl": "#000000",
+        "ttlpreset": "custom-hd",
+        "wdTtl": 15,
+        "wdTtlft": "ft2",
+        "wdTtlwt": "600",
+        "text-upper": true,
+        "bottom_border": false,
+        "ttlbdr": "#f5f5f5",
+        "dtfs": 12,
+        "dtcl": "#000000",
+        "dtclh": "#ca192c",
+        "fullwidth": true,
+        "addbg": false,
+        "bg": "#ffffff",
+        "bgg": "",
+        "overlay": "#ffffff",
+        "sst": 50,
+        "ssb": 50,
+        "sstm": 25,
+        "ssbm": 25
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "breadcrumb",
+    "main"
+  ]
+}

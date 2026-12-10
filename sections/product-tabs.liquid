@@ -1,0 +1,807 @@
+{%- liquid
+    assign section_st = section.settings
+    assign is_rtl = false
+    assign list_rtl = 'ar,dv,ha,he,ku,fa,ur,ug' | split: ','
+    if list_rtl contains request.locale.iso_code or settings.rtl
+        assign is_rtl = true
+    endif
+    assign is_specs = false
+    for block in section.blocks
+        if block.type == 'spec' and block.settings.content != blank
+            assign is_specs = true
+            assign specs_style = block.settings.style
+        endif
+    endfor
+
+    assign tab_container = 'db '
+    assign tabs_class = 'tabs '
+    if section_st.addbox
+        assign tab_container = tab_container | append: 'box of-hidden ' | append: section_st.box_rounded
+    endif
+    if section_st.tab_align == "center" and section_st.tab_style == '1' or section_st.tab_style == '2' or section_st.tab_style == '5' 
+        assign tabs_class = tabs_class | append: ' f-jcc'
+    endif
+    if section_st.acc
+        assign tabs_class = tabs_class | append: ' hide-sm'
+    endif
+    if section_st.tab_style == '1' or section_st.tab_style == '2' or section_st.tab_style == '5'
+        assign tabs_class = tabs_class | append: ' fl f-wrap gap'
+    elsif section_st.tab_style == '3'
+        assign tab_container = tab_container | append: ' fl'
+        assign tabs_class = tabs_class | append: ' fl f-col f-jcs'
+    endif
+-%}
+{%- style -%}
+    @media (min-width:767px){
+        .tab-section.box { border: 1px solid var(--tab-border); }
+        .tab-section.box .tab-content { padding:25px 30px; }
+        {%- if section_st.tab_style == '1' -%}
+            .tab-section.box .tabs { padding:25px 25px 0; }
+        {%- elsif section_st.tab_style == '2' or section_st.tab_style == '5' -%}
+            .tbstl2 .tabs { padding:0 25px; border-bottom:1px solid var(--tab-border); }
+            .tbstl2 .tab-button { padding:15px 0; }
+        {%- elsif section_st.tab_style == '3' -%}
+            .tbstl3 .tabs { width:300px; border-{% if is_rtl %}left{% else %}right{% endif %}:1px solid var(--tab-border); {% unless section_st.addbox %} margin-right:40px;{% endunless %} }
+            .tbstl3 .tab-button { padding:15px 20px; text-align:start; width:100%; border:0; border-bottom:1px solid var(--tab-border); background-color:transparent; }
+            .tbstl3 .tab-button.active { border-{% if is_rtl %}left{% else %}right{% endif %}:3px solid var(--tab-border-active); }
+            .tbstl3 .tab-content { padding:0; }
+        {%- elsif section_st.tab_style == '4' -%}
+            .tbstl4 .tab-accordion { padding:15px 20px; text-align:left; width:100%; border:1px solid var(--tab-border); cursor:pointer; margin-bottom:10px; }
+            .tab-panel { padding:20px 10px 50px; }
+        {%- endif -%}
+    }
+    @media (max-width:767px){
+        .tab-section { border-radius:0 !important; }
+    }
+    {%- if is_specs -%}
+        {%- if specs_style == '1' -%}
+            .tab-panel_specification1 ul.metafield-single_line_text_field-array { display:grid; grid-template-columns:repeat(var(--grm), 1fr); column-gap:20px; }
+            .tab-panel_specification1 ul.metafield-single_line_text_field-array li { border-bottom: 1px solid var(--bdr); padding:15px 0; }
+            .tab-panel_specification1 .metafield-single_line_text_field-array span { display:block; font-size:85%; opacity:0.7; }
+            @media only screen and (min-width:769px){
+                .tab-panel_specification1 ul.metafield-single_line_text_field-array { grid-template-columns:repeat(var(--grt), 1fr); column-gap:40px; }
+            }
+            @media only screen and (min-width:1024px){
+                .tab-panel_specification1 ul.metafield-single_line_text_field-array { grid-template-columns:repeat(var(--gr), 1fr); }
+                .tab-panel_specification1 ul.metafield-single_line_text_field-array li { padding:25px 0; }
+            }
+        {%- else -%}
+            .tab-panel_specification2 ul.metafield-single_line_text_field-array li { padding:10px 15px; border-bottom: 1px solid var(--bdr); }
+            .tab-panel_specification2 ul.metafield-single_line_text_field-array li:nth-child(odd) { background-color:var(--bdr); }
+            .tab-panel_specification2 ul.metafield-single_line_text_field-array li span { font-weight:600; width:200px; }
+            @media only screen and (min-width:1024px){
+                .tab-panel_specification2 ul.metafield-single_line_text_field-array li { display:flex; align-items:center; }
+            }
+        {%- endif -%}
+    {%- endif -%}
+{%- endstyle -%}
+
+<div id="{{ section.id }}" class="section-cover {% render 'sec-settings', section_st:section_st, class: true %}" style="{% render 'sec-settings', section_st:section_st, styles: true %}" {% render 'sec-settings', section_st: section_st, bgimage: true %}>
+    <div class="{% if section_st.fullwidth %}fw-section{% else %}page-width{% endif %}" id="PrSecTabs" data-section-id="{{ section.id }}" data-section-type="productTabs">
+        {%- capture tabs_style -%}
+            --tab-fs:{{ section_st.tfs }}px;--tab-fsm:{{ section_st.tfsm }}px;--tab-fw:{{ section_st.tfw }};--tab-color:{{ section_st.cl }};--tab-color-active:{{ section_st.cla }};--tab-border:{{ section_st.bdr }};--tab-border-active:{{ section_st.bdra }};
+            {% if section_st.tab_style == '1' or section_st.tab_style == '4'%}--tab-bg:{{ section_st.tbg }};--tab-bg-active:{{ section_st.tbga }};{% endif %} {% if section_st.tab_style == '5' %}--tab-bg:{{ section_st.tbg }}; {% endif %}
+        {%- endcapture -%}
+        <tabs-section class="tab-section tbstl{{ section_st.tab_style }} {{ tab_container }}" style="{{ tabs_style }}">
+            {% unless section_st.tab_style == '4' %}
+                <div class="{{ section_st.tff }} {{ tabs_class }} {% render 'animate-data', css:true %}" style="{% if section_st.tab_style == '1' or  section_st.tab_style == '5' %}--gap:10px;{% else %}--gap:40px;--gapm:20px{% endif %}">
+                    {%- for block in section.blocks -%}
+                        {%- assign block_st = block.settings -%}
+                        {% capture tab_class %}tab-button anim{% if forloop.first %} active{% endif %}{% if section_st.tab_style == '1' %} {{ section_st.rounded }}{% endif %}{% if section_st.text-upper %} text-upper{% endif %}{% endcapture %}
+                        {%- if block.type == 'desc' -%}
+                            <button type="button" class="{{ tab_class }}" data-id="tab-desc" {{ block.shopify_attributes }}>{{ block_st.title }}</button>
+                        {%- elsif block.type == 'review' -%}
+                            <button type="button" class="{{ tab_class }} reviewTab" data-id="ptabReview" {{ block.shopify_attributes }}>{{ block_st.title }}</button>
+                        {%- elsif block.type == 'schart' -%}
+                            <button type="button" class="{{ tab_class }}" data-id="ptabsize" {{ block.shopify_attributes }}>{{ block_st.title }}</button>
+                        {%- elsif block.type == 'extra' -%}
+                            {%- if block_st.content != blank or block_st.liquid != blank or block_st.image != blank -%}
+                                <button type="button" class="{{ tab_class }}" data-id="tab{{ block.id }}" {{ block.shopify_attributes }}>{{ block_st.title }}</button>
+                            {%- endif -%}
+                        {%- elsif block.type == 'spec' -%}
+                            {%- if block_st.content != blank -%}
+                                <button type="button" class="{{ tab_class }}" data-id="tab{{ block.id }}" {{ block.shopify_attributes }}>{{ block_st.title }}</button>
+                            {%- endif -%}
+                        {%- elsif block.type == 'faq' -%}
+                            {% if product.metafields.custom.faqs != blank %}
+                                <button type="button" class="{{ tab_class }}" data-id="tab{{ block.id }}" {{ block.shopify_attributes }}>{{ block_st.title }}</button>
+                            {% endif %}
+                        {%- else -%}
+                            <button type="button" class="{{ tab_class }}" data-id="tab{{ block.id }}" {{ block.shopify_attributes }}>{{ block_st.title }}</button>
+                        {%- endif -%}
+                    {%- endfor -%}
+                </div>
+            {% endunless %}
+            <div class="tab-content{% if section_st.tab_style == '3' %} fl1{% endif %}{% if settings.animef %} scroll-trigger scroll-offscreen faceIn{% endif %}">
+                {%- for block in section.blocks -%}
+                    {%- assign block_st = block.settings -%}
+                    {%- capture tab_panel -%}tab-panel of-hidden{% if forloop.first %} active{% endif %}{%- endcapture -%}
+                    {%- capture accordion_title -%}
+                        {%- if section_st.acc -%}
+                            <div class="tab-accordion js-toggle fl f-aic mb5 {{ section_st.rounded }}{% unless section_st.tab_style == '4' %} hide-md hide-lg{% endunless %}{% if forloop.first %} active{% endif %}{% if section_st.text-upper %} text-upper{% endif %}">{{ block_st.title }} <svg class="at-icon ml-auto updown"><use xlink:href="#icon-arrow"></use></svg></div>
+                        {%- endif -%}
+                    {%- endcapture -%}
+
+                    {%- if block.type == 'desc' -%}
+                        {{- accordion_title -}}
+                        <div id="tab-desc" class="{{ tab_panel }}">
+                            <div class="rte">{{ product.description }}</div>
+                        </div>
+                    {%- elsif block.type == 'review' -%}
+                        {{- accordion_title -}}
+                        <div id="ptabReview" class="{{ tab_panel }} reviewtab">{% render 'reviews', block_st: block.settings %}</div>
+                    {%- elsif block.type == 'schart' -%}
+                        {{- accordion_title -}}
+                        <div id="ptabsize" class="{{ tab_panel }}">
+                            {%- assign prtype = product.type | handleize | append: '-size-chart' -%}
+                            {%- assign prbrand = product.vendor | handleize | append: '-size-chart' -%}
+                            {%- if product.metafields.custom.sizechart != blank -%}
+                                {{ product.metafields.custom.sizechart }}
+                            {%- elsif settings.sizechart_type == 'type' and pages[prtype].content != empty -%}
+                                {{ pages[prtype].content }}
+                            {%- elsif settings.sizechart_type == 'brand' and pages[prbrand].content != empty -%}
+                                {{ pages[prbrand].content }}
+                            {%- else -%}
+                                {{ pages[settings.sizechart_page].content }}
+                            {%- endif -%}
+                        </div>
+                    {%- elsif block.type == 'extra' -%}
+                        {%- if block_st.content != blank or block_st.liquid != blank or block_st.image != blank -%}
+                            {{- accordion_title -}}
+                            <div id="tab{{ block.id }}" class="{{ tab_panel }} rte">
+                                {% if block_st.source == 'text' and block_st.content != blank %}
+                                  <div>{{ block_st.content }}</div>
+                                    {% comment %}
+                                      #kp_changes    This is the code for add additional metafields to the product tabs from direct product listing
+                                    {% endcomment %}
+                                    <div class="rte">
+
+                                      {% case block_st.title %}
+
+                                      {% when 'Key Features' %}
+                                        {{ product.metafields.custom.key_features | metafield_tag }}
+
+                                      {% when 'Hero Ingredients' %}
+                                        {{ product.metafields.custom.hero_ingredients | metafield_tag }}
+
+                                      {% when 'How to Use' %}
+                                        {{ product.metafields.custom.how_to_use | metafield_tag }}
+
+                                      {% when 'Caution' %}
+                                        {{ product.metafields.custom.caution | metafield_tag }}
+
+                                      {% else %}
+                                        {{ block_st.content }}
+
+                                      {% endcase %}
+
+                                      {% comment %}
+                                        #kp_changes
+                                      {% endcomment %}
+
+                                    </div>
+                                {% elsif block_st.source == 'html' and block_st.liquid != blank %}
+                                    <div>{{ block_st.liquid }}</div>
+                                {% elsif block_st.source == 'image' and block_st.image != blank %}
+                                    <div>
+                                        {{ block_st.image | image_url: width: block_st.image.width | image_tag: loading: 'lazy', class: 'img-auto', widths: '200,400,600,800,1000,1500,2000,2400' }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {%- endif -%}
+                    {%- elsif block.type == 'spec' and block_st.content != blank -%}
+                        {{- accordion_title -}}
+                        <div id="tab{{block.id}}" class="{{ tab_panel }} tab-panel_specification{{ block_st.style }}" style="--gr:{{ block_st.grid }};--grt:{{ block_st.tgrid }};--grm:{{ block_st.mgrid }};--bdr:{{ block_st.bdr }};">
+                            {{ block_st.content | replace: '<li class="metafield-single_line_text_field">','<li class="metafield-single_line_text_field"><span>' | replace: ':', '</span>' }}
+                        </div>
+                    {%- elsif block.type == 'faq' and product.metafields.custom.faqs != blank -%}
+                        {{- accordion_title -}}
+                        <div id="tab{{block.id}}" class="{{ tab_panel }}" style="--qcl:{{block_st.qcl}};--qfs:{{block_st.qfs}}px;--qfsm:{{block_st.qfsm}}px;;--qfw:{{block_st.qfw}};--bdr:{{ block_st.bdr }};--icns:14px;">
+                            {%- for faq in product.metafields.custom.faqs.value -%}
+                                <details class="faq-body">
+                                    <summary class="quest m0 fl f-jcsb f-aic {{ block_st.qfw }}">
+                                        {{ faq.question }}
+                                        <svg class="at-icon ml10"><use class="plus" xlink:href="#icon-plus"></use><use class="minus" xlink:href="#icon-minus"></use></svg>
+                                    </summary>
+                                    <div id="{{ block.id }}" class="ans fw-400 rte">{{ faq.answer | metafield_tag }}</div>
+                                </details>
+                            {%- endfor -%}
+                        </div>
+                    {%- endif -%}
+                {%- endfor -%}
+            </div>
+        </tabs-section>
+    </div>
+</div>
+{% schema %}
+{
+  "name": "Description tabs",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "tab_style",
+      "label": "Tab design",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": "Button tabs"
+        },
+         {
+          "value": "5",
+          "label": "Default tabs"
+        },   
+        {
+          "value": "2",
+          "label": "Bottom border"
+        },             
+        {
+          "value": "3",
+          "label": "Verticle tabs"
+        },
+        {
+          "value": "4",
+          "label": "Accordion style"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "acc",
+      "label": "Accordion style for mobile?",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "tab_align",
+      "label": "Tab alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "tfs",
+      "label": "Font size",
+      "default": 13,
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "tfsm",
+      "label": "Font size (mobile)",
+      "default": 16,
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "tff",
+      "label": "Font family",
+      "default": "ft1",
+      "options": [
+        {
+          "value": "ft1",
+          "label": "Font 1"
+        },
+        {
+          "value": "ft2",
+          "label": "Font 2"
+        },
+        {
+          "value": "ft3",
+          "label": "Font 3"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "tfw",
+      "label": "Font weight",
+      "default": "600",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ]
+    },
+     {
+      "type": "checkbox",
+      "id": "text-upper",
+      "label": "Text uppercase?",
+      "default": false      
+    },
+    {
+      "type": "color",
+      "id": "cl",
+      "label": "Text",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "id": "cla",
+      "label": "Text (active tab)",
+      "default": "#eee"
+    },
+    {
+      "type": "color",
+      "id": "tbg",
+      "label": "Tab background",
+      "default": "#eee",
+      "visible_if": "{{ section.settings.tab_style == '1' or section.settings.tab_style == '4' or  section.settings.tab_style == '5'}}"
+    },
+    {
+      "type": "color",
+      "id": "tbga",
+      "label": "Tab background (active tab)",
+      "default": "#000",
+      "visible_if": "{{ section.settings.tab_style == '1' or section.settings.tab_style == '4' }}"
+    },
+    {
+      "type": "color",
+      "id": "bdr",
+      "label": "Tab border",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "bdra",
+      "label": "Tab border (active tab)",
+      "default": "#eee",
+      "visible_if": "{{ section.settings.tab_style != '5' }}"
+    },
+    {
+      "type": "select",
+      "id": "rounded",
+      "label": "Corner rounded",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "round-xs",
+          "label": "Extra small"
+        },
+        {
+          "value": "round-sm",
+          "label": "Small"
+        },
+        {
+          "value": "round-md",
+          "label": "Medium"
+        },
+        {
+          "value": "round-lg",
+          "label": "Large"
+        },
+        {
+          "value": "round-full",
+          "label": "Full"
+        }
+      ]
+    },
+    {
+        "type": "checkbox",
+        "id": "addbox",
+        "label": "Add box border",
+        "default": false
+    },
+    {
+      "type": "select",
+      "id": "box_rounded",
+      "label": "Box rounded",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "round-xs",
+          "label": "Extra small"
+        },
+        {
+          "value": "round-sm",
+          "label": "Small"
+        },
+        {
+          "value": "round-md",
+          "label": "Medium"
+        },
+        {
+          "value": "round-lg",
+          "label": "Large"
+        },
+        {
+          "value": "round-full",
+          "label": "Full"
+        }
+      ],
+      "visible_if": "{{ section.settings.addbox }}"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "fullwidth",
+      "label": "Fullwidth?",
+      "default": false
+    },    
+    {
+      "type": "checkbox",
+      "id": "addbg",
+      "label": "Add background?",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#f7f7f7",
+      "visible_if": "{{ section.settings.addbg }}"
+    },
+    {
+      "type": "color_background",
+      "id": "bgg",
+      "label": "Gradient background",
+      "visible_if": "{{ section.settings.addbg }}"
+    },        
+    {
+      "type": "checkbox",
+      "id": "hidem",
+      "label": "Hide on mobile?",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hided",
+      "label": "Hide on desktop?",
+      "default": false
+    },
+     {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "sst",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "Top padding",
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "ssb",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "Bottom padding",
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "sstm",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "Top padding (mobile)",
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "ssbm",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "Bottom padding (mobile)",
+      "unit": "px",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "desc",
+      "name": "Product description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Product Details"
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Review",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Reviews",
+          "info": "Please install recommended product reviews app"
+        },
+        {
+          "type": "liquid",
+          "id": "otherapp",
+          "label": "Add other app reviews snippet here"
+        }
+      ]
+    },
+    {
+      "type": "schart",
+      "name": "Size chart",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Size & Fit",
+          "info": "Set size chart content from [theme settings](/editor?context=theme&category=Size chart)"
+        }
+      ]
+    },
+    {
+      "type": "spec",
+      "name": "Specifications",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Specifications"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "info": "[How to add product specification?](https://www.adornthemes.com/knowledge-base/how-to-display-product-specification-tab-on-product-page/)"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Content style",
+          "default": "1",
+          "options": [
+            {
+              "value": "1",
+              "label": "Grid"
+            },
+            {
+              "value": "2",
+              "label": "List"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": "Specification per row",
+          "visible_if": "{{  block.settings.style == '1' }}"
+        },
+        {
+          "type": "range",
+          "id": "grid",
+          "label": "Desktop",
+          "default": 4,
+          "min": 2,
+          "max": 7,
+          "step": 1,
+           "visible_if": "{{ block.settings.style == '1' }}"
+        },
+        {
+          "type": "range",
+          "id": "tgrid",
+          "label": "Tablet",
+          "default": 3,
+          "min": 1,
+          "max": 5,
+          "step": 1,
+           "visible_if": "{{ block.settings.style == '1' }}"
+        },
+        {
+          "type": "range",
+          "id": "mgrid",
+          "label": "Mobile",
+          "default": 2,
+          "min": 1,
+          "max": 3,
+          "step": 1,
+           "visible_if": "{{ block.settings.style == '1' }}"
+        },
+        {
+          "type": "color",
+          "id": "bdr",
+          "label": "Border color",
+          "default": "#ddd"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ's",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "FAQ's",
+          "info": "[How to display FAQs tab?](https://www.adornthemes.com/knowledge-base/how-to-display-faqs-tab-on-product-detail-page/)"
+        },
+        {
+          "type": "paragraph",
+          "content": "Questions"
+        },
+        {
+          "type": "color",
+          "id": "qcl",
+          "label": "Text color",
+          "default": "#333"
+        },
+        {
+          "type": "range",
+          "id": "qfs",
+          "label": "Font size",
+          "default": 16,
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "qfsm",
+          "label": "Font size (mobile)",
+          "default": 14,
+          "min": 10,
+          "max": 60,
+          "step": 1,
+          "unit": "px"
+        },
+        {
+          "type": "select",
+          "id": "qfw",
+          "label": "Font weight",
+          "default": "400",
+          "options": [
+            {
+              "value": "300",
+              "label": "Light"
+            },
+            {
+              "value": "400",
+              "label": "Regular"
+            },
+            {
+              "value": "500",
+              "label": "Medium"
+            },
+            {
+              "value": "600",
+              "label": "Semi Bold"
+            },
+            {
+              "value": "700",
+              "label": "Bold"
+            }
+          ]
+        },
+        {
+          "type": "color",
+          "id": "bdr",
+          "label": "Border color",
+          "default": "#ddd"
+        }
+      ]
+    },
+    {
+      "type": "extra",
+      "name": "Additional tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Additional tab"
+        },
+        {
+            "type": "select",
+            "id": "source",
+            "label": "Content source",
+            "default": "text",
+            "options": [
+                {
+                    "value": "text",
+                    "label": "Text editor"
+                },
+                {
+                    "value": "html",
+                    "label": "HTML/Liquid"
+                },
+                {
+                    "value": "image",
+                    "label": "Image"
+                }
+            ]
+        },
+         {
+          "type": "paragraph",                
+          "content": "[How to set different data for each products?](https://www.adornthemes.com/knowledge-base/vogal-display-different-tab-details-for-each-product/)",
+          "visible_if": "{{ block.settings.source == 'text' }}"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",        
+          "visible_if": "{{ block.settings.source == 'text' }}"
+        },
+        {
+          "type": "liquid",
+          "id": "liquid",
+          "label": "HTML/liquid Code",
+          "visible_if": "{{ block.settings.source == 'html' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "visible_if": "{{ block.settings.source == 'image' }}"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Description tabs"
+    }
+  ]
+}
+{% endschema %}
+

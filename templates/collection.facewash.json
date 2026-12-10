@@ -1,0 +1,501 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "collection-page-banner",
+      "blocks": {
+        "heading_jR6Ukt": {
+          "type": "heading",
+          "name": "Heading",
+          "settings": {
+            "text": "{{ closest.collection.title }}",
+            "htag": "h1",
+            "hide_mb": false,
+            "cl": "#000000",
+            "preset": "custom-hd",
+            "fs": 22,
+            "fsm": 18,
+            "ff": "ft2",
+            "fw": "600",
+            "text-upper": true,
+            "lh": 1.2,
+            "ls": 0,
+            "isbg": false,
+            "bg": "",
+            "bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "ispd": false,
+            "pd-lr": 0,
+            "pd-tb": 0,
+            "pd-lrm": 0,
+            "pd-tbm": 0,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_jR6Ukt"
+      ],
+      "settings": {
+        "height_desk": 180,
+        "height_tab": 180,
+        "height_mob": 80,
+        "image": "shopify://shop_images/Untitled_design_8.png",
+        "ovr": "rgba(0,0,0,0)",
+        "bg": "#f5f5f5",
+        "bgg": "",
+        "contwd": 1400,
+        "gap": 10,
+        "gapm": 10,
+        "txtpos": "f-aic-md f-jcc-md",
+        "txtposm": "f-aic f-jcc",
+        "align": "center",
+        "alignm": "center",
+        "fullwidth": true,
+        "npd": true,
+        "rounded": "none"
+      }
+    },
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "disabled": true,
+      "settings": {
+        "cl": "#111111",
+        "bg": "#f9f9f9",
+        "fsz": 12,
+        "case": false,
+        "fullwidth": false,
+        "tc": false,
+        "hidemb": false
+      }
+    },
+    "sub-collections": {
+      "type": "sub-collections",
+      "disabled": true,
+      "settings": {
+        "collection": [
+          "best-seller",
+          "clothing",
+          "dresses",
+          "ethnic-wear",
+          "men",
+          "bottoms"
+        ],
+        "gspace": 30,
+        "gspacem": 20,
+        "grid": 6,
+        "gridtb": 5,
+        "gridmb": 2,
+        "style": "1",
+        "ratio": "120",
+        "img_overlay": "#000000",
+        "ovr-direction": "bottom",
+        "irounded": "round-xs",
+        "zoom": true,
+        "count": false,
+        "preset": "custom-hd",
+        "fs": 13,
+        "fsm": 13,
+        "ff": "ft2",
+        "fw": "500",
+        "text-upper": true,
+        "lh": 1.3,
+        "ls": 0,
+        "cl": "#000000",
+        "tbg": "#ffffff",
+        "text_position": "left-50 translate-x50",
+        "text_align": "left-50 translate-x50 tc",
+        "text_padding": 30,
+        "text_padding_tb": 12,
+        "text_margin": 20,
+        "text_margin_mobile": 15,
+        "align": "center",
+        "rounded": "none",
+        "carousel": true,
+        "loop": true,
+        "autoplay": false,
+        "speed": 5,
+        "arrow": true,
+        "arrowm": false,
+        "dot": false,
+        "dotm": false,
+        "fullwidth": false,
+        "npd": false,
+        "addbg": false,
+        "bg": "rgba(0,0,0,0)",
+        "bgg": "",
+        "overlay": "#000000",
+        "hidem": false,
+        "hided": false,
+        "sst": 30,
+        "ssb": 20,
+        "sstm": 15,
+        "ssbm": 0
+      }
+    },
+    "collection": {
+      "type": "main-collection",
+      "blocks": {
+        "menu_sidebar_EFqUDG": {
+          "type": "_menu-sidebar",
+          "name": "Menu",
+          "settings": {
+            "title": "Categories",
+            "side_categories": "",
+            "hidemb": true
+          },
+          "blocks": {}
+        },
+        "filters_hMURwX": {
+          "type": "_filters",
+          "name": "Dynamic filters",
+          "settings": {
+            "flpcnt": false,
+            "clopt": "Color, Colour",
+            "flpill": "Size",
+            "flcolumn": "Size, Brand, Product type",
+            "bar": "#d4d4d4",
+            "bara": "#111111"
+          },
+          "blocks": {}
+        },
+        "products_sidebar_Qq8eLC": {
+          "type": "_products-sidebar",
+          "name": "Products",
+          "settings": {
+            "title": "POPULAR PRODUCTS",
+            "products": [
+              "moonlight-bay-knit",
+              "button-up-top-black",
+              "innerbloom-puffer-jacket",
+              "glove-heel-black"
+            ],
+            "type": "list",
+            "autoplay": true,
+            "speed": 5,
+            "is_btn": false,
+            "btn_txt": "View More",
+            "url": "",
+            "hidemb": true
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "menu_sidebar_EFqUDG",
+        "filters_hMURwX",
+        "products_sidebar_Qq8eLC"
+      ],
+      "settings": {
+        "clttl": false,
+        "climg": false,
+        "des_pos": "1",
+        "talign": false,
+        "pcount": false,
+        "gridicn": true,
+        "sortby": true,
+        "grid": 5,
+        "gridtb": 3,
+        "gridmb": 2,
+        "prpp": 12,
+        "pagination": "button",
+        "filters": false,
+        "sbpos": "left",
+        "flbdr": "#f5f5f5",
+        "flshadow": false,
+        "sdgap": 25,
+        "sdgapm": 20,
+        "show_toggle_icon": false,
+        "ttl_cl": "#111111",
+        "ttlpreset": "custom-hd",
+        "wdTtl": 15,
+        "wdTtlm": 15,
+        "wdTtlft": "ft1",
+        "wdTtlwt": "600",
+        "text_case": "text-upper",
+        "bottom_border": false,
+        "flbtmbdr": "#eeeeee",
+        "opt_fs": 13,
+        "opt_text_case": "ttn",
+        "opt_cl": "#333333",
+        "opt_cl_hov": "#1b93ca",
+        "sw_bdr": "#eeeeee",
+        "sw_bdra": "#000000",
+        "swatch_size": 20,
+        "swatch_rounded": 30,
+        "active_filter_lbl": "#111111",
+        "active_filter_border": "#dddddd",
+        "clear_btn": "#fafafa",
+        "clear_btn_bg": "#111111",
+        "fullwidth": true,
+        "addbg": false,
+        "bg": "#ffffff",
+        "bgg": "",
+        "overlay": "#111111",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    },
+    "faq_k8gjJp": {
+      "type": "faq",
+      "blocks": {
+        "faqs_kHbkdG": {
+          "type": "faqs",
+          "settings": {
+            "title": "What is Skinterro Face Wash?",
+            "answer": "<p>Skinterro Face Wash is a cleansing and brightening-focused formula with <strong>Kojic Acid, Niacinamide 10% and Sicilian Blood Orange</strong>. It is designed to cleanse and purify the skin and is suitable for all skin types.</p>",
+            "open": false
+          }
+        },
+        "faqs_bByrtB": {
+          "type": "faqs",
+          "settings": {
+            "title": "Is Skinterro Face Wash suitable for all skin types?",
+            "answer": "<p>Yes. Skinterro Face Wash is labeled <strong>for all skin types</strong>. However, individual skin can respond differently to skincare ingredients, so a patch test is recommended before regular use.</p>",
+            "open": false
+          }
+        },
+        "faqs_K4ptHU": {
+          "type": "faqs",
+          "settings": {
+            "title": "What are the key ingredients in Skinterro Face Wash?",
+            "answer": "<p>The key ingredients are <strong>Kojic Acid, Niacinamide 10% and Sicilian Blood Orange.</strong></p>",
+            "open": false
+          }
+        },
+        "faqs_XB8hCp": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Face Wash contain Niacinamide?",
+            "answer": "<p>Yes. Skinterro Face Wash contains <strong>10% Niacinamide</strong>, one of the key ingredients in the formula.</p>",
+            "open": false
+          }
+        },
+        "faqs_WhQjzR": {
+          "type": "faqs",
+          "settings": {
+            "title": "Does Skinterro Face Wash contain Kojic Acid?",
+            "answer": "<p>Yes. <strong>Kojic Acid</strong> is one of the highlighted ingredients and supports the product's brightening-focused skincare positioning.</p>",
+            "open": false
+          }
+        },
+        "faqs_Q3UKqk": {
+          "type": "faqs",
+          "settings": {
+            "title": "Is Skinterro Face Wash good for oily skin?",
+            "answer": "<p>Yes. It is a daily cleanser suitable for all skin types, including oily skin. It helps wash away excess oil and impurities and leaves skin feeling fresh, never tight.</p>",
+            "open": false
+          }
+        },
+        "faqs_yeLPYB": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Face Wash if I have dry skin?",
+            "answer": "<p>Yes. The product is labeled for all skin types. If your skin is dry, follow cleansing with a suitable moisturizer to help maintain a comfortable skincare routine.</p>",
+            "open": false
+          }
+        },
+        "faqs_w3j98h": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Face Wash on sensitive skin?",
+            "answer": "<p>The product is labeled for all skin types, but sensitive skin may respond differently to active ingredients. We recommend performing a patch test before regular use.</p>",
+            "open": false
+          }
+        },
+        "faqs_3JE64c": {
+          "type": "faqs",
+          "settings": {
+            "title": "How often should I use Skinterro Face Wash?",
+            "answer": "<p>The product directions recommend using it <strong>twice daily — once during the day and once before bedtime</strong>.</p>",
+            "open": false
+          }
+        },
+        "faqs_6rTTg9": {
+          "type": "faqs",
+          "settings": {
+            "title": "How should I use Skinterro Face Wash?",
+            "answer": "<p>Wet your face, dispense a small amount of face wash, and gently massage it over your skin using circular motions. Rinse thoroughly with water and pat your face dry. Follow with the next steps of your skincare routine.</p>",
+            "open": false
+          }
+        },
+        "faqs_3yfVr7": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Face Wash before applying serum?",
+            "answer": "<p>Yes. Face wash should generally be used before serum.<br/><br/>Face Wash → Serum → Moisturizer</p>",
+            "open": false
+          }
+        },
+        "faqs_8HMm8L": {
+          "type": "faqs",
+          "settings": {
+            "title": "Should I use moisturizer after washing my face?",
+            "answer": "<p>Yes. After cleansing, applying a suitable moisturizer can help complete your skincare routine and keep your skin feeling comfortable.</p>",
+            "open": false
+          }
+        },
+        "faqs_khRUdd": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Face Wash in my morning skincare routine?",
+            "answer": "<p>Yes. Use it in the morning to cleanse your skin before continuing with your serum, moisturizer and sunscreen.</p>",
+            "open": false
+          }
+        },
+        "faqs_rn8YpM": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can I use Skinterro Face Wash at night?",
+            "answer": "<p>Yes. The product directions specifically recommend using it once before bedtime to cleanse away the day's sweat, oil, dirt and buildup.</p>",
+            "open": false
+          }
+        },
+        "faqs_R3PBhJ": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can Skinterro Face Wash help with excess oil and clogged pores?",
+            "answer": "<p>It deeply cleanses and purifies the skin, helping wash away excess oil, dirt and everyday buildup. Results can vary from person to person.</p>",
+            "open": false
+          }
+        },
+        "faqs_4yHe4g": {
+          "type": "faqs",
+          "settings": {
+            "title": "Is Skinterro Face Wash a brightening face wash?",
+            "answer": "<p>Yes. The product is positioned as a <strong>brightening formula</strong> and contains <strong>Kojic Acid and Niacinamide 10%</strong> as highlighted ingredients.</p>",
+            "open": false
+          }
+        },
+        "faqs_LpfDGe": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can Skinterro Face Wash remove dark spots or pigmentation?",
+            "answer": "<p>The formula contains ingredients commonly used in brightening-focused skincare, including Kojic Acid and Niacinamide. However, pigmentation can have different causes, and a cleanser alone should not be considered a guaranteed treatment for dark spots.</p>",
+            "open": false
+          }
+        },
+        "faqs_Hjqnar": {
+          "type": "faqs",
+          "settings": {
+            "title": "Is Skinterro Face Wash sulphate and paraben free?",
+            "answer": "<p>Yes. The packaging identifies Skinterro Face Wash as <strong>Sulphate Free and Paraben Free</strong>. It is also labeled <strong>Cruelty Free and Gluten Free</strong>.</p>",
+            "open": false
+          }
+        },
+        "faqs_tELVE9": {
+          "type": "faqs",
+          "settings": {
+            "title": "Can men and women use Skinterro Face Wash?",
+            "answer": "<p>Yes. Skincare products can be selected according to skin type and individual skincare needs rather than gender. Skinterro Face Wash is suitable for both men and women.</p>",
+            "open": false
+          }
+        },
+        "faqs_KAULdc": {
+          "type": "faqs",
+          "settings": {
+            "title": "How much Skinterro Face Wash comes in one bottle?",
+            "answer": "<p>Skinterro Face Wash comes in a <strong>100 ml</strong> pack.</p>",
+            "open": false
+          }
+        },
+        "faqs_fg7ncf": {
+          "type": "faqs",
+          "settings": {
+            "title": "Should I patch test Skinterro Face Wash before using it?",
+            "answer": "<p>Yes. The product packaging recommends <strong>patch testing before use</strong>. This is especially important if your skin is sensitive or if you are introducing new active skincare ingredients into your routine.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "faqs_kHbkdG",
+        "faqs_bByrtB",
+        "faqs_K4ptHU",
+        "faqs_XB8hCp",
+        "faqs_WhQjzR",
+        "faqs_Q3UKqk",
+        "faqs_yeLPYB",
+        "faqs_w3j98h",
+        "faqs_3JE64c",
+        "faqs_6rTTg9",
+        "faqs_3yfVr7",
+        "faqs_8HMm8L",
+        "faqs_khRUdd",
+        "faqs_rn8YpM",
+        "faqs_R3PBhJ",
+        "faqs_4yHe4g",
+        "faqs_LpfDGe",
+        "faqs_Hjqnar",
+        "faqs_tELVE9",
+        "faqs_KAULdc",
+        "faqs_fg7ncf"
+      ],
+      "name": "FAQs",
+      "settings": {
+        "subtitle": "",
+        "title": "FAQs",
+        "text": "",
+        "page_width": 900,
+        "accor": true,
+        "acc_style": "2",
+        "tcl": "#222",
+        "tfs": 22,
+        "tfsm": 20,
+        "tfw": "600",
+        "qu": "#222",
+        "fs": 14,
+        "fsm": 14,
+        "fw": "600",
+        "an": "#333",
+        "fst": 13,
+        "fsmt": 13,
+        "bdr": "#1b93ca",
+        "links": false,
+        "lfs": 15,
+        "lfsm": 14,
+        "lfw": "600",
+        "lcl": "#444",
+        "lclh": "#000",
+        "lbg": "#fff",
+        "lbd": "#1b93ca",
+        "fullwidth": true,
+        "addbg": true,
+        "bg": "#def4ff",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "breadcrumb",
+    "sub-collections",
+    "collection",
+    "faq_k8gjJp"
+  ]
+}

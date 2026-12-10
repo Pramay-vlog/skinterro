@@ -1,0 +1,428 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "custom.overlay",
+  "name": "Overlay Group",
+  "sections": {
+    "cart-drawer": {
+      "type": "cart-drawer",
+      "settings": {}
+    },
+    "mobile-toolbar": {
+      "type": "mobile-toolbar",
+      "blocks": {
+        "home": {
+          "type": "home",
+          "settings": {
+            "title": "Home"
+          }
+        },
+        "menu": {
+          "type": "menu",
+          "settings": {
+            "title": "Menu"
+          }
+        },
+        "src": {
+          "type": "src",
+          "settings": {
+            "title": "Search"
+          }
+        },
+        "act": {
+          "type": "act",
+          "settings": {
+            "title": "Account"
+          }
+        },
+        "cart": {
+          "type": "cart",
+          "settings": {
+            "title": "Cart"
+          }
+        },
+        "filter_TWzMWP": {
+          "type": "filter",
+          "disabled": true,
+          "settings": {
+            "title": "Filter"
+          }
+        },
+        "wish_3zmTKz": {
+          "type": "wish",
+          "disabled": true,
+          "settings": {
+            "title": "Wishlist"
+          }
+        },
+        "shop_9xYtEz": {
+          "type": "shop",
+          "disabled": true,
+          "settings": {
+            "title": "Shop",
+            "collection": "accessories"
+          }
+        }
+      },
+      "block_order": [
+        "home",
+        "menu",
+        "src",
+        "act",
+        "cart",
+        "filter_TWzMWP",
+        "wish_3zmTKz",
+        "shop_9xYtEz"
+      ],
+      "settings": {
+        "hdtxt": false,
+        "fsicon": 15,
+        "fs": 10,
+        "fw": "500",
+        "text-upper": true,
+        "cl": "#ffffff",
+        "bg": "#111111",
+        "bgg": ""
+      }
+    },
+    "newsletter_popup_9Qmk4B": {
+      "type": "newsletter-popup",
+      "blocks": {
+        "heading_GgNf84": {
+          "type": "heading",
+          "settings": {
+            "text": "JOIN OUR MAILING LIST",
+            "htag": "h2",
+            "hide_mb": false,
+            "cl": "#000000",
+            "preset": "custom-hd",
+            "fs": 40,
+            "fsm": 20,
+            "ff": "ft2",
+            "fw": "700",
+            "text-upper": false,
+            "lh": 1,
+            "ls": 0,
+            "isbg": false,
+            "bg": "",
+            "bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "ispd": true,
+            "pd-lr": 40,
+            "pd-tb": 0,
+            "pd-lrm": 0,
+            "pd-tbm": 0,
+            "mb": 15,
+            "mbm": 5
+          },
+          "blocks": {}
+        },
+        "text_hrdHea": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Stay Informed! New Products Updates, <br/>Tracks and Discount.</p>",
+            "hide_br": false,
+            "hide_mb": false,
+            "cl": "#000000",
+            "preset": "default",
+            "fs": 13,
+            "fsm": 13,
+            "ff": "ft1",
+            "fw": "400",
+            "lh": 1.5,
+            "tac": false,
+            "mb": 30,
+            "mbm": 20
+          },
+          "blocks": {}
+        },
+        "email_signup_QVHRRW": {
+          "type": "email-signup",
+          "settings": {
+            "style": "verticle",
+            "rounded": "none",
+            "cl": "#000000",
+            "bg": "",
+            "bdr-cl": "#1b93ca",
+            "display": "text",
+            "text": "Sign Up",
+            "btn-style": "btn1",
+            "width": "fill",
+            "ct_width": "500px",
+            "widthm": "fill",
+            "ct_widthm": "500px",
+            "mb": 25,
+            "mbm": 20
+          },
+          "blocks": {}
+        },
+        "social_media_nhYyQA": {
+          "type": "social-media",
+          "name": "Social media",
+          "settings": {
+            "style": "2",
+            "sz": 12,
+            "gap": 10,
+            "cl": "#333333",
+            "bg": "#def4ff",
+            "bd": "#1b93ca",
+            "clh": "#333333",
+            "bgh": "#def4ff",
+            "bdh": "#1b93ca",
+            "bdr": 30,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_GgNf84",
+        "text_hrdHea",
+        "email_signup_QVHRRW",
+        "social_media_nhYyQA"
+      ],
+      "disabled": true,
+      "name": "Newsletter popup",
+      "settings": {
+        "seconds": 15,
+        "style": "st2",
+        "image": "shopify://shop_images/Newsletter_Popup.png",
+        "talign": "center",
+        "bg": "#ffffff",
+        "bgg": "",
+        "c_msg": "No,Thanks! Don't show this again.",
+        "index": true,
+        "product": true,
+        "collection": true,
+        "article": true,
+        "blog": true,
+        "cart": true,
+        "page": true
+      }
+    },
+    "exit_intent_popup_NVfiBG": {
+      "type": "exit-popup",
+      "blocks": {
+        "heading_3xzHk6": {
+          "type": "heading",
+          "name": "Heading",
+          "settings": {
+            "text": "Wait ! Before you go... This might interest you.",
+            "htag": "h2",
+            "hide_mb": false,
+            "cl": "#ffffff",
+            "preset": "h2",
+            "fs": 26,
+            "fsm": 20,
+            "ff": "ft2",
+            "fw": "700",
+            "text-upper": false,
+            "lh": 1.2,
+            "ls": 0,
+            "isbg": false,
+            "bg": "",
+            "bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "ispd": false,
+            "pd-lr": 0,
+            "pd-tb": 0,
+            "pd-lrm": 0,
+            "pd-tbm": 0,
+            "mb": 20,
+            "mbm": 15
+          },
+          "blocks": {}
+        },
+        "heading_3xzHk5": {
+          "type": "heading",
+          "name": "Heading",
+          "settings": {
+            "text": "GET20OFF",
+            "htag": "div",
+            "hide_mb": false,
+            "cl": "#111111",
+            "preset": "h5",
+            "fs": 14,
+            "fsm": 14,
+            "ff": "ft2",
+            "fw": "700",
+            "text-upper": false,
+            "lh": 1.2,
+            "ls": 0,
+            "isbg": true,
+            "bg": "#ffffff",
+            "bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "round-full",
+            "ispd": true,
+            "pd-lr": 30,
+            "pd-tb": 10,
+            "pd-lrm": 30,
+            "pd-tbm": 10,
+            "mb": 20,
+            "mbm": 15
+          },
+          "blocks": {}
+        },
+        "text_bjx77H": {
+          "type": "text",
+          "name": "Text",
+          "settings": {
+            "text": "<p>Enter the code above at checkout to get 20% off your first order.</p>",
+            "hide_br": false,
+            "hide_mb": false,
+            "cl": "#ffffff",
+            "preset": "default",
+            "fs": 13,
+            "fsm": 13,
+            "ff": "ft1",
+            "fw": "400",
+            "lh": 1.5,
+            "tac": false,
+            "mb": 20,
+            "mbm": 20
+          },
+          "blocks": {}
+        },
+        "button_xwDjnD": {
+          "type": "button",
+          "name": "Button",
+          "settings": {
+            "text": "Button Text",
+            "url": "",
+            "newtab": false,
+            "btn-style": "btn2",
+            "btn-size": "btn-md",
+            "hide_desk": false,
+            "hide_mb": false,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_3xzHk6",
+        "heading_3xzHk5",
+        "text_bjx77H",
+        "button_xwDjnD"
+      ],
+      "name": "Exit popup",
+      "settings": {
+        "sty": "2",
+        "iconc": "#111111",
+        "cbn": false,
+        "bg": "#eeeeee",
+        "overlay": "#0000004f",
+        "title": "Wait ! Before you go... This might interest you.",
+        "htag": "h4",
+        "preset": "custom-hd",
+        "fs": 25,
+        "fsm": 20,
+        "ff": "ft2",
+        "fw": "600",
+        "lh": 1.2,
+        "ls": 0,
+        "subtitle": "<p>We have some handpicked items for you</p>",
+        "products": [
+          "skinterro-facewash-100ml-all-skin-types",
+          "skinterro-toner-100ml-all-skin-types",
+          "skinterro-serum-30ml-all-skin-types",
+          "skinterromoisturizer-50ml-all-skin-types",
+          "skinterro-sunscreen-50ml-all-skin-types"
+        ],
+        "grid": 4,
+        "gridtb": 3,
+        "gridmb": 2,
+        "hidem": true,
+        "loop": false,
+        "autoplay": false,
+        "speed": 5,
+        "arrow": true,
+        "arrowm": false,
+        "index": true,
+        "product": false,
+        "collection": false,
+        "article": false,
+        "blog": false,
+        "cart": false,
+        "page": false
+      },
+      "disabled": true
+    },
+    "someone_purchased_f78FmY": {
+      "type": "sales-popup",
+      "disabled": true,
+      "settings": {
+        "hide_mb": true,
+        "products": [
+          "skinterro-facewash-100ml-all-skin-types",
+          "skinterro-toner-100ml-all-skin-types",
+          "skinterro-serum-30ml-all-skin-types",
+          "skinterro-facewash-moisturizer-combo",
+          "skinterro-facewash-serum-combo",
+          "skinterro-facewash-sunscreen-combo",
+          "skinterro-facewash-toner-combo",
+          "skinterro-facewash-moisturizer-sunscreen-combo",
+          "skinterro-facewash-moisturizer-toner-combo",
+          "skinterro-facewash-serum-moisturizer-combo",
+          "skinterro-facewash-serum-sunscreen-combo",
+          "skinterro-facewash-serum-toner-combo",
+          "skinterro-facewash-toner-sunscreen-combo",
+          "skinterro-moisturizer-sunscreen-combo",
+          "skinterro-moisturizer-toner-combo",
+          "skinterromoisturizer-50ml-all-skin-types",
+          "skinterro-moisturizer-toner-sunscreen-combo",
+          "skinterro-serum-moisturizer-combo",
+          "skinterro-serum-sunscreen-combo",
+          "skinterro-serum-toner-combo",
+          "skinterro-serum-moisturizer-sunscreen-combo",
+          "skinterro-serum-moisturizer-toner-combo",
+          "skinterro-serum-toner-sunscreen-combo",
+          "skinterro-sunscreen-50ml-all-skin-types",
+          "skinterro-toner-sunscreen-combo"
+        ],
+        "msg": "Someone just purchased",
+        "fake_time": true,
+        "time_msg": "Minutes Ago",
+        "location_msg": "From",
+        "location": "Mumbai | Delhi | Bengaluru | Hyderabad | Ahmedabad | Chennai | Kolkata | Pune | Jaipur | Surat | Lucknow | Kanpur | Nagpur | Indore | Thane | Bhopal | Visakhapatnam | Patna | Vadodara | Ghaziabad | Ludhiana | Agra | Nashik | Faridabad | Meerut | Rajkot | Kalyan | Vasai | Varanasi | Srinagar | Aurangabad | Dhanbad | Amritsar | Navi Mumbai | Prayagraj | Ranchi | Howrah | Coimbatore | Jabalpur | Gwalior | Vijayawada | Madurai | Guwahati | Chandigarh | Hubli | Mysuru | Tiruchirappalli | Bareilly | Aligarh | Tiruppur | Moradabad | Gurgaon | Noida | Dehradun | Jodhpur | Udaipur | Kota | Ajmer | Bhubaneswar | Salem | Warangal | Mangaluru | Pondicherry | Raipur | Kollam | Kozhikode | Thrissur | Thiruvananthapuram | Nashik | Vellore | Meerut | Siliguri",
+        "delay": 5,
+        "display": 5,
+        "cl": "#333333",
+        "bg": "#f6fafc",
+        "bd": "#1b93ca",
+        "index": true,
+        "product": true,
+        "collection": true,
+        "article": true,
+        "blog": true,
+        "cart": true,
+        "page": true
+      }
+    }
+  },
+  "order": [
+    "cart-drawer",
+    "mobile-toolbar",
+    "newsletter_popup_9Qmk4B",
+    "exit_intent_popup_NVfiBG",
+    "someone_purchased_f78FmY"
+  ]
+}
