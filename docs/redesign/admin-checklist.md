@@ -1,0 +1,34 @@
+# Admin checklist — for the owner to approve and apply
+
+Nothing here has been changed. Each item says where, what, and why. Items will be added in Phase 7.
+
+## A. Urgent (affects conversion today)
+
+| # | Where | Change | Why |
+|---|---|---|---|
+| A1 | Settings › Customer accounts (and Checkout) | Confirm whether customers are **required** to sign in to check out. If so, switch to "optional / guest checkout allowed". | Reaching Shopify checkout redirected to a sign-in page (friction F1/H4). |
+| A2 | Products › each of the 5 products › "Pack of 2" variant | Decide: (a) hide the variant, (b) add it to the "Buy 1 Get 1 Free" automatic discount, or (c) reprice it (e.g. compare-at 798, price 399) | Pack of 2 costs Rs 798; two Pack-of-1 cost Rs 399 with B1G1 (F2). |
+| A3 | Settings › Shipping and delivery | Confirm the real free-shipping rule and any COD fee, so the theme can show the true numbers | Theme threshold is Rs 199, below every product price (F6, H3). |
+
+## B. Razorpay Magic Checkout (Razorpay dashboard)
+
+| # | Change | Why |
+|---|---|---|
+| B1 | Untick the default "Send me offers and order updates" opt-in | Pre-ticked consent hurts trust (F9) |
+| B2 | Ask Razorpay support: can `magic-shopify.js` load only on product and cart pages, and can checkout be preloaded when the cart opens? | 960 KB and up to 1.5 s main-thread blocking on every page; 7–15 s wait after tapping Checkout (F3) |
+| B3 | Check Integrations: Meta Pixel / CAPI and GA4 events for InitiateCheckout, AddPaymentInfo, Purchase | Checkout runs in Razorpay, so Shopify's checkout events may not fire (H7) |
+| B4 | Prepaid offer: configure the 5% prepaid discount inside Magic Checkout's payment step (if supported) instead of the manual PREPAID5 code | Removes code-typing (F7) |
+
+## C. Analytics
+
+| # | Change | Why |
+|---|---|---|
+| C1 | Keep one GA4 source: either the Google & YouTube channel (`GT-55VRQ6Z8`) or the AB Google Analytics app (`G-JPSMMMG1HG`) | Possible double counting (H7) |
+| C2 | Meta Events Manager › Test events: run one add-to-cart and checkout start on your phone and confirm ViewContent, AddToCart, InitiateCheckout | Baseline for the redesign comparison |
+| C3 | Settings › Customer events: share what the custom pixel does | Unknown custom pixel in LAX sandbox |
+
+## D. Theme
+
+| # | Change | Why |
+|---|---|---|
+| D1 | Online Store › Themes › Customize (live) › Theme settings › Typography and colors › Theme color: set to `#1B93CA` or the Glacier tint | `theme-color` is `#000` (F18). Safe to do now; the redesign will also set it |
