@@ -1,0 +1,52 @@
+{%- comment -%}
+  Key ingredients. Each block: ingredient, where it is used, one benefit line.
+  Benefit lines must come from the brand's existing product copy.
+{%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+<div class="sk">
+<section class="sk-ingredients sk-section{% if section.settings.surface == 'navy' %} sk-section--navy sk-on-dark{% elsif section.settings.surface == 'mist' %} sk-section--mist{% endif %}" aria-labelledby="SkIngr-{{ section.id }}">
+  <div class="sk-container">
+    <header class="sk-sechead">
+      {%- if section.settings.eyebrow != blank -%}<p class="sk-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 id="SkIngr-{{ section.id }}" class="sk-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<p class="sk-lead">{{ section.settings.text }}</p>{%- endif -%}
+    </header>
+    <ul class="sk-ingredients__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="sk-ingredients__item" {{ block.shopify_attributes }}>
+          <h3 class="sk-h3">{{ block.settings.name }}</h3>
+          {%- if block.settings.text != blank -%}<p class="sk-ingredients__text">{{ block.settings.text }}</p>{%- endif -%}
+          {%- if block.settings.found_in != blank -%}<p class="sk-ingredients__found sk-small">{{ 'sk.home.found_in' | t }} {{ block.settings.found_in }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Ingredients",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The science" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Ingredients that matter" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "select", "id": "surface", "label": "Background", "options": [{ "value": "navy", "label": "Navy" }, { "value": "mist", "label": "Mist" }, { "value": "white", "label": "White" }], "default": "navy" }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Ingredient", "default": "Niacinamide 10%" },
+        { "type": "text", "id": "text", "label": "Benefit", "info": "One line, taken from the product copy." },
+        { "type": "text", "id": "found_in", "label": "Used in", "info": "e.g. Toner, Serum" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Ingredients", "blocks": [{ "type": "ingredient" }, { "type": "ingredient" }, { "type": "ingredient" }] }]
+}
+{% endschema %}

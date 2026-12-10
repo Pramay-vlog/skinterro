@@ -2,7 +2,7 @@
 
 | # | Item | Needed for | Status |
 |---|---|---|---|
-| C1 | Are the 12 homepage testimonials genuine customer quotes (source, permission)? If not verifiable, the redesign will show Judge.me reviews only | Homepage reviews | Open |
+| C1 | Are the 12 homepage testimonials genuine customer quotes (source, permission)? Phase 4 shows them without any "verified" label, next to the real Judge.me average (4.8 from 148). If not verifiable, remove the quote blocks in the theme editor | Homepage reviews | Open |
 | C2 | Combo products (Duo / Trio / Ultimate Glow) are not published. Publish them, or hide the Bundles section | Homepage bundles, combo template | Open |
 | C3 | Before/after images: confirm they are genuine and unretouched, and supply the disclaimer wording | Homepage before/after | Open |
 | C4 | Safety claims (sulphate, paraben, cruelty, gluten free): confirm each applies to all five products | Trust strip, PDP | Open |
@@ -14,3 +14,7 @@
 | C10 | Routines and Science pages do not exist yet. Header shows Shop, About, FAQs until you supply content for them | Header nav | Open |
 | C11 | Payment icons in footer and cart come from Shopify's enabled payment types; none show on the dev preview. Confirm which methods to display (UPI, cards, COD) | Footer, cart | To check on preview link |
 | C12 | Announcement messages (B1G1 + COD, PREPAID5, all skin types) reuse existing offers; edit in theme editor when offers change | Announcement bar | Info |
+| C13 | Homepage ingredient lines and routine one-liners were taken from each product's own "Ideal benefits" copy and paired with the ingredient it lists (e.g. Peptides → "Helps boost the look of skin firmness", Serum). Confirm each pairing is a claim you are comfortable making | Homepage "Ingredients that matter", "Routine" | Open |
+| C14 | Hero headline "Science-inspired skincare for every skin type" combines the site title ("Premium Science-Inspired Skincare") and "Suitable for all skin types". Approve or edit in the theme editor | Homepage hero | Open |
+| C15 | Before/after section stays hidden: the two images look like stock or generated photos, not customer results (see C3) | Homepage | Open |
+| C16 | Bundles section is built but hidden until the combo products are published (see C2). Savings will show from each combo's compare-at price | Homepage bundles | Open |

@@ -43,6 +43,24 @@
       "social": "Skinterro on {{ platform }}",
       "payment_methods": "Payment methods"
     },
+    "card": {
+      "add": "Add to bag",
+      "add_item": "Add {{ title }} to bag",
+      "rating": "Rated {{ rating }} out of 5 from {{ count }} reviews",
+      "regular_price": "Regular price",
+      "sold_out": "Sold out"
+    },
+    "home": {
+      "free_delivery_over": "Free delivery over {{ amount }}",
+      "step": "Step {{ n }}",
+      "found_in": "Used in:",
+      "you_save": "You save {{ amount }}",
+      "bundles_editor": "Bundles are hidden because none of the picked products is published and in stock.",
+      "reviews_summary": "out of 5, from {{ count }} reviews on Judge.me",
+      "quotes_label": "Customer quotes",
+      "prev": "Previous quotes",
+      "next": "Next quotes"
+    },
     "badges": {
       "heading": "Formulation"
     },

@@ -237,6 +237,20 @@ function initCodePanel() {
   }, true);
 }
 
+/* ---------- Scroller prev/next buttons (delegated) ---------- */
+function initScrollerNav() {
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-sk-scroller-nav] [data-dir]');
+    if (!btn) return;
+    const list = document.getElementById(btn.closest('[data-sk-scroller-nav]').dataset.skScrollerNav);
+    if (!list) return;
+    const item = list.firstElementChild;
+    const step = item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap || 0) : list.clientWidth;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    list.scrollBy({ left: step * Number(btn.dataset.dir), behavior: reduce ? 'auto' : 'smooth' });
+  });
+}
+
 /* ---------- Boot ---------- */
 function boot(scope = document) {
   scope.querySelectorAll('[data-sk-rotator]').forEach(initRotator);
@@ -249,5 +263,6 @@ onReady(() => {
   initDialogs();
   initCartCount();
   initCodePanel();
+  initScrollerNav();
 });
 document.addEventListener('shopify:section:load', (e) => { boot(e.target); initCartCount(); });

@@ -1,0 +1,2843 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_nHHE88": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_bPjiCQ": {
+          "type": "_slide",
+          "name": "Slide",
+          "disabled": true,
+          "settings": {
+            "type": "image",
+            "image": "shopify://shop_images/I_Phone_Offer_Banner_1.png",
+            "source": "uploaded",
+            "video_url": "",
+            "ovr": "rgba(0,0,0,0)",
+            "ovr-direction": "bottom",
+            "ol_link": true,
+            "slide_link": "shopify://products/skinterro-ultimate-glow-combo",
+            "contwd": 2000,
+            "txtpos": "f-ais-md f-jcc-md",
+            "txtposm": "f-aie f-jce",
+            "align": "center",
+            "alignm": "center",
+            "width": "custom",
+            "ct_width": 550,
+            "widthm": "fill",
+            "ct_widthm": 600,
+            "isbg": false,
+            "box_bg": "#ffffff",
+            "box_bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "gap": 0,
+            "gapm": 0,
+            "ispd": true,
+            "pd-tb": 0,
+            "pd-lr": 0,
+            "pd-tbm": 15,
+            "pd-lrm": 15
+          },
+          "blocks": {}
+        },
+        "slide_Vi3Ydk": {
+          "type": "_slide",
+          "name": "Slide",
+          "settings": {
+            "type": "image",
+            "image": "shopify://shop_images/Skinterro_B1G1_Banner.png",
+            "source": "uploaded",
+            "video_url": "",
+            "ovr": "rgba(0,0,0,0)",
+            "ovr-direction": "bottom",
+            "ol_link": true,
+            "slide_link": "shopify://products/skinterro-facewash-100ml-all-skin-types",
+            "contwd": 2000,
+            "txtpos": "f-ais-md f-jcc-md",
+            "txtposm": "f-aie f-jce",
+            "align": "center",
+            "alignm": "center",
+            "width": "custom",
+            "ct_width": 550,
+            "widthm": "fill",
+            "ct_widthm": 600,
+            "isbg": false,
+            "box_bg": "#ffffff",
+            "box_bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "gap": 0,
+            "gapm": 0,
+            "ispd": true,
+            "pd-tb": 0,
+            "pd-lr": 0,
+            "pd-tbm": 15,
+            "pd-lrm": 15
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "slide_bPjiCQ",
+        "slide_Vi3Ydk"
+      ],
+      "settings": {
+        "ht": "1",
+        "htd": 800,
+        "htt": 600,
+        "htm": 400,
+        "fade": false,
+        "loop": false,
+        "autoplay": false,
+        "speed": 9,
+        "arrow": false,
+        "arrowm": false,
+        "arrowc": "#000000",
+        "arrowbg": "#ffffff",
+        "dot": true,
+        "dotm": true,
+        "dots": "#1b93ca",
+        "imganim": false,
+        "txtanimation": true,
+        "animation-style": "st1",
+        "fullwidth": true,
+        "npd": true,
+        "rounded": "none",
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "hidem": false,
+        "hided": false,
+        "sst": 0,
+        "ssb": 0,
+        "sstm": 0,
+        "ssbm": 0
+      }
+    },
+    "collection_list_gradient_overlay_Hm8VaG": {
+      "type": "collection-list-gradient-overlay",
+      "blocks": {
+        "collection_PAVAPT": {
+          "type": "collection",
+          "settings": {
+            "collection": "facewash",
+            "image": "shopify://shop_images/1_55850925-ea75-49df-98d9-774b909128af.png",
+            "title": "Face Wash",
+            "text": "",
+            "button_label": "",
+            "url": ""
+          }
+        },
+        "collection_3Kjhhf": {
+          "type": "collection",
+          "settings": {
+            "collection": "toner",
+            "image": "shopify://shop_images/5_29067b2a-a250-46e5-b981-c6e288b80a4a.png",
+            "title": "Toner",
+            "text": "",
+            "button_label": "",
+            "url": ""
+          }
+        },
+        "collection_pafx9y": {
+          "type": "collection",
+          "settings": {
+            "collection": "serum",
+            "image": "shopify://shop_images/3_0293567b-2c90-45f9-8708-2757f972a03e.png",
+            "title": "Serum",
+            "text": "",
+            "button_label": "",
+            "url": ""
+          }
+        },
+        "collection_CNQWTk": {
+          "type": "collection",
+          "settings": {
+            "collection": "moisturizer",
+            "image": "shopify://shop_images/2_25b47e53-b00f-4623-8931-724ab21cf9ee.png",
+            "title": "Moisturizer",
+            "text": "",
+            "button_label": "",
+            "url": ""
+          }
+        },
+        "collection_WkU3dR": {
+          "type": "collection",
+          "settings": {
+            "collection": "sun-screen",
+            "image": "shopify://shop_images/4_f73de34e-6b6f-4e3d-abd4-ec63c4bcdb80.png",
+            "title": "Sunscreen",
+            "text": "",
+            "button_label": "",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_PAVAPT",
+        "collection_3Kjhhf",
+        "collection_pafx9y",
+        "collection_CNQWTk",
+        "collection_WkU3dR"
+      ],
+      "name": "Collections : Gradient overlay",
+      "settings": {
+        "subtitle": "",
+        "title": "BUILD YOUR DAILY SKINCARE ROUTINE",
+        "text": "<p>Everything you need for healthy, glowing skin—from cleansing to sun protection.</p>",
+        "gspace": 40,
+        "gspacem": 20,
+        "grid": 5,
+        "gridtb": 3,
+        "gridmb": 2,
+        "style": "3",
+        "ratio": "140",
+        "img_overlay": "rgba(0,0,0,0)",
+        "ovr-direction": "bottom",
+        "irounded": "round-full",
+        "zoom": true,
+        "count": false,
+        "preset": "custom-hd",
+        "fs": 18,
+        "fsm": 16,
+        "ff": "ft1",
+        "fw": "500",
+        "lh": 1.2,
+        "ls": 0,
+        "preset_text": "default",
+        "fs_text": 13,
+        "fsm_text": 12,
+        "ff_text": "ft2",
+        "fw_text": "400",
+        "lh_text": 1.2,
+        "cl": "#ffffff",
+        "tbg": "#000000",
+        "text_position": "left-50 translate-x50 tc",
+        "text_align": "left-50 translate-x50 tc",
+        "text_padding": 30,
+        "text_padding_tb": 30,
+        "align": "center",
+        "text_margin": 20,
+        "text_margin_mobile": 15,
+        "btn-style": "btn1",
+        "btn-size-desk": "btn-sm",
+        "rounded": "none",
+        "carousel": true,
+        "loop": true,
+        "autoplay": true,
+        "speed": 5,
+        "arrow": true,
+        "arrowm": false,
+        "dot": true,
+        "dotm": true,
+        "fullwidth": true,
+        "npd": false,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 80,
+        "ssb": 40,
+        "sstm": 25,
+        "ssbm": 25
+      }
+    },
+    "products_rows_YFJBgE": {
+      "type": "products-rows",
+      "name": "Products : rows",
+      "settings": {
+        "collection": "",
+        "products": [
+          "skinterro-facewash-100ml-all-skin-types",
+          "skinterro-toner-100ml-all-skin-types",
+          "skinterro-serum-30ml-all-skin-types",
+          "skinterromoisturizer-50ml-all-skin-types",
+          "skinterro-sunscreen-50ml-all-skin-types"
+        ],
+        "subtitle": "",
+        "title": "DISCOVER OUR BESTSELLERS",
+        "text": "<p>Explore skincare essentials formulated to cleanse, hydrate, brighten, and protect every skin type.</p>",
+        "prbox_style": "grid-6",
+        "show_color_swatch": true,
+        "show_vendor": false,
+        "grid": 5,
+        "gridtb": 3,
+        "gridmb": 2,
+        "rows": 10,
+        "show_view_all": "",
+        "btn-style": "btn4",
+        "btn-size": "btn-md",
+        "fullwidth": true,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    },
+    "slideshow_2_image_MRYAeN": {
+      "type": "slideshow-2-image",
+      "blocks": {
+        "slide_2_qTm9pa": {
+          "type": "_slide-2",
+          "settings": {
+            "image": "shopify://shop_images/7_0b220b9e-c93a-4f90-b13f-433d54046b2f.png",
+            "ilink": "",
+            "image2": "shopify://shop_images/6_e89bfa2c-73b3-42d6-86f5-3a515a0c1f9a.png",
+            "ilink2": "",
+            "txtpos": "1",
+            "align": "center",
+            "tbg": "#def4ff",
+            "tbgg": "",
+            "gap": 0,
+            "gapm": 0
+          },
+          "blocks": {
+            "heading_pNLNzh": {
+              "type": "heading",
+              "settings": {
+                "text": "FACEWASH",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#1b93ca",
+                "preset": "custom-hd",
+                "fs": 12,
+                "fsm": 12,
+                "ff": "ft2",
+                "fw": "500",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": true,
+                "bg": "#ffffff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": true,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 15,
+                "mbm": 15
+              },
+              "blocks": {}
+            },
+            "heading_RfkY7T": {
+              "type": "heading",
+              "settings": {
+                "text": "WE DIDN'T JUST MAKE A FACE WASH. WE RETHOUGHT THE ROUTINE.",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#1b93ca",
+                "preset": "custom-hd",
+                "fs": 35,
+                "fsm": 25,
+                "ff": "ft2",
+                "fw": "700",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": false,
+                "bg": "#ffffff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": false,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 25,
+                "mbm": 20
+              },
+              "blocks": {}
+            },
+            "button_mQmMmd": {
+              "type": "button",
+              "settings": {
+                "text": "Shop now",
+                "url": "shopify://products/skinterro-facewash-100ml-all-skin-types",
+                "newtab": false,
+                "btn-style": "btn1",
+                "btn-size": "btn-md",
+                "hide_desk": false,
+                "hide_mb": false,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading_pNLNzh",
+            "heading_RfkY7T",
+            "button_mQmMmd"
+          ]
+        },
+        "slide_2_CnU3Wx": {
+          "type": "_slide-2",
+          "settings": {
+            "image": "shopify://shop_images/MD090382_copy.jpg",
+            "ilink": "",
+            "image2": "shopify://shop_images/MD090389_copy.jpg",
+            "ilink2": "",
+            "txtpos": "1",
+            "align": "center",
+            "tbg": "#def4ff",
+            "tbgg": "",
+            "gap": 0,
+            "gapm": 0
+          },
+          "blocks": {
+            "heading_mHAnhf": {
+              "type": "heading",
+              "settings": {
+                "text": "TONER",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#1b93ca",
+                "preset": "custom-hd",
+                "fs": 12,
+                "fsm": 12,
+                "ff": "ft2",
+                "fw": "500",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": true,
+                "bg": "#ffffff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": true,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 15,
+                "mbm": 15
+              },
+              "blocks": {}
+            },
+            "heading_EdVwjy": {
+              "type": "heading",
+              "settings": {
+                "text": "NOT JUST A TONER. A SIMPLE STEP TOWARD FRESH, HYDRATED-LOOKING SKIN.",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#1b93ca",
+                "preset": "custom-hd",
+                "fs": 35,
+                "fsm": 25,
+                "ff": "ft2",
+                "fw": "700",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": false,
+                "bg": "#ffffff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": false,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 25,
+                "mbm": 20
+              },
+              "blocks": {}
+            },
+            "button_3jaUT8": {
+              "type": "button",
+              "settings": {
+                "text": "Shop now",
+                "url": "shopify://products/skinterro-toner-100ml-all-skin-types",
+                "newtab": false,
+                "btn-style": "btn1",
+                "btn-size": "btn-md",
+                "hide_desk": false,
+                "hide_mb": false,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading_mHAnhf",
+            "heading_EdVwjy",
+            "button_3jaUT8"
+          ]
+        },
+        "slide_2_BPV3CD": {
+          "type": "_slide-2",
+          "settings": {
+            "image": "shopify://shop_images/MD090376_copy_2.jpg",
+            "ilink": "",
+            "image2": "shopify://shop_images/MD090373_copy_2.jpg",
+            "ilink2": "",
+            "txtpos": "1",
+            "align": "center",
+            "tbg": "#def4ff",
+            "tbgg": "",
+            "gap": 0,
+            "gapm": 0
+          },
+          "blocks": {
+            "heading_BtKhEP": {
+              "type": "heading",
+              "settings": {
+                "text": "SERUM",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#1b93ca",
+                "preset": "custom-hd",
+                "fs": 12,
+                "fsm": 12,
+                "ff": "ft2",
+                "fw": "500",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": true,
+                "bg": "#ffffff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": true,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 15,
+                "mbm": 15
+              },
+              "blocks": {}
+            },
+            "heading_pbRzAK": {
+              "type": "heading",
+              "settings": {
+                "text": "YOUR SKIN DESERVES MORE THAN HYDRATION. IT DESERVES A SERUM THAT WORKS.",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#1b93ca",
+                "preset": "custom-hd",
+                "fs": 35,
+                "fsm": 25,
+                "ff": "ft2",
+                "fw": "700",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": false,
+                "bg": "#ffffff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": false,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 25,
+                "mbm": 20
+              },
+              "blocks": {}
+            },
+            "button_LWHLzX": {
+              "type": "button",
+              "settings": {
+                "text": "Shop now",
+                "url": "shopify://products/skinterro-serum-30ml-all-skin-types",
+                "newtab": false,
+                "btn-style": "btn1",
+                "btn-size": "btn-md",
+                "hide_desk": false,
+                "hide_mb": false,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading_BtKhEP",
+            "heading_pbRzAK",
+            "button_LWHLzX"
+          ]
+        },
+        "slide_2_Am7d67": {
+          "type": "_slide-2",
+          "settings": {
+            "image": "shopify://shop_images/MD091010_copy.jpg",
+            "ilink": "",
+            "image2": "shopify://shop_images/MD091001_copy.jpg",
+            "ilink2": "",
+            "txtpos": "1",
+            "align": "center",
+            "tbg": "#def4ff",
+            "tbgg": "",
+            "gap": 0,
+            "gapm": 0
+          },
+          "blocks": {
+            "heading_yj8xaB": {
+              "type": "heading",
+              "settings": {
+                "text": "MOISTURIZER",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#1b93ca",
+                "preset": "custom-hd",
+                "fs": 12,
+                "fsm": 12,
+                "ff": "ft2",
+                "fw": "500",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": true,
+                "bg": "#ffffff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": true,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 15,
+                "mbm": 15
+              },
+              "blocks": {}
+            },
+            "heading_JWQKkW": {
+              "type": "heading",
+              "settings": {
+                "text": "WE WANTED TO GIVE YOUR SKIN MORE THAN JUST MOISTURE",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#1b93ca",
+                "preset": "custom-hd",
+                "fs": 35,
+                "fsm": 25,
+                "ff": "ft2",
+                "fw": "700",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": false,
+                "bg": "#ffffff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": false,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 25,
+                "mbm": 20
+              },
+              "blocks": {}
+            },
+            "button_ka64zT": {
+              "type": "button",
+              "settings": {
+                "text": "Shop now",
+                "url": "shopify://products/skinterromoisturizer-50ml-all-skin-types",
+                "newtab": false,
+                "btn-style": "btn1",
+                "btn-size": "btn-md",
+                "hide_desk": false,
+                "hide_mb": false,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading_yj8xaB",
+            "heading_JWQKkW",
+            "button_ka64zT"
+          ]
+        },
+        "slide_2_4fXVJX": {
+          "type": "_slide-2",
+          "settings": {
+            "image": "shopify://shop_images/MD090974copy.jpg",
+            "ilink": "",
+            "image2": "shopify://shop_images/MD090988copy.jpg",
+            "ilink2": "",
+            "txtpos": "1",
+            "align": "center",
+            "tbg": "#def4ff",
+            "tbgg": "",
+            "gap": 0,
+            "gapm": 0
+          },
+          "blocks": {
+            "heading_rDJJ7H": {
+              "type": "heading",
+              "settings": {
+                "text": "SUNSCREEN",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#1b93ca",
+                "preset": "custom-hd",
+                "fs": 12,
+                "fsm": 12,
+                "ff": "ft2",
+                "fw": "500",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": true,
+                "bg": "#ffffff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": true,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 15,
+                "mbm": 15
+              },
+              "blocks": {}
+            },
+            "heading_64MEUD": {
+              "type": "heading",
+              "settings": {
+                "text": "THE SUN MAY BE UNSTOPPABLE. YOUR SKINCARE SHOULDN'T STOP THERE.",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#1b93ca",
+                "preset": "custom-hd",
+                "fs": 35,
+                "fsm": 25,
+                "ff": "ft2",
+                "fw": "700",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": false,
+                "bg": "#ffffff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": false,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 25,
+                "mbm": 20
+              },
+              "blocks": {}
+            },
+            "button_aXJrNF": {
+              "type": "button",
+              "settings": {
+                "text": "Shop now",
+                "url": "shopify://products/skinterro-sunscreen-50ml-all-skin-types",
+                "newtab": false,
+                "btn-style": "btn1",
+                "btn-size": "btn-md",
+                "hide_desk": false,
+                "hide_mb": false,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading_rDJJ7H",
+            "heading_64MEUD",
+            "button_aXJrNF"
+          ]
+        }
+      },
+      "block_order": [
+        "slide_2_qTm9pa",
+        "slide_2_CnU3Wx",
+        "slide_2_BPV3CD",
+        "slide_2_Am7d67",
+        "slide_2_4fXVJX"
+      ],
+      "name": "Slideshow (split)",
+      "settings": {
+        "imganim": true,
+        "fade": true,
+        "loop": true,
+        "autoplay": true,
+        "speed": 10,
+        "arrow": true,
+        "arrowm": false,
+        "arrowc": "#000000",
+        "arrowbg": "#ffffff",
+        "dot": false,
+        "dotm": true,
+        "dots": "#dddddd",
+        "fullwidth": true,
+        "npd": true,
+        "rounded": "none",
+        "addbg": true,
+        "bg": "#def4ff",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    },
+    "nested_blocks_AJM48B": {
+      "type": "nested-blocks",
+      "blocks": {
+        "column_jiGzbe": {
+          "type": "_column",
+          "settings": {
+            "hidem": false,
+            "hided": false,
+            "column_dk": "4",
+            "column_tb": "6",
+            "column_mb": "12",
+            "position": "cl-pstl-md",
+            "align": "left",
+            "alignm": "left",
+            "gap": 0,
+            "gapm": 0,
+            "bg": "",
+            "rounded": "none",
+            "pad_lr": 30,
+            "pad_tb": 30,
+            "pad_lrt": 20,
+            "pad_tbt": 20,
+            "pad_lrm": 0,
+            "pad_tbm": 0
+          },
+          "blocks": {
+            "heading_frTKxX": {
+              "type": "heading",
+              "settings": {
+                "text": "Why Your Skin Will Love Our Face Wash",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#1b93ca",
+                "preset": "custom-hd",
+                "fs": 30,
+                "fsm": 22,
+                "ff": "ft2",
+                "fw": "600",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": false,
+                "bg": "#ffffff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": false,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 10,
+                "mbm": 5
+              },
+              "blocks": {}
+            },
+            "text_N7eF34": {
+              "type": "text",
+              "settings": {
+                "text": "<ul><li><strong>Deeply Cleanses & Purifies Skin</strong> — Helps remove impurities for a fresh, clean feel.<br/></li><li><strong>Helps Control Excess Oil</strong> — Keeps skin feeling clean and refreshed.<br/></li><li><strong>Helps Reduce Dullness</strong> — With Kojic Acid and Niacinamide 10%.<br/></li><li><strong>Helps Brighten the Look of Skin</strong> — Formulated with Kojic Acid, Niacinamide 10% & Sicilian Blood Orange.<br/></li><li><strong>Leaves Skin Feeling Fresh & Clean</strong> — Suitable for daily cleansing.</li></ul>",
+                "hide_br": false,
+                "hide_mb": false,
+                "cl": "",
+                "preset": "custom",
+                "fs": 16,
+                "fsm": 14,
+                "ff": "ft1",
+                "fw": "400",
+                "lh": 1.6,
+                "tac": false,
+                "mb": 10,
+                "mbm": 0
+              },
+              "blocks": {}
+            },
+            "button_EmtwqQ": {
+              "type": "button",
+              "settings": {
+                "text": "Shop Now",
+                "url": "shopify://products/skinterro-facewash-100ml-all-skin-types",
+                "newtab": false,
+                "btn-style": "btn1",
+                "btn-size": "btn-md",
+                "hide_desk": false,
+                "hide_mb": false,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading_frTKxX",
+            "text_N7eF34",
+            "button_EmtwqQ"
+          ]
+        },
+        "column_wWWkpL": {
+          "type": "_column",
+          "settings": {
+            "hidem": false,
+            "hided": false,
+            "column_dk": "8",
+            "column_tb": "6",
+            "column_mb": "12",
+            "position": "cl-psc-md",
+            "align": "center",
+            "alignm": "center",
+            "gap": 0,
+            "gapm": 0,
+            "bg": "",
+            "rounded": "none",
+            "pad_lr": 0,
+            "pad_tb": 0,
+            "pad_lrt": 0,
+            "pad_tbt": 0,
+            "pad_lrm": 0,
+            "pad_tbm": 0
+          },
+          "blocks": {
+            "image_LXd4Uj": {
+              "type": "image",
+              "name": "Image",
+              "settings": {
+                "image": "shopify://shop_images/970_600_FACE_WASH_4.jpg_1.jpg",
+                "imagem": "shopify://shop_images/970_600_FACE_WASH_4.jpg_1.jpg",
+                "hide_mb": false,
+                "url": "",
+                "newtab": false,
+                "width": "fill",
+                "ct_width": "500px",
+                "widthm": "fill",
+                "ct_widthm": "500px",
+                "isbg": true,
+                "bdr": "solid",
+                "brd_sz": 1,
+                "bdr-cl": "#1b93ca",
+                "rounded": "round-md",
+                "ispd": false,
+                "pd": 0,
+                "pdm": 0,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image_LXd4Uj"
+          ]
+        }
+      },
+      "block_order": [
+        "column_jiGzbe",
+        "column_wWWkpL"
+      ],
+      "name": "Custom content",
+      "settings": {
+        "subtitle": "",
+        "title": "",
+        "text": "",
+        "gspace": 30,
+        "gspacem": 15,
+        "fullwidth": false,
+        "npd": false,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 80,
+        "ssb": 80,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    },
+    "featured_product_tkFebn": {
+      "type": "featured-product",
+      "blocks": {
+        "product_title_whpPBc": {
+          "type": "_product-title",
+          "settings": {
+            "htag": "h1",
+            "cl": "#000",
+            "preset": "h3",
+            "fs": 22,
+            "fsm": 18,
+            "ff": "ft2",
+            "fw": "600",
+            "lh": 1.2,
+            "ls": 0,
+            "text-upper": false,
+            "mb": 20,
+            "mbm": 15
+          },
+          "blocks": {}
+        },
+        "product_price_Ei7X6a": {
+          "type": "_product-price",
+          "settings": {
+            "pcl": "#111",
+            "pcls": "#1b93ca",
+            "fs": 25,
+            "fsm": 16,
+            "pfw": "600",
+            "saved": true,
+            "bfs": 12,
+            "sale_badge": "#fff",
+            "sale_badge_bg": "#1b93ca",
+            "fw": "fw-500",
+            "brad": 15,
+            "tax_msg": false,
+            "ship_msg": false,
+            "installments": true,
+            "mb": 20,
+            "mbm": 15
+          },
+          "blocks": {}
+        },
+        "accordion_3iQ7fC": {
+          "type": "accordion",
+          "name": "Accordion",
+          "settings": {
+            "icon": "1",
+            "dividers": true,
+            "bdr_cl": "#1b93ca",
+            "ttl_cl": "#000",
+            "ttl_preset": "custom-hd",
+            "ttl_fs": 14,
+            "ttl_fsm": 14,
+            "ttl_ff": "ft3",
+            "ttl_fw": "600",
+            "ttl_lh": 1.2,
+            "ttl_icn": 16,
+            "tex_cl": "#000",
+            "preset": "default",
+            "fs": 13,
+            "fsm": 13,
+            "lh": 1.5,
+            "isbg": false,
+            "bg": "#def4ff",
+            "bgg": "",
+            "bdr": "solid",
+            "brd_sz": 1,
+            "bdr-cl": "#1b93ca",
+            "rounded": "none",
+            "pd-lr": 20,
+            "pd-tb": 0,
+            "pd-lrm": 15,
+            "pd-tbm": 0,
+            "mb": 20,
+            "mbm": 20
+          },
+          "blocks": {
+            "accordion_tab_3VthBX": {
+              "type": "_accordion-tab",
+              "name": "Accordion tab",
+              "settings": {
+                "icon": "care2",
+                "title": "Benefits",
+                "richtxt": "{{ closest.product.metafields.custom.short_descriptions | metafield_tag }}",
+                "tbopen": false,
+                "hide": true
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "accordion_tab_3VthBX"
+          ]
+        },
+        "product_additional_links_q3iFxj": {
+          "type": "_product-additional-links",
+          "name": "Additonal links",
+          "settings": {
+            "direction": "f-row-md",
+            "wrap": true,
+            "gap": 15,
+            "direction_mobile": "f-row",
+            "wrapm": false,
+            "gapm": 10,
+            "lstyle": "none",
+            "fs": 13,
+            "fsm": 13,
+            "fw": "500",
+            "text-upper": false,
+            "cl": "#333333",
+            "clh": "#1b93ca",
+            "bg": "#f5f5f5",
+            "bgh": "#eeeeee",
+            "brad": 0,
+            "mb": 20,
+            "mbm": 20
+          },
+          "blocks": {
+            "product_link_share_p46Q6c": {
+              "type": "_product-link-share",
+              "name": "Share link",
+              "settings": {},
+              "blocks": {}
+            },
+            "product_link_wishlist_CUdJfF": {
+              "type": "_product-link-wishlist",
+              "settings": {},
+              "blocks": {}
+            },
+            "product_link_popup_dYrkCy": {
+              "type": "_product-link-popup",
+              "disabled": true,
+              "settings": {
+                "icon": "plan",
+                "text": "Delivery",
+                "opt": "page",
+                "poptext": "",
+                "page": "faqs"
+              },
+              "blocks": {}
+            },
+            "product_link_inquiry_QzKVEg": {
+              "type": "_product-link-inquiry",
+              "settings": {
+                "icon": "email"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_link_share_p46Q6c",
+            "product_link_wishlist_CUdJfF",
+            "product_link_popup_dYrkCy",
+            "product_link_inquiry_QzKVEg"
+          ]
+        },
+        "product_variants_LFQ6Dc": {
+          "type": "_product-variants",
+          "settings": {
+            "sold": false,
+            "cltype": "vi",
+            "othervr": "sw",
+            "mb": 20,
+            "mbm": 15
+          },
+          "blocks": {}
+        },
+        "product_inventory_status_Lg4efJ": {
+          "type": "_product-inventory-status",
+          "disabled": true,
+          "settings": {
+            "maxqty": 15,
+            "fs": 13,
+            "fcase": false,
+            "font-style": "italic",
+            "instock": "#54c63a",
+            "lstock": "#f4af29",
+            "ostock": "#ee1111",
+            "add-bg": false,
+            "cl": "#ffffff",
+            "rounded": "none",
+            "mb": 20,
+            "mbm": 15
+          },
+          "blocks": {}
+        },
+        "product_buy_buttons_UHkCQE": {
+          "type": "_product-buy-buttons",
+          "settings": {
+            "qty_sel": true,
+            "qlbl": true,
+            "gift_recipient": false,
+            "atc-style": "btn1",
+            "btn_zoom": true,
+            "ext-btn": "btn4",
+            "dynamic_btn": true,
+            "btnbg": "#ca192c",
+            "btntext": "#fff",
+            "btnbdr": "#ca192c",
+            "bis": false,
+            "bis_cl": "#444444",
+            "bg": "#fafafa",
+            "bd": "#eee",
+            "rounded": "none",
+            "mb": 20,
+            "mbm": 15
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "product_title_whpPBc",
+        "product_price_Ei7X6a",
+        "accordion_3iQ7fC",
+        "product_additional_links_q3iFxj",
+        "product_variants_LFQ6Dc",
+        "product_inventory_status_Lg4efJ",
+        "product_buy_buttons_UHkCQE"
+      ],
+      "name": "Featured product",
+      "settings": {
+        "product": "skinterro-facewash-100ml-all-skin-types",
+        "image-col": "sm",
+        "prthumbs": "bottom",
+        "play_ico": "#fff",
+        "thumb_bdr": "#1b93ca",
+        "przoom": false,
+        "prlightbox": false,
+        "fullwidth": false,
+        "npd": true,
+        "addbg": true,
+        "bg": "#def4ff",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    },
+    "play_glow_banner": {
+      "type": "skinterro-play-banner",
+      "settings": {
+        "image": "shopify://shop_images/skinterro-moisturizer-bottle.png",
+        "heading": "Play & Glow",
+        "text": "Play Glow Catch: catch skin-loving ingredients, dodge the sun, pollution and junk food. Score 2,000 points to win 25% OFF.",
+        "button_label": "Play now",
+        "link": "shopify://pages/glow-catch",
+        "bg": "#2b3990"
+      },
+      "disabled": true
+    },
+    "products_rows_MRwGMk": {
+      "type": "products-rows",
+      "name": "Products : rows",
+      "settings": {
+        "collection": "combo-products",
+        "products": [],
+        "subtitle": "",
+        "title": "EXPLORE OUR COMBOS",
+        "text": "",
+        "prbox_style": "grid-6",
+        "show_color_swatch": true,
+        "show_vendor": false,
+        "grid": 5,
+        "gridtb": 3,
+        "gridmb": 2,
+        "rows": 10,
+        "show_view_all": "view all combo products",
+        "btn-style": "btn4",
+        "btn-size": "btn-md",
+        "fullwidth": true,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      },
+      "disabled": true
+    },
+    "richtext_8xgxgB": {
+      "type": "richtext",
+      "blocks": {
+        "heading_AztF7y": {
+          "type": "heading",
+          "settings": {
+            "text": "Observe the transformation following the use of our products.",
+            "htag": "h2",
+            "hide_mb": false,
+            "cl": "#1b93ca",
+            "preset": "custom-hd",
+            "fs": 40,
+            "fsm": 25,
+            "ff": "ft1",
+            "fw": "600",
+            "text-upper": false,
+            "lh": 1.1,
+            "ls": 0,
+            "isbg": false,
+            "bg": "#ffffff",
+            "bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "ispd": false,
+            "pd-lr": 20,
+            "pd-tb": 5,
+            "pd-lrm": 15,
+            "pd-tbm": 5,
+            "mb": 0,
+            "mbm": 10
+          },
+          "blocks": {}
+        },
+        "text_qNQwtX": {
+          "type": "text",
+          "settings": {
+            "text": "<p><br/>A visual comparison that highlights the transformation<br/><br/></p>",
+            "hide_br": false,
+            "hide_mb": false,
+            "cl": "",
+            "preset": "custom",
+            "fs": 14,
+            "fsm": 14,
+            "ff": "ft1",
+            "fw": "500",
+            "lh": 1.6,
+            "tac": false,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_AztF7y",
+        "text_qNQwtX"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "maxwd": 700,
+        "align": "center",
+        "alignm": "center",
+        "fullwidth": false,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    },
+    "image_compare_BBeGYt": {
+      "disabled": true,
+      "type": "image-compare",
+      "name": "Image comparison",
+      "settings": {
+        "subtitle": "",
+        "title": "",
+        "text": "",
+        "image": "shopify://shop_images/Untitled_design_4.png",
+        "blbl": "BEFORE",
+        "imagea": "shopify://shop_images/Untitled_design_3.png",
+        "albl": "AFTER",
+        "cl": "#1b93ca",
+        "lbg": "#ffffff",
+        "fs": 13,
+        "fsm": 13,
+        "ff": "ft2",
+        "fw": "500",
+        "rounded": "round-lg",
+        "scl": "#1b93ca",
+        "sbg": "#ffffff",
+        "dt": false,
+        "img_align": "left",
+        "dt_align": "center",
+        "cwd": 500,
+        "fullwidth": true,
+        "npd": true,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 0,
+        "ssb": 0,
+        "sstm": 20,
+        "ssbm": 0
+      }
+    },
+    "brands_list_48tfYw": {
+      "type": "brands-list",
+      "blocks": {
+        "logo_image_ctBVq6": {
+          "type": "logo_image",
+          "settings": {
+            "link": "",
+            "newtab": false
+          }
+        },
+        "logo_image_mMErGg": {
+          "type": "logo_image",
+          "settings": {
+            "link": "",
+            "newtab": false
+          }
+        },
+        "logo_image_hnEQR8": {
+          "type": "logo_image",
+          "settings": {
+            "link": "",
+            "newtab": false
+          }
+        },
+        "logo_image_eHMMbp": {
+          "type": "logo_image",
+          "settings": {
+            "link": "",
+            "newtab": false
+          }
+        },
+        "logo_image_zH6MB4": {
+          "type": "logo_image",
+          "settings": {
+            "link": "",
+            "newtab": false
+          }
+        },
+        "logo_image_aHkbkz": {
+          "type": "logo_image",
+          "settings": {
+            "link": "",
+            "newtab": false
+          }
+        },
+        "logo_image_Q6Qadn": {
+          "type": "logo_image",
+          "settings": {
+            "link": "",
+            "newtab": false
+          }
+        }
+      },
+      "block_order": [
+        "logo_image_ctBVq6",
+        "logo_image_mMErGg",
+        "logo_image_hnEQR8",
+        "logo_image_eHMMbp",
+        "logo_image_zH6MB4",
+        "logo_image_aHkbkz",
+        "logo_image_Q6Qadn"
+      ],
+      "disabled": true,
+      "name": "Brands list",
+      "settings": {
+        "subtitle": "",
+        "title": "",
+        "text": "",
+        "gspace": 15,
+        "gspacem": 10,
+        "grid": 7,
+        "gridtb": 5,
+        "gridmb": 3,
+        "logopa": 0.9,
+        "carousel": true,
+        "loop": true,
+        "autoplay": false,
+        "speed": 5,
+        "arrow": true,
+        "arrowm": false,
+        "dot": false,
+        "dotm": false,
+        "fullwidth": false,
+        "npd": false,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "#0000004f",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 30,
+        "ssb": 50,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    },
+    "testimonials_APBrYx": {
+      "type": "testimonials",
+      "blocks": {
+        "quote_GYJP7U": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "text": "<p>“I’ve been using Skinterro Face Wash for a couple of weeks and really like how fresh my skin feels after washing. It cleans well without making my face feel stretched or dry. Simple product, but it has become part of my daily routine.”</p>",
+            "author": "— Riya S.",
+            "rat": true,
+            "rating": 5,
+            "prod": "skinterro-facewash-100ml-all-skin-types"
+          }
+        },
+        "quote_Q69Frq": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "text": "<p>“Tried the Skinterro Serum mainly because my skin was looking a bit dull. The texture is really light and it absorbs quickly without that sticky feeling. I’ve been using it consistently and quite like how my skin feels afterwards.”</p>",
+            "author": "— Rahul K.",
+            "rat": true,
+            "rating": 5,
+            "prod": "skinterro-serum-30ml-all-skin-types"
+          }
+        },
+        "quote_J8AiXc": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "text": "<p>“The Skinterro Moisturizer is probably my favourite from the range. It feels light but gives my skin enough hydration. I can use it during the day without my face becoming greasy, which is a big plus for me.”</p>",
+            "author": "— Anjali P.",
+            "rat": true,
+            "rating": 5,
+            "prod": "skinterromoisturizer-50ml-all-skin-types"
+          }
+        },
+        "quote_hMMmMK": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "text": "<p>“I usually avoid skincare products that feel too heavy, so Skinterro worked nicely for me. The Face Wash feels refreshing and the moisturizer leaves my skin soft without feeling like there’s a thick layer sitting on my face.”</p>",
+            "author": "— Vikram S.",
+            "rat": true,
+            "rating": 5,
+            "prod": "skinterro-facewash-moisturizer-combo"
+          }
+        },
+        "quote_6mEJF6": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "text": "<p>“Really enjoying the Skinterro Toner. I apply it after washing my face and it gives a nice hydrated feeling. It’s lightweight, doesn’t feel sticky and works well with my serum and moisturizer.”</p>",
+            "author": "— Neha R.",
+            "rat": true,
+            "rating": 5,
+            "prod": "skinterro-serum-moisturizer-toner-combo"
+          }
+        },
+        "quote_7Kc69W": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "text": "<p>“The sunscreen has been a pleasant surprise. Most sunscreens I’ve tried feel oily after some time, but Skinterro feels much lighter. It spreads easily and doesn’t make my face look overly shiny.”</p>",
+            "author": "— Aman G.",
+            "rat": true,
+            "rating": 5,
+            "prod": "skinterro-sunscreen-50ml-all-skin-types"
+          }
+        },
+        "quote_TKrRXD": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "text": "<p>“I bought the Skinterro combo because I wanted to keep my routine simple. Face Wash, Serum and Moisturizer are easy to layer and none of them feels heavy. My skin feels soft and fresh once I’m done.”</p>",
+            "author": "— Pooja M.",
+            "rat": true,
+            "rating": 5,
+            "prod": "skinterro-facewash-serum-moisturizer-combo"
+          }
+        },
+        "quote_9q3DUh": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "text": "<p>“I started with the Skinterro Face Wash and later added the Serum. The face wash leaves my skin feeling properly clean, while the serum feels really comfortable. I like that neither product leaves a greasy finish.”</p>",
+            "author": "— Sneha T.",
+            "rat": true,
+            "rating": 5,
+            "prod": "skinterro-facewash-serum-combo"
+          }
+        },
+        "quote_QrzTQF": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "text": "<p>“What I like about Skinterro is that the products feel easy to use. The Toner and Moisturizer work nicely together and my skin feels hydrated but not overloaded. Definitely enjoying the routine so far.”</p>",
+            "author": "— Megha S.",
+            "rat": true,
+            "rating": 5,
+            "prod": "skinterro-moisturizer-toner-combo"
+          }
+        },
+        "quote_D3ni3M": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "text": "<p>“I’m not someone who normally follows a proper skincare routine, but the Skinterro products have made it pretty easy. The Face Wash is refreshing and the Sunscreen doesn’t have that heavy sunscreen feel I usually dislike.”</p>",
+            "author": "— Rohit P.",
+            "rat": true,
+            "rating": 5,
+            "prod": "skinterro-facewash-sunscreen-combo"
+          }
+        },
+        "quote_YbiALX": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "text": "<p>“The Skinterro Serum has a really nice texture. It spreads easily and sinks into the skin without leaving any stickiness. I’ve been applying it regularly before moisturizer and it fits really well into my routine.”</p>",
+            "author": "— Shreya N.",
+            "rat": true,
+            "rating": 5,
+            "prod": "skinterro-serum-30ml-all-skin-types"
+          }
+        },
+        "quote_Ey3dtP": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "text": "<p>“I’ve been using the Skinterro Toner, Serum and Moisturizer together and the combination feels really good on my skin. Everything layers without pilling and the finish is comfortable. My skin feels fresh and moisturized after the routine.”</p>",
+            "author": "— Kavita J.",
+            "rat": true,
+            "rating": 5,
+            "prod": "skinterro-serum-moisturizer-toner-combo"
+          }
+        }
+      },
+      "block_order": [
+        "quote_GYJP7U",
+        "quote_Q69Frq",
+        "quote_J8AiXc",
+        "quote_hMMmMK",
+        "quote_6mEJF6",
+        "quote_7Kc69W",
+        "quote_TKrRXD",
+        "quote_9q3DUh",
+        "quote_QrzTQF",
+        "quote_D3ni3M",
+        "quote_YbiALX",
+        "quote_Ey3dtP"
+      ],
+      "name": "Testimonials : Design 1",
+      "settings": {
+        "subtitle": "",
+        "title": "REAL RESULTS. REAL CONFIDENCE.",
+        "text": "<p>Discover why customers trust Skinterro for effective, science-backed skincare that delivers visible results.</p>",
+        "style": "2",
+        "align": "center",
+        "htag": "h3",
+        "preset": "h4",
+        "fs": 20,
+        "fsm": 18,
+        "ff": "ft2",
+        "fw": "600",
+        "lh": 1.2,
+        "tpreset": "default",
+        "tfs": 13,
+        "tfsm": 13,
+        "tff": "ft1",
+        "tfw": "400",
+        "tlh": 1.5,
+        "img_size": 90,
+        "icon_size": 14,
+        "icon_cl": "#1b93ca",
+        "cl": "#333333",
+        "bbg": "#ffffff",
+        "box_bdr": "rgba(0,0,0,0)",
+        "bpd": 40,
+        "rounded": "round-md",
+        "box_shadow": false,
+        "loop": true,
+        "autoplay": true,
+        "speed": 5,
+        "arrow": true,
+        "arrowm": false,
+        "dot": false,
+        "dotm": false,
+        "fullwidth": true,
+        "addbg": true,
+        "bg": "#def4ff",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 80,
+        "ssb": 80,
+        "sstm": 30,
+        "ssbm": 30
+      }
+    },
+    "products_rows_B98AHG": {
+      "type": "products-rows",
+      "name": "Products : rows",
+      "settings": {
+        "collection": "trio-combo-products",
+        "products": [],
+        "subtitle": "",
+        "title": "EXPLORE OUR TRIO COMBOS",
+        "text": "",
+        "prbox_style": "grid-6",
+        "show_color_swatch": true,
+        "show_vendor": false,
+        "grid": 5,
+        "gridtb": 3,
+        "gridmb": 2,
+        "rows": 10,
+        "show_view_all": "view all trio combo products",
+        "btn-style": "btn4",
+        "btn-size": "btn-md",
+        "fullwidth": true,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      },
+      "disabled": true
+    },
+    "products_rows_MCbNgm": {
+      "type": "products-rows",
+      "disabled": true,
+      "name": "Latest Products",
+      "settings": {
+        "collection": "all",
+        "products": [],
+        "subtitle": "",
+        "title": "Latest Products",
+        "text": "",
+        "prbox_style": "grid-6",
+        "show_color_swatch": true,
+        "show_vendor": false,
+        "grid": 5,
+        "gridtb": 3,
+        "gridmb": 2,
+        "rows": 5,
+        "show_view_all": "View All",
+        "btn-style": "btn4",
+        "btn-size": "btn-md",
+        "fullwidth": true,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    },
+    "shoppable_videos_PTgiRw": {
+      "type": "shoppable-videos",
+      "blocks": {
+        "video_iCPwxJ": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/WhatsApp Video 2026-08-04 at 10.45.21 AM.mp4",
+            "product": "",
+            "txt": ""
+          }
+        },
+        "video_bUdWRa": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/WhatsApp Video 2026-08-11 at 4.59.42 PM.mp4",
+            "product": "",
+            "txt": ""
+          }
+        },
+        "video_9qyaY4": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Skinterro Chat Video (1) (1).mp4",
+            "product": "",
+            "txt": ""
+          }
+        },
+        "video_M4Tqeb": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/WhatsApp Video 2026-08-11 at 4.58.55 PM.mp4",
+            "product": "",
+            "txt": ""
+          }
+        },
+        "video_y7jJi3": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Skinterro Tic Tac Toe Reel (1).mp4",
+            "product": "",
+            "txt": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_iCPwxJ",
+        "video_bUdWRa",
+        "video_9qyaY4",
+        "video_M4Tqeb",
+        "video_y7jJi3"
+      ],
+      "disabled": true,
+      "name": "Shoppable videos",
+      "settings": {
+        "subtitle": "",
+        "title": "LOVE IT. WATCH IT. BUY IT",
+        "text": "",
+        "gspace": 30,
+        "gspacem": 15,
+        "grid": 5,
+        "gridtb": 3,
+        "gridmb": 2,
+        "rounded": "round-sm",
+        "fs": 13,
+        "fsm": 13,
+        "cl": "#fff",
+        "ttlbg": "#0000004f",
+        "box_rounded": "round-xs",
+        "carousel": true,
+        "loop": true,
+        "autoplay": true,
+        "speed": 15,
+        "arrow": true,
+        "arrowm": false,
+        "dot": false,
+        "dotm": true,
+        "fullwidth": true,
+        "npd": false,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 20,
+        "ssbm": 20
+      }
+    },
+    "blog_posts_rpGiT6": {
+      "type": "blog-posts",
+      "disabled": true,
+      "name": "Blog posts",
+      "settings": {
+        "blog": "skincare-tips",
+        "subtitle": "",
+        "title": "BEAUTY SECRETS",
+        "text": "<p>The skin care tips, trends, and advice you should know</p>",
+        "img_ratio": "50",
+        "rounded": "round-sm",
+        "limit": 10,
+        "grid": 3,
+        "gridtb": 2,
+        "gridmb": 1,
+        "gspace": 30,
+        "gspacem": 15,
+        "blog_align": "tl",
+        "htag": "h3",
+        "preset": "h3",
+        "fs": 18,
+        "fsm": 18,
+        "ff": "ft2",
+        "fw": "600",
+        "lh": 1.2,
+        "tcase": false,
+        "author": true,
+        "date": true,
+        "comment": true,
+        "tags": false,
+        "post_sep": "2",
+        "post_case": false,
+        "desc": true,
+        "dwords": 15,
+        "cl": "#1b93ca",
+        "is_bg": true,
+        "bg_cl": "#def4ff",
+        "box-rounded": "round-md",
+        "more": true,
+        "viewall": "",
+        "btn-style": "btn1",
+        "btn-size": "btn-md",
+        "carousel": true,
+        "loop": true,
+        "autoplay": true,
+        "speed": 5,
+        "arrow": false,
+        "arrowm": false,
+        "dot": true,
+        "dotm": true,
+        "fullwidth": true,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 80,
+        "ssb": 60,
+        "sstm": 30,
+        "ssbm": 0
+      }
+    },
+    "1786708995875fa8f4": {
+      "type": "apps",
+      "blocks": {
+        "whatmore_shoppable_videos_app_block_7463MP": {
+          "type": "shopify://apps/whatmore-shoppable-videos/blocks/app-block/20db8a72-315a-4364-8885-64219ee48303",
+          "settings": {
+            "heading": "Watch and Buy",
+            "subheading": "W",
+            "widget-identity": "wgt_default",
+            "template-type": "template-h",
+            "title-font-size": 30,
+            "title-font-size-portrait": 24,
+            "subtitle-font-size": 18,
+            "subtitle-font-size-portrait": 14,
+            "landscape-padding": 40,
+            "top-bottom-padding": 20,
+            "scroll-video-tile-size": 80,
+            "scroll-video-tile-size-portrait": 80,
+            "min-height": 380
+          }
+        }
+      },
+      "block_order": [
+        "whatmore_shoppable_videos_app_block_7463MP"
+      ],
+      "disabled": true,
+      "settings": {
+        "fullwidth": false,
+        "npd": true,
+        "addbg": false,
+        "bg": "#fff",
+        "bgg": "",
+        "overlay": "#0000004f",
+        "headings_cl": "",
+        "sst": 30,
+        "ssb": 30,
+        "sstm": 15,
+        "ssbm": 15,
+        "hidem": false,
+        "hided": false
+      }
+    },
+    "text_with_icons_zigzRt": {
+      "type": "text-with-icons",
+      "blocks": {
+        "text_block_VCn8Gx": {
+          "type": "text_block",
+          "name": "Column",
+          "settings": {
+            "icon": "custom",
+            "image": "shopify://shop_images/5_0703d8a1-99ca-4a30-a33a-dd9cacbeb328.png",
+            "title": "SULPHATE FREE",
+            "textsub": "",
+            "hide_br": false,
+            "url": ""
+          }
+        },
+        "text_block_WHMXjX": {
+          "type": "text_block",
+          "name": "Column",
+          "settings": {
+            "icon": "custom",
+            "image": "shopify://shop_images/6.png",
+            "title": "PARABEN FREE",
+            "textsub": "",
+            "hide_br": false,
+            "url": ""
+          }
+        },
+        "text_block_MJxnR4": {
+          "type": "text_block",
+          "name": "Column",
+          "settings": {
+            "icon": "custom",
+            "image": "shopify://shop_images/7.png",
+            "title": "CRUELTY FREE",
+            "textsub": "",
+            "hide_br": false,
+            "url": ""
+          }
+        },
+        "text_block_6eEgaQ": {
+          "type": "text_block",
+          "name": "Column",
+          "settings": {
+            "icon": "custom",
+            "image": "shopify://shop_images/8.png",
+            "title": "GLUTEN FREE",
+            "textsub": "",
+            "hide_br": false,
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_block_VCn8Gx",
+        "text_block_WHMXjX",
+        "text_block_MJxnR4",
+        "text_block_6eEgaQ"
+      ],
+      "disabled": true,
+      "name": "Text with icons",
+      "settings": {
+        "subtitle": "",
+        "title": "YOUR SAFETY IS OUR TOP MOST PRIORITY",
+        "text": "",
+        "col-gap": 50,
+        "row-gap": 20,
+        "grid": 4,
+        "gridtb": 4,
+        "gridmb": 2,
+        "style": "stl1",
+        "showicn": true,
+        "icns": 35,
+        "icnsm": 35,
+        "icn_cl": "#5c4740",
+        "htag": "h3",
+        "preset_ttl": "h6",
+        "ttl_fs": 15,
+        "ttl_fsm": 13,
+        "ttl_ff": "ft2",
+        "ttl_fw": "600",
+        "ttl_lh": 1.3,
+        "preset_text": "custom",
+        "text_fs": 13,
+        "text_fsm": 13,
+        "text_fw": "400",
+        "text_lh": 1.5,
+        "cl": "#222222",
+        "box": false,
+        "boxbg": "#eeeeee",
+        "bdr": "#ffffff",
+        "rounded": "round-sm",
+        "carousel": false,
+        "loop": true,
+        "autoplay": false,
+        "speed": 5,
+        "arrow": false,
+        "arrowm": false,
+        "dot": false,
+        "dotm": false,
+        "fullwidth": false,
+        "addbg": true,
+        "bg": "#def4ff",
+        "bgg": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 80,
+        "ssb": 80,
+        "sstm": 30,
+        "ssbm": 30
+      }
+    },
+    "image_with_text_wAbpwb": {
+      "type": "image-with-text",
+      "blocks": {
+        "image_text_row_RewNg6": {
+          "type": "_image-text-row",
+          "settings": {
+            "layout": "right",
+            "bnrwd": 50,
+            "rounded": "none",
+            "link": "",
+            "bg": "#f5f5f5",
+            "bgg": "",
+            "position": "f-aic",
+            "align": "center",
+            "txtpd": false,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {
+            "heading_4wU3Ng": {
+              "type": "heading",
+              "settings": {
+                "text": "Day to Night",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#000000",
+                "preset": "h1",
+                "fs": 20,
+                "fsm": 18,
+                "ff": "ft2",
+                "fw": "700",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": false,
+                "bg": "#ffffff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": false,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 15,
+                "mbm": 10
+              },
+              "blocks": {}
+            },
+            "text_PY3UPm": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Whether you're going to the bar from the office or out on the town, browse our Day to Night looks to take you through to the evening, hassle-free</p>",
+                "hide_br": true,
+                "hide_mb": false,
+                "cl": "#111111",
+                "preset": "custom",
+                "fs": 16,
+                "fsm": 15,
+                "ff": "ft1",
+                "fw": "400",
+                "lh": 1.6,
+                "tac": false,
+                "mb": 30,
+                "mbm": 20
+              },
+              "blocks": {}
+            },
+            "button_YKbiy8": {
+              "type": "button",
+              "settings": {
+                "text": "Shop Now",
+                "url": "shopify://products/crop-top-green",
+                "newtab": false,
+                "btn-style": "btn1",
+                "btn-size": "btn-md",
+                "hide_desk": false,
+                "hide_mb": false,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading_4wU3Ng",
+            "text_PY3UPm",
+            "button_YKbiy8"
+          ]
+        }
+      },
+      "block_order": [
+        "image_text_row_RewNg6"
+      ],
+      "disabled": true,
+      "name": "Image with text",
+      "settings": {
+        "carousel": false,
+        "autoplay": true,
+        "speed": 5,
+        "fade": false,
+        "arrow": true,
+        "arrowm": false,
+        "dot": false,
+        "dotm": true,
+        "fullwidth": false,
+        "npd": true,
+        "srounded": "round-sm",
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 80,
+        "ssb": 0,
+        "sstm": 0,
+        "ssbm": 0
+      }
+    },
+    "newsletter_RKAX7g": {
+      "type": "newsletter",
+      "blocks": {
+        "column_FUd6rU": {
+          "type": "_column",
+          "settings": {
+            "hidem": false,
+            "hided": false,
+            "column_dk": "12",
+            "column_tb": "6",
+            "column_mb": "12",
+            "position": "cl-psc-md",
+            "align": "center",
+            "alignm": "center",
+            "gap": 10,
+            "gapm": 10,
+            "bg": "",
+            "rounded": "none",
+            "pad_lr": 0,
+            "pad_tb": 0,
+            "pad_lrt": 0,
+            "pad_tbt": 0,
+            "pad_lrm": 0,
+            "pad_tbm": 0
+          },
+          "blocks": {
+            "heading_XitFbk": {
+              "type": "heading",
+              "settings": {
+                "text": "Newsletter Subscribe",
+                "htag": "h2",
+                "hide_mb": false,
+                "cl": "#000000",
+                "preset": "h2",
+                "fs": 20,
+                "fsm": 18,
+                "ff": "ft2",
+                "fw": "700",
+                "text-upper": false,
+                "lh": 1.2,
+                "ls": 0,
+                "isbg": false,
+                "bg": "#ffffff",
+                "bgg": "",
+                "bdr": "none",
+                "brd_sz": 1,
+                "bdr-cl": "",
+                "rounded": "none",
+                "ispd": false,
+                "pd-lr": 20,
+                "pd-tb": 5,
+                "pd-lrm": 15,
+                "pd-tbm": 5,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            },
+            "text_k87cWg": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Sign up to stay in the loop. Receive updates, access to exclusive deals, and more.</p>",
+                "hide_br": false,
+                "hide_mb": false,
+                "cl": "#111111",
+                "preset": "custom",
+                "fs": 17,
+                "fsm": 16,
+                "ff": "ft1",
+                "fw": "400",
+                "lh": 1.6,
+                "tac": false,
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading_XitFbk",
+            "text_k87cWg"
+          ]
+        },
+        "column_q3Pcr4": {
+          "type": "_column",
+          "settings": {
+            "hidem": false,
+            "hided": false,
+            "column_dk": "12",
+            "column_tb": "6",
+            "column_mb": "12",
+            "position": "cl-psc-md",
+            "align": "center",
+            "alignm": "center",
+            "gap": 10,
+            "gapm": 10,
+            "bg": "",
+            "rounded": "none",
+            "pad_lr": 0,
+            "pad_tb": 0,
+            "pad_lrt": 0,
+            "pad_tbt": 0,
+            "pad_lrm": 0,
+            "pad_tbm": 0
+          },
+          "blocks": {
+            "email_signup_RzYpUH": {
+              "type": "email-signup",
+              "settings": {
+                "style": "def",
+                "rounded": "round-full",
+                "cl": "#000000",
+                "bg": "#ffffff",
+                "bdr-cl": "#dddddd",
+                "display": "text",
+                "text": "Sign Up",
+                "btn-style": "btn1",
+                "width": "custom",
+                "ct_width": "600px",
+                "widthm": "fill",
+                "ct_widthm": "500px",
+                "mb": 0,
+                "mbm": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "email_signup_RzYpUH"
+          ]
+        }
+      },
+      "block_order": [
+        "column_FUd6rU",
+        "column_q3Pcr4"
+      ],
+      "disabled": true,
+      "name": "Newsletter signup",
+      "settings": {
+        "gspace": 30,
+        "gspacem": 10,
+        "fullwidth": false,
+        "addbg": true,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 50,
+        "ssb": 50,
+        "sstm": 25,
+        "ssbm": 25
+      }
+    },
+    "hero_3X63HM": {
+      "type": "hero",
+      "blocks": {
+        "text_Kywdfx": {
+          "type": "text",
+          "name": "Text",
+          "settings": {
+            "text": "<p>HOT COLLECTION</p>",
+            "hide_br": false,
+            "hide_mb": false,
+            "cl": "#ca192c",
+            "preset": "custom",
+            "fs": 13,
+            "fsm": 13,
+            "ff": "ft1",
+            "fw": "500",
+            "lh": 1.6,
+            "tac": false,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        },
+        "heading_QPTLTt": {
+          "type": "heading",
+          "settings": {
+            "text": "Summer In The City",
+            "htag": "h2",
+            "hide_mb": false,
+            "cl": "#000000",
+            "preset": "h1",
+            "fs": 20,
+            "fsm": 18,
+            "ff": "ft2",
+            "fw": "700",
+            "text-upper": false,
+            "lh": 1.2,
+            "ls": 0,
+            "isbg": false,
+            "bg": "#ffffff",
+            "bgg": "",
+            "bdr": "none",
+            "brd_sz": 1,
+            "bdr-cl": "",
+            "rounded": "none",
+            "ispd": false,
+            "pd-lr": 20,
+            "pd-tb": 5,
+            "pd-lrm": 15,
+            "pd-tbm": 5,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        },
+        "text_XxE3rm": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The brand continues to champion and further strengthen its core belief of size inclusivity by launching its new collection ‘Summer in the City’. The collection speaks of fresh summer hues, breezy silhouettes and more, available across sizes.</p>",
+            "hide_br": false,
+            "hide_mb": false,
+            "cl": "#222222",
+            "preset": "custom",
+            "fs": 16,
+            "fsm": 15,
+            "ff": "ft1",
+            "fw": "400",
+            "lh": 1.6,
+            "tac": false,
+            "mb": 20,
+            "mbm": 10
+          },
+          "blocks": {}
+        },
+        "button_aVAer8": {
+          "type": "button",
+          "settings": {
+            "text": "Shop Collection",
+            "url": "shopify://collections/women",
+            "newtab": false,
+            "btn-style": "btn1",
+            "btn-size": "btn-md",
+            "hide_desk": false,
+            "hide_mb": false,
+            "mb": 0,
+            "mbm": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_Kywdfx",
+        "heading_QPTLTt",
+        "text_XxE3rm",
+        "button_aVAer8"
+      ],
+      "disabled": true,
+      "name": "Hero banner",
+      "settings": {
+        "height_desk": 900,
+        "height_tab": 510,
+        "height_mob": 320,
+        "ovr": "rgba(0,0,0,0)",
+        "ovr-direction": "full",
+        "ol_link": false,
+        "hero_link": "",
+        "parallax": false,
+        "contwd": 1400,
+        "txtpos": "f-aic-md f-jcc-md",
+        "txtposm": "f-aic f-jcc",
+        "align": "center",
+        "alignm": "center",
+        "width": "custom",
+        "ct_width": 500,
+        "widthm": "fit",
+        "ct_widthm": 300,
+        "isbg": false,
+        "box_bg": "#ffffff",
+        "box_bgg": "",
+        "bdr": "none",
+        "brd_sz": 1,
+        "bdr-cl": "",
+        "box_rounded": "round-sm",
+        "gap": 10,
+        "gapm": 10,
+        "ispd": true,
+        "pd-tb": 30,
+        "pd-lr": 30,
+        "pd-tbm": 20,
+        "pd-lrm": 20,
+        "fullwidth": true,
+        "npd": true,
+        "rounded": "none",
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "hidem": false,
+        "hided": false,
+        "sst": 80,
+        "ssb": 0,
+        "sstm": 30,
+        "ssbm": 0
+      }
+    },
+    "collection_tabs_87UmJh": {
+      "type": "collection-tabs",
+      "blocks": {
+        "tab_aRV73c": {
+          "type": "tab",
+          "settings": {
+            "title": "Women",
+            "collection": "women",
+            "btntxt": "VIEW ALL"
+          }
+        },
+        "tab_iLLjx3": {
+          "type": "tab",
+          "settings": {
+            "title": "Men",
+            "collection": "men",
+            "btntxt": "VIEW ALL"
+          }
+        },
+        "tab_G8XyTM": {
+          "type": "tab",
+          "settings": {
+            "title": "Accessories",
+            "collection": "accssories",
+            "btntxt": "VIEW ALL"
+          }
+        }
+      },
+      "block_order": [
+        "tab_aRV73c",
+        "tab_iLLjx3",
+        "tab_G8XyTM"
+      ],
+      "disabled": true,
+      "name": "Products : tabs",
+      "settings": {
+        "subtitle": "Trending",
+        "title": "Editor's Pick",
+        "text": "<p>Shop our Editor's Picks for outfit inspiration and must-have looks</p>",
+        "prbox_style": "grid-3",
+        "show_color_swatch": true,
+        "show_vendor": false,
+        "grid": 4,
+        "gridtb": 3,
+        "gridmb": 2,
+        "rows": 5,
+        "tab_style": "1",
+        "acc": true,
+        "tab_align": "f-jcc",
+        "tfs": 14,
+        "tff": "ft1",
+        "tfw": "600",
+        "cl": "#000000",
+        "tbg": "#eeeeee",
+        "bdr": "rgba(0,0,0,0)",
+        "cla": "#eeeeee",
+        "tbga": "#000000",
+        "bdra": "rgba(0,0,0,0)",
+        "rounded": "round-full",
+        "tfsm": 14,
+        "cl-m": "#111111",
+        "tbg-m": "#f5f5f5",
+        "cla-m": "#ffffff",
+        "tbga-m": "#111111",
+        "carousel": true,
+        "loop": true,
+        "autoplay": false,
+        "speed": 5,
+        "arrow": true,
+        "arrowm": false,
+        "dot": false,
+        "dotm": false,
+        "btn-style": "btn1",
+        "btn-size": "btn-md",
+        "fullwidth": false,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 80,
+        "ssb": 0,
+        "sstm": 30,
+        "ssbm": 0
+      }
+    },
+    "grid_banners_42_bPftfw": {
+      "type": "grid-banners-42",
+      "blocks": {
+        "4_t3y7Vt": {
+          "type": "4",
+          "settings": {
+            "b1_text1": "",
+            "b1t1_hide": false,
+            "b1_text2": "Women",
+            "b1t2_hide": false,
+            "b1_text3": "",
+            "b1t3_hide": true,
+            "link1": "shopify://collections/women",
+            "b1_ta": false,
+            "b1_tp": "text_bc f-jcc f-aie",
+            "b1_txt": "#000000",
+            "b1_bg": "#ffffff",
+            "b1-pd-x": 35,
+            "b1-pd-y": 15,
+            "b2_text1": "",
+            "b2t1_hide": false,
+            "b2_text2": "Men",
+            "b2t2_hide": false,
+            "b2_text3": "",
+            "b2t3_hide": true,
+            "link2": "shopify://collections/men",
+            "b2_ta": false,
+            "b2_tp": "text_bc f-jcc f-aie",
+            "b2_txt": "#000000",
+            "b2_bg": "#ffffff",
+            "b2-pd-x": 35,
+            "b2-pd-y": 15,
+            "b3_text1": "",
+            "b3t1_hide": false,
+            "b3_text2": "Backpack",
+            "b3t2_hide": false,
+            "b3_text3": "",
+            "b3t3_hide": true,
+            "link3": "shopify://products/backpack-with-contrast",
+            "b3_ta": false,
+            "b3_tp": "text_bc f-jcc f-aie",
+            "b3_txt": "#000000",
+            "b3_bg": "#ffffff",
+            "b3-pd-x": 35,
+            "b3-pd-y": 15,
+            "b4_text1": "",
+            "b4t1_hide": false,
+            "b4_text2": "Accessories",
+            "b4t2_hide": false,
+            "b4_text3": "",
+            "b4t3_hide": true,
+            "link4": "shopify://collections/accssories",
+            "b4_ta": false,
+            "b4_tp": "text_bc f-jcc f-aie",
+            "b4_txt": "#000000",
+            "b4_bg": "#ffffff",
+            "b4-pd-x": 35,
+            "b4-pd-y": 15,
+            "rounded": "round-full"
+          }
+        }
+      },
+      "block_order": [
+        "4_t3y7Vt"
+      ],
+      "disabled": true,
+      "name": "Grid - 4 Banners",
+      "settings": {
+        "subtitle": "",
+        "title": "Shop The Edit",
+        "text": "<p>The easiest and fastest way to create grid banners.</p>",
+        "zoom": true,
+        "brad": 6,
+        "ovr": "rgba(0,0,0,0)",
+        "tfs": 13,
+        "tfsm": 13,
+        "tfw": "400",
+        "tfs2": 16,
+        "tfsm2": 16,
+        "tfw2": "600",
+        "tfs3": 16,
+        "tfsm3": 14,
+        "tfw3": "600",
+        "fullwidth": false,
+        "npd": true,
+        "addbg": false,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "overlay": "",
+        "headings_cl": "",
+        "hidem": false,
+        "hided": false,
+        "sst": 80,
+        "ssb": 0,
+        "sstm": 30,
+        "ssbm": 0
+      }
+    },
+    "text_with_icons_iqUiCW": {
+      "type": "text-with-icons",
+      "blocks": {
+        "text_block_dhJxL7": {
+          "type": "text_block",
+          "name": "Column",
+          "settings": {
+            "icon": "phone2",
+            "title": "Call Us Anytime",
+            "textsub": "<p>Add feature short description</p>",
+            "hide_br": false,
+            "url": "tel:+1 (250) 444-5555"
+          }
+        },
+        "text_block_BQPF4J": {
+          "type": "text_block",
+          "name": "Column",
+          "settings": {
+            "icon": "truck",
+            "title": "Free Shipping",
+            "textsub": "<p>Add feature short description</p>",
+            "hide_br": false,
+            "url": ""
+          }
+        },
+        "text_block_Ag9CBW": {
+          "type": "text_block",
+          "name": "Column",
+          "settings": {
+            "icon": "return",
+            "title": "Free Returns",
+            "textsub": "<p>Add feature short description</p>",
+            "hide_br": false,
+            "url": ""
+          }
+        },
+        "text_block_XQfDWB": {
+          "type": "text_block",
+          "name": "Column",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure Payments",
+            "textsub": "<p>Add feature short description</p>",
+            "hide_br": false,
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_block_dhJxL7",
+        "text_block_BQPF4J",
+        "text_block_Ag9CBW",
+        "text_block_XQfDWB"
+      ],
+      "disabled": true,
+      "name": "Text with icons",
+      "settings": {
+        "subtitle": "",
+        "title": "",
+        "text": "",
+        "col-gap": 20,
+        "row-gap": 20,
+        "grid": 4,
+        "gridtb": 4,
+        "gridmb": 1,
+        "style": "stl2",
+        "showicn": true,
+        "icns": 35,
+        "icnsm": 30,
+        "icn_cl": "#000000",
+        "htag": "h3",
+        "preset_ttl": "custom-hd",
+        "ttl_fs": 16,
+        "ttl_fsm": 13,
+        "ttl_ff": "ft2",
+        "ttl_fw": "500",
+        "ttl_lh": 1,
+        "preset_text": "custom",
+        "text_fs": 13,
+        "text_fsm": 13,
+        "text_fw": "400",
+        "text_lh": 1.5,
+        "cl": "#222222",
+        "box": false,
+        "boxbg": "#eeeeee",
+        "bdr": "#ffffff",
+        "rounded": "round-sm",
+        "carousel": false,
+        "loop": true,
+        "autoplay": false,
+        "speed": 5,
+        "arrow": false,
+        "arrowm": false,
+        "dot": false,
+        "dotm": false,
+        "fullwidth": false,
+        "addbg": true,
+        "bg": "#f7f7f7",
+        "bgg": "",
+        "headings_cl": "",
+        "hidem": true,
+        "hided": false,
+        "sst": 40,
+        "ssb": 40,
+        "sstm": 30,
+        "ssbm": 30
+      }
+    }
+  },
+  "order": [
+    "slideshow_nHHE88",
+    "collection_list_gradient_overlay_Hm8VaG",
+    "products_rows_YFJBgE",
+    "slideshow_2_image_MRYAeN",
+    "nested_blocks_AJM48B",
+    "featured_product_tkFebn",
+    "play_glow_banner",
+    "products_rows_MRwGMk",
+    "richtext_8xgxgB",
+    "image_compare_BBeGYt",
+    "brands_list_48tfYw",
+    "testimonials_APBrYx",
+    "products_rows_B98AHG",
+    "products_rows_MCbNgm",
+    "shoppable_videos_PTgiRw",
+    "blog_posts_rpGiT6",
+    "1786708995875fa8f4",
+    "text_with_icons_zigzRt",
+    "image_with_text_wAbpwb",
+    "newsletter_RKAX7g",
+    "hero_3X63HM",
+    "collection_tabs_87UmJh",
+    "grid_banners_42_bPftfw",
+    "text_with_icons_iqUiCW"
+  ]
+}

@@ -33,6 +33,7 @@
 </style>
 {{ 'skinterro-base.css' | asset_url | stylesheet_tag }}
 {{ 'sk-shell.css' | asset_url | stylesheet_tag }}
+{{ 'sk-sections.css' | asset_url | stylesheet_tag }}
 {%- unless settings.sk_reveal -%}<script>document.documentElement.dataset.skReveal = 'off';</script>{%- endunless -%}
 <script src="{{ 'skinterro.js' | asset_url }}" type="module"></script>
 <script src="{{ 'sk-shell.js' | asset_url }}" type="module"></script>

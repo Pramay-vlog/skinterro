@@ -1,0 +1,82 @@
+{%- comment -%}
+  Homepage hero: one headline, one CTA, one image, a small trust line.
+  The image is the LCP element: eager, high priority, fixed aspect ratio (no layout shift).
+{%- endcomment -%}
+{%- liquid
+  assign img = section.settings.image
+  assign img_m = section.settings.image_mobile | default: img
+  assign img_alt = img.alt | default: section.settings.image_alt | default: ''
+  assign hero_pos = img.presentation.focal_point | prepend: 'object-position: '
+  assign free_cents = settings.freeship | times: 100 | default: 0
+-%}
+<div class="sk">
+<section class="sk-hero" aria-labelledby="SkHero-{{ section.id }}">
+  <div class="sk-hero__media">
+    {%- if img != blank -%}
+      <picture>
+        {%- if section.settings.image_mobile != blank -%}
+          <source media="(max-width: 989px)" srcset="{{ img_m | image_url: width: 600 }} 600w, {{ img_m | image_url: width: 900 }} 900w, {{ img_m | image_url: width: 1200 }} 1200w" sizes="100vw">
+        {%- endif -%}
+        {{ img | image_url: width: 1800 | image_tag:
+          widths: '450,600,900,1200,1500,1800',
+          sizes: '(min-width: 990px) 55vw, 100vw',
+          loading: 'eager',
+          fetchpriority: 'high',
+          alt: img_alt,
+          style: hero_pos }}
+      </picture>
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'sk-hero__placeholder' }}
+    {%- endif -%}
+  </div>
+  <div class="sk-hero__content">
+    <div class="sk-hero__inner">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="sk-badge sk-badge--offer sk-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h1 id="SkHero-{{ section.id }}" class="sk-display sk-hero__title">{{ section.settings.heading }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p class="sk-lead sk-hero__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="sk-btn sk-btn--lg sk-hero__cta">
+          <span>{{ section.settings.button_label }}</span>
+          {%- render 'sk-icon', name: 'arrow-right', size: 18 -%}
+        </a>
+      {%- endif -%}
+      {%- capture trust -%}
+        {%- if section.settings.trust != blank -%}<li>{%- render 'sk-icon', name: 'check', size: 16 -%}<span>{{ section.settings.trust }}</span></li>{%- endif -%}
+        {%- if section.settings.show_free_delivery and free_cents > 0 -%}
+          {%- assign free_amount = free_cents | money_without_trailing_zeros -%}
+          <li>{%- render 'sk-icon', name: 'truck', size: 16 -%}<span>{{ 'sk.home.free_delivery_over' | t: amount: free_amount }}</span></li>
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- if trust != blank -%}
+        <ul class="sk-hero__trust sk-small" role="list">{{ trust }}</ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+</div>
+
+{% schema %}
+{
+  "name": "Hero (Skinterro)",
+  "tag": "div",
+  "class": "sk-hero-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Set a focal point on the image so the product stays in view on phones." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Phone image (optional)" },
+    { "type": "text", "id": "image_alt", "label": "Image description", "info": "For screen readers, if the image has no alt text in Files.", "default": "Skinterro Face Wash bottle and box" },
+    { "type": "text", "id": "eyebrow", "label": "Offer label", "default": "Buy 1 get 1 free on all products" },
+    { "type": "text", "id": "heading", "label": "Headline", "default": "Science-inspired skincare for every skin type" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Everything you need for healthy, glowing skin, from cleansing to sun protection." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the routine" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "header", "content": "Trust line" },
+    { "type": "text", "id": "trust", "label": "Trust point", "default": "Cash on delivery available" },
+    { "type": "checkbox", "id": "show_free_delivery", "label": "Show free-delivery threshold", "default": true, "info": "Uses the free shipping amount in Theme settings." }
+  ],
+  "presets": [{ "name": "Hero (Skinterro)" }]
+}
+{% endschema %}

@@ -1,0 +1,59 @@
+{%- comment -%}
+  Product card (Clinical Calm). Used by homepage, collection and PDP cross-sells.
+  Params:
+    product   (required)
+    sizes     image sizes attribute (px or vw values only)
+    loading   'lazy' (default) or 'eager'
+    badge     optional short label, e.g. the store-wide offer
+    show_add  true to show "Add to bag" (adds the first available variant)
+  Ratings come from Judge.me's standard reviews metafields; nothing is shown
+  when a product has no reviews.
+{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign card_sizes = sizes | default: '(min-width: 1100px) 20vw, (min-width: 750px) 33vw, 50vw'
+  assign card_loading = loading | default: 'lazy'
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+-%}
+<article class="sk-card sk-pcard">
+  <a href="{{ product.url }}" class="sk-media sk-media--contain sk-pcard__media" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: widths: '240,360,480,600,900', sizes: card_sizes, loading: card_loading, alt: '' }}
+    {%- endif -%}
+    {%- if badge != blank -%}<span class="sk-badge sk-badge--lemon sk-pcard__badge">{{ badge }}</span>{%- endif -%}
+  </a>
+  <div class="sk-pcard__body">
+    {%- if product.type != blank -%}<p class="sk-eyebrow">{{ product.type | capitalize }}</p>{%- endif -%}
+    <h3 class="sk-pcard__title"><a href="{{ product.url }}" class="sk-pcard__link">{{ product.title }}</a></h3>
+    {%- if rating_count > 0 -%}
+      {%- assign pct = rating.rating | times: 20 -%}
+      <p class="sk-rating">
+        <span class="sk-stars" style="--pct: {{ pct }}%;" aria-hidden="true"></span>
+        <span class="sk-visually-hidden">{{ 'sk.card.rating' | t: rating: rating.rating, count: rating_count }}</span>
+        <span aria-hidden="true">{{ rating.rating | round: 1 }} ({{ rating_count }})</span>
+      </p>
+    {%- endif -%}
+    <p class="sk-price">
+      <span>{{ v.price | money }}</span>
+      {%- if v.compare_at_price > v.price -%}
+        <s class="sk-price__compare"><span class="sk-visually-hidden">{{ 'sk.card.regular_price' | t }}</span>{{ v.compare_at_price | money }}</s>
+      {%- endif -%}
+      {%- if product.has_only_default_variant == false -%}<span class="sk-pcard__variant">{{ product.options_with_values[0].name | downcase | capitalize }} {{ v.option1 }}</span>{%- endif -%}
+    </p>
+  </div>
+  {%- if show_add -%}
+    {%- if v.available -%}
+      <product-form class="sk-pcard__form" data-hide-errors="true">
+        {%- form 'product', product, data-type: 'add-to-cart-form', novalidate: 'novalidate' -%}
+          <input type="hidden" name="id" value="{{ v.id }}">
+          <button type="submit" name="add" class="sk-btn sk-btn--secondary sk-btn--block sk-pcard__add" aria-label="{{ 'sk.card.add_item' | t: title: product.title | escape }}">
+            <span>{{ 'sk.card.add' | t }}</span>
+          </button>
+        {%- endform -%}
+      </product-form>
+    {%- else -%}
+      <p class="sk-pcard__soldout sk-small sk-muted">{{ 'sk.card.sold_out' | t }}</p>
+    {%- endif -%}
+  {%- endif -%}
+</article>
