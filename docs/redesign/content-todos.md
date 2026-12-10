@@ -11,3 +11,6 @@
 | C7 | Real delivery promise (2–7 days or 4–5 days?) and returns/replacement policy wording | PDP, cart | Open |
 | C8 | Product tab copy lives in metafields `custom.hero_ingredients`, `how_to_use`, `caution`; confirm these are filled for all five products | PDP accordions | To check in Phase 6 |
 | C9 | Footer "Designed by Satya Infotech" credit: keep or remove? | Footer | Open |
+| C10 | Routines and Science pages do not exist yet. Header shows Shop, About, FAQs until you supply content for them | Header nav | Open |
+| C11 | Payment icons in footer and cart come from Shopify's enabled payment types; none show on the dev preview. Confirm which methods to display (UPI, cards, COD) | Footer, cart | To check on preview link |
+| C12 | Announcement messages (B1G1 + COD, PREPAID5, all skin types) reuse existing offers; edit in theme editor when offers change | Announcement bar | Info |

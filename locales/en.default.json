@@ -8,6 +8,76 @@
  * ------------------------------------------------------------
  */
 {
+  "sk": {
+    "announcement": {
+      "pause": "Pause announcements",
+      "play": "Play announcements"
+    },
+    "header": {
+      "menu": "Menu",
+      "close": "Close",
+      "primary_nav": "Main",
+      "categories": "Categories",
+      "shop_all": "Shop all products",
+      "search": "Search",
+      "search_label": "Search the store",
+      "search_placeholder": "Search face wash, serum, sunscreen…",
+      "popular": "Popular searches",
+      "account": "Account",
+      "log_in": "Log in",
+      "cart_count": "Bag, {{ count }} items"
+    },
+    "search": {
+      "suggestions": "Suggestions",
+      "products": "Products",
+      "pages": "Pages",
+      "view_all": "See all results for “{{ terms }}”",
+      "no_results": "No results for “{{ terms }}”. Try a product name such as serum or sunscreen.",
+      "status_found": "[count] products found",
+      "status_none": "No products found"
+    },
+    "footer": {
+      "email": "Email address",
+      "subscribe": "Subscribe",
+      "subscribed": "Thanks, you’re on the list.",
+      "social": "Skinterro on {{ platform }}",
+      "payment_methods": "Payment methods"
+    },
+    "badges": {
+      "heading": "Formulation"
+    },
+    "cart": {
+      "title": "Your bag ({{ count }})",
+      "close": "Close bag",
+      "empty_title": "Your bag is empty",
+      "empty_text": "Explore the five-step Skinterro routine.",
+      "empty_cta": "Shop all products",
+      "free_ship_remaining_html": "Add <strong>{{ amount }}</strong> more for free delivery",
+      "free_ship_done": "Your order qualifies for free delivery",
+      "free_ship_progress": "Progress to free delivery",
+      "quantity": "Quantity",
+      "quantity_for": "Quantity for {{ title }}",
+      "decrease": "Decrease quantity of {{ title }}",
+      "increase": "Increase quantity of {{ title }}",
+      "remove": "Remove {{ title }}",
+      "updating": "Updating your bag",
+      "upsell_title": "Complete your routine",
+      "add": "Add",
+      "add_item": "Add {{ title }} to bag",
+      "you_save": "You save",
+      "subtotal": "Subtotal",
+      "taxes_included": "Taxes included. Shipping calculated at checkout.",
+      "taxes_excluded": "Taxes and shipping calculated at checkout.",
+      "update": "Update bag",
+      "checkout": "Checkout",
+      "code_toggle": "Have a code?",
+      "code_title": "Discount code",
+      "code_placeholder": "Enter code",
+      "code_apply": "Apply",
+      "code_remove": "Remove code {{ code }}",
+      "code_note": "Offers that apply automatically are already included above."
+    }
+  },
   "general": {
     "newsletter_form": {
       "email_placeholder": "Email address",
@@ -198,7 +268,7 @@
       "gift_wrap": "Gift Wrap"
     },
     "button": {
-      "checkout": "Procced to checkout",
+      "checkout": "Proceed to checkout",
       "view_cart": "View Cart",
       "gift_wrap": "Add a Gift Wrap",
       "continue_shopping": "Continue Shopping",

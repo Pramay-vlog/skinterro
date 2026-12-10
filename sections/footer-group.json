@@ -161,7 +161,8 @@
         "ssb": 80,
         "sstm": 30,
         "ssbm": 30
-      }
+      },
+      "disabled": true
     },
     "footer": {
       "type": "footer",
@@ -357,12 +358,114 @@
         "bgat": "inherit",
         "bdr": "#eeeeee",
         "show_designby": true
+      },
+      "disabled": true
+    },
+    "sk_badges": {
+      "type": "sk-badges",
+      "blocks": {
+        "sulphate": {
+          "type": "badge",
+          "settings": {
+            "icon": "drop",
+            "label": "Sulphate free"
+          }
+        },
+        "paraben": {
+          "type": "badge",
+          "settings": {
+            "icon": "slash-circle",
+            "label": "Paraben free"
+          }
+        },
+        "cruelty": {
+          "type": "badge",
+          "settings": {
+            "icon": "rabbit",
+            "label": "Cruelty free"
+          }
+        },
+        "gluten": {
+          "type": "badge",
+          "settings": {
+            "icon": "wheat",
+            "label": "Gluten free"
+          }
+        }
+      },
+      "block_order": [
+        "sulphate",
+        "paraben",
+        "cruelty",
+        "gluten"
+      ],
+      "settings": {
+        "title": "Your safety comes first",
+        "surface": "mist"
+      }
+    },
+    "sk_footer": {
+      "type": "sk-footer",
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "title": "Shop",
+            "menu": "quick-shop",
+            "extra_label": "",
+            "extra_url": ""
+          }
+        },
+        "explore": {
+          "type": "menu",
+          "settings": {
+            "title": "Explore",
+            "menu": "quick-links",
+            "extra_label": "Play & Glow",
+            "extra_url": "shopify://pages/glow-catch"
+          }
+        },
+        "policies": {
+          "type": "menu",
+          "settings": {
+            "title": "Policies",
+            "menu": "policies",
+            "extra_label": "",
+            "extra_url": ""
+          }
+        },
+        "contact": {
+          "type": "contact",
+          "settings": {
+            "title": "Contact",
+            "email": "glow@skinterro.com",
+            "phone": "+91 91991 70370",
+            "address": "<p><a href=\"https://maps.app.goo.gl/EZNrapB9BkMhKx2T7\">1310, 13th Floor, Cyber City, Near Silver Trade Center, Utran, Surat – 394105, Gujarat, India.</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "explore",
+        "policies",
+        "contact"
+      ],
+      "settings": {
+        "show_newsletter": true,
+        "news_title": "Join the Skinterro list",
+        "news_text": "New launches, routine tips and offers. Unsubscribe anytime.",
+        "show_social": true,
+        "show_payment": true,
+        "show_credit": true,
+        "credit": "Designed by Satya Infotech."
       }
     }
   },
   "order": [
     "apps_jEE7fe",
     "text_with_icons_GzzPfi",
-    "footer"
+    "footer",
+    "sk_badges",
+    "sk_footer"
   ]
 }

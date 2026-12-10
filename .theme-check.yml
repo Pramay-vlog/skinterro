@@ -1,0 +1,5 @@
+extends: theme-check:recommended
+# Backups of replaced files (never uploaded; see .shopifyignore)
+ignore:
+  - _legacy/**
+  - docs/**

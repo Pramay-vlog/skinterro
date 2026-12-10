@@ -1,0 +1,220 @@
+{%- comment -%}
+  Skinterro header. Mobile: menu · logo · search, bag. Desktop: nav · logo · search, account, bag.
+  Shop opens a disclosure panel (categories + products). Menu and search are native <dialog>s
+  (focus trap, Esc, aria-modal for free). Cart link keeps Avone's contract: #cartLink opens the
+  cart drawer and #cart-icon-bubble receives the count from the cart-icon-bubble section.
+{%- endcomment -%}
+{%- liquid
+  assign logo = section.settings.logo
+  assign logo_w = section.settings.logo_width
+  assign logo_wm = section.settings.logo_width_mobile
+  assign popular = section.settings.popular | split: ','
+  assign drawer_menu = section.settings.drawer_menu
+-%}
+<div class="sk sk-header" data-sk-header style="--logo-w: {{ logo_w }}px; --logo-wm: {{ logo_wm }}px;">
+  <div class="sk-header__bar sk-container">
+    <div class="sk-header__start">
+      <button type="button" class="sk-header__icon sk-header__menu-btn" data-sk-dialog-open="SkMenuDrawer" aria-haspopup="dialog" aria-label="{{ 'sk.header.menu' | t }}">
+        {%- render 'sk-icon', name: 'menu', size: 22 -%}
+      </button>
+      <nav class="sk-header__nav" aria-label="{{ 'sk.header.primary_nav' | t }}">
+        <ul class="sk-header__links" role="list">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'shop' -%}
+                <li class="sk-header__item" {{ block.shopify_attributes }} data-sk-mega>
+                  <button type="button" class="sk-header__link" aria-expanded="false" aria-controls="SkMega-{{ block.id }}">
+                    {{ block.settings.label }}{%- render 'sk-icon', name: 'chevron-down', size: 14 -%}
+                  </button>
+                  <div class="sk-mega" id="SkMega-{{ block.id }}" hidden>
+                    <div class="sk-mega__inner sk-container">
+                      <div class="sk-mega__cats">
+                        <p class="sk-eyebrow">{{ 'sk.header.categories' | t }}</p>
+                        <ul class="sk-mega__list" role="list">
+                          {%- for link in block.settings.menu.links -%}
+                            {%- if link.type == 'collection_link' and link.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
+                            <li><a href="{{ link.url }}" class="sk-mega__cat">{{ link.title }}</a></li>
+                          {%- endfor -%}
+                        </ul>
+                        <a href="{{ block.settings.url | default: routes.all_products_collection_url }}" class="sk-link sk-mega__all">{{ 'sk.header.shop_all' | t }}{%- render 'sk-icon', name: 'arrow-right', size: 16 -%}</a>
+                      </div>
+                      <ul class="sk-mega__products" role="list">
+                        {%- liquid
+                          assign mega_col = block.settings.collection
+                          if mega_col == blank or mega_col.products_count == 0
+                            assign mega_col = collections.all
+                          endif
+                        -%}
+                        {%- for product in mega_col.products limit: block.settings.limit -%}
+                          <li>
+                            <a href="{{ product.url }}" class="sk-mega__product">
+                              <span class="sk-mega__media">
+                                {%- if product.featured_media -%}
+                                  {{ product.featured_media | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200,300,400', sizes: '(min-width: 1100px) 14vw, 20vw', alt: '' }}
+                                {%- endif -%}
+                              </span>
+                              <span class="sk-mega__name">{{ product.title }}</span>
+                              <span class="sk-price sk-small">{{ product.price | money }}</span>
+                            </a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+              {%- when 'link' -%}
+                <li class="sk-header__item" {{ block.shopify_attributes }}>
+                  <a href="{{ block.settings.url }}" class="sk-header__link"{% if block.settings.url == request.path %} aria-current="page"{% endif %}>{{ block.settings.label }}</a>
+                </li>
+            {%- endcase -%}
+          {%- endfor -%}
+        </ul>
+      </nav>
+    </div>
+
+    <a href="{{ routes.root_url }}" class="sk-header__logo" aria-label="{{ shop.name }}">
+      {%- if logo -%}
+        {%- capture logo_sizes -%}(min-width: 750px) {{ logo_w }}px, {{ logo_wm }}px{%- endcapture -%}
+        {{ logo | image_url: width: 480 | image_tag: widths: '160,240,320,480', sizes: logo_sizes, alt: shop.name, class: 'sk-header__logo-img' }}
+      {%- else -%}
+        <span class="sk-header__wordmark">{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+
+    <div class="sk-header__end">
+      <button type="button" class="sk-header__icon" data-sk-dialog-open="SkSearch" aria-haspopup="dialog" aria-label="{{ 'sk.header.search' | t }}">
+        {%- render 'sk-icon', name: 'search', size: 22 -%}
+      </button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="sk-header__icon sk-header__account" aria-label="{%- if customer -%}{{ 'sk.header.account' | t }}{%- else -%}{{ 'sk.header.log_in' | t }}{%- endif -%}">
+          {%- render 'sk-icon', name: 'account', size: 22 -%}
+        </a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" id="cartLink" class="sk-header__icon sk-header__cart" data-sk-cart-link
+        data-label="{{ 'sk.header.cart_count' | t: count: '[count]' }}"
+        aria-label="{{ 'sk.header.cart_count' | t: count: cart.item_count }}">
+        {%- render 'sk-icon', name: 'bag', size: 22 -%}
+        <span id="cart-icon-bubble" class="sk-header__count" aria-hidden="true" data-count="{{ cart.item_count }}">{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+{%- comment -%} Mobile menu drawer {%- endcomment -%}
+<dialog id="SkMenuDrawer" class="sk sk-dialog sk-dialog--left" aria-label="{{ 'sk.header.menu' | t }}">
+  <div class="sk-dialog__panel">
+    <div class="sk-dialog__head">
+      <p class="sk-title-ui">{{ 'sk.header.menu' | t }}</p>
+      <button type="button" class="sk-header__icon" data-sk-dialog-close aria-label="{{ 'sk.header.close' | t }}">{%- render 'sk-icon', name: 'close', size: 22 -%}</button>
+    </div>
+    <nav class="sk-dialog__body sk-menu" aria-label="{{ 'sk.header.primary_nav' | t }}">
+      <ul class="sk-menu__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'shop' -%}
+              <li>
+                <details class="sk-menu__group" open>
+                  <summary class="sk-menu__link">{{ block.settings.label }}{%- render 'sk-icon', name: 'chevron-down', size: 18 -%}</summary>
+                  <ul class="sk-menu__sub" role="list">
+                    {%- for link in block.settings.menu.links -%}
+                      {%- if link.type == 'collection_link' and link.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
+                      <li><a href="{{ link.url }}" class="sk-menu__sublink">{{ link.title }}</a></li>
+                    {%- endfor -%}
+                    <li><a href="{{ block.settings.url | default: routes.all_products_collection_url }}" class="sk-menu__sublink sk-menu__sublink--all">{{ 'sk.header.shop_all' | t }}</a></li>
+                  </ul>
+                </details>
+              </li>
+            {%- when 'link' -%}
+              <li><a href="{{ block.settings.url }}" class="sk-menu__link">{{ block.settings.label }}</a></li>
+          {%- endcase -%}
+        {%- endfor -%}
+      </ul>
+      <ul class="sk-menu__secondary" role="list">
+        {%- if shop.customer_accounts_enabled -%}
+          <li><a href="{{ routes.account_url }}" class="sk-menu__minor">{%- render 'sk-icon', name: 'account', size: 18 -%}{%- if customer -%}{{ 'sk.header.account' | t }}{%- else -%}{{ 'sk.header.log_in' | t }}{%- endif -%}</a></li>
+        {%- endif -%}
+        {%- liquid
+          assign main_urls = '|'
+          for block in section.blocks
+            assign main_urls = main_urls | append: block.settings.url | append: '|'
+          endfor
+        -%}
+        {%- for link in drawer_menu.links -%}
+          {%- assign link_key = '|' | append: link.url | append: '|' -%}
+          {%- if main_urls contains link_key or link.url == routes.search_url -%}{%- continue -%}{%- endif -%}
+          <li><a href="{{ link.url }}" class="sk-menu__minor">{{ link.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  </div>
+</dialog>
+
+{%- comment -%} Search overlay with predictive results (sections/sk-predictive-search.liquid) {%- endcomment -%}
+<dialog id="SkSearch" class="sk sk-dialog sk-dialog--top" aria-label="{{ 'sk.header.search' | t }}">
+  <div class="sk-dialog__panel">
+    <div class="sk-search sk-container">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="sk-search__form" data-sk-search>
+        <label for="SkSearchInput" class="sk-visually-hidden">{{ 'sk.header.search_label' | t }}</label>
+        <span class="sk-search__icon">{%- render 'sk-icon', name: 'search', size: 22 -%}</span>
+        <input id="SkSearchInput" class="sk-search__input" type="search" name="q" value="{{ search.terms | escape }}"
+          placeholder="{{ 'sk.header.search_placeholder' | t }}" autocomplete="off" autocapitalize="off" spellcheck="false"
+          enterkeyhint="search" aria-controls="SkSearchResults" aria-describedby="SkSearchStatus">
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="button" class="sk-header__icon" data-sk-dialog-close aria-label="{{ 'sk.header.close' | t }}">{%- render 'sk-icon', name: 'close', size: 22 -%}</button>
+      </form>
+      <p id="SkSearchStatus" class="sk-visually-hidden" role="status" aria-live="polite"></p>
+      <div id="SkSearchResults" class="sk-search__results" data-sk-search-results></div>
+      <span hidden data-sk-search-strings data-found="{{ 'sk.search.status_found' | t }}" data-none="{{ 'sk.search.status_none' | t }}"></span>
+      {%- if popular.size > 0 -%}
+        <div class="sk-search__popular" data-sk-search-popular>
+          <p class="sk-eyebrow">{{ 'sk.header.popular' | t }}</p>
+          <ul class="sk-cluster" role="list">
+            {%- for term in popular limit: 5 -%}
+              {%- assign t = term | strip -%}
+              {%- if t != blank -%}
+                <li><a class="sk-chip" href="{{ routes.search_url }}?q={{ t | url_encode }}&options%5Bprefix%5D=last">{{ t }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "sk-header-section",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "range", "id": "logo_width", "label": "Logo width (desktop)", "min": 80, "max": 200, "step": 4, "unit": "px", "default": 124 },
+    { "type": "range", "id": "logo_width_mobile", "label": "Logo width (mobile)", "min": 72, "max": 160, "step": 4, "unit": "px", "default": 104 },
+    { "type": "link_list", "id": "drawer_menu", "label": "Mobile menu: secondary links", "info": "Small links under the main navigation, e.g. About, Contact, FAQs." },
+    { "type": "text", "id": "popular", "label": "Popular searches", "info": "Comma separated, up to five.", "default": "Face wash, Sunscreen, Serum, Niacinamide, Toner" }
+  ],
+  "blocks": [
+    {
+      "type": "shop",
+      "name": "Shop panel",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shop" },
+        { "type": "url", "id": "url", "label": "Shop all link" },
+        { "type": "link_list", "id": "menu", "label": "Category menu", "info": "Links to empty collections are hidden automatically." },
+        { "type": "collection", "id": "collection", "label": "Products to show", "info": "Leave empty to show all products." },
+        { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 6, "step": 1, "default": 5 }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "About" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

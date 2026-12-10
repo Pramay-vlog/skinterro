@@ -1,0 +1,137 @@
+{%- comment -%}
+  Skinterro footer: navy, newsletter (Shopify customer form), short link columns,
+  social, payment icons, policies and small print.
+  #wishlistItems is required by Avone theme.js (wishlist count) and is kept here.
+{%- endcomment -%}
+<footer class="sk sk-footer sk-on-dark" {{ section.shopify_attributes }}>
+  <div class="sk-container">
+    {%- if section.settings.show_newsletter -%}
+      <div class="sk-footer__news">
+        <div class="sk-footer__news-copy">
+          <h2 class="sk-h3">{{ section.settings.news_title }}</h2>
+          {%- if section.settings.news_text != blank -%}<p class="sk-small sk-footer__muted">{{ section.settings.news_text }}</p>{%- endif -%}
+        </div>
+        {%- form 'customer', id: 'SkFooterNewsletter', class: 'sk-footer__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="sk-footer__success" role="status">{%- render 'sk-icon', name: 'check', size: 18 -%}{{ 'sk.footer.subscribed' | t }}</p>
+          {%- else -%}
+            <div class="sk-field">
+              <label class="sk-visually-hidden" for="SkFooterEmail">{{ 'sk.footer.email' | t }}</label>
+              <div class="sk-input-group">
+                <input id="SkFooterEmail" class="sk-input" type="email" name="contact[email]" autocomplete="email" inputmode="email" required
+                  placeholder="{{ 'sk.footer.email' | t }}"
+                  {% if form.errors %}aria-invalid="true" aria-describedby="SkFooterEmailError"{% endif %}>
+                <button type="submit" class="sk-btn sk-btn--on-dark">{{ 'sk.footer.subscribe' | t }}</button>
+              </div>
+              {%- if form.errors -%}
+                <p id="SkFooterEmailError" class="sk-field__error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+
+    <div class="sk-footer__cols">
+      {%- for block in section.blocks -%}
+        <div class="sk-footer__col" {{ block.shopify_attributes }}>
+          {%- if block.settings.title != blank -%}<h2 class="sk-footer__title">{{ block.settings.title }}</h2>{%- endif -%}
+          {%- case block.type -%}
+            {%- when 'menu' -%}
+              <ul class="sk-footer__links" role="list">
+                {%- for link in block.settings.menu.links -%}
+                  {%- if link.type == 'collection_link' and link.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
+                  <li><a href="{{ link.url }}" class="sk-footer__link">{{ link.title }}</a></li>
+                {%- endfor -%}
+                {%- if block.settings.extra_label != blank and block.settings.extra_url != blank -%}
+                  <li><a href="{{ block.settings.extra_url }}" class="sk-footer__link">{{ block.settings.extra_label }}</a></li>
+                {%- endif -%}
+              </ul>
+            {%- when 'contact' -%}
+              <ul class="sk-footer__links sk-footer__contact" role="list">
+                {%- if block.settings.email != blank -%}
+                  <li><a href="mailto:{{ block.settings.email }}" class="sk-footer__link">{%- render 'sk-icon', name: 'mail', size: 18 -%}{{ block.settings.email }}</a></li>
+                {%- endif -%}
+                {%- if block.settings.phone != blank -%}
+                  <li><a href="tel:{{ block.settings.phone | remove: ' ' }}" class="sk-footer__link">{%- render 'sk-icon', name: 'phone', size: 18 -%}{{ block.settings.phone }}</a></li>
+                {%- endif -%}
+                {%- if block.settings.address != blank -%}
+                  <li class="sk-footer__address">{%- render 'sk-icon', name: 'pin', size: 18 -%}<div>{{ block.settings.address }}</div></li>
+                {%- endif -%}
+              </ul>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="sk-footer__bottom">
+      {%- if section.settings.show_social -%}
+        <ul class="sk-footer__social" role="list">
+          {%- if settings.instagram != blank -%}<li><a href="{{ settings.instagram }}" class="sk-footer__social-link" target="_blank" rel="noopener" aria-label="{{ 'sk.footer.social' | t: platform: 'Instagram' }}">{%- render 'sk-icon', name: 'instagram' -%}</a></li>{%- endif -%}
+          {%- if settings.facebook != blank -%}<li><a href="{{ settings.facebook }}" class="sk-footer__social-link" target="_blank" rel="noopener" aria-label="{{ 'sk.footer.social' | t: platform: 'Facebook' }}">{%- render 'sk-icon', name: 'facebook' -%}</a></li>{%- endif -%}
+          {%- if settings.youtube != blank -%}<li><a href="{{ settings.youtube }}" class="sk-footer__social-link" target="_blank" rel="noopener" aria-label="{{ 'sk.footer.social' | t: platform: 'YouTube' }}">{%- render 'sk-icon', name: 'youtube' -%}</a></li>{%- endif -%}
+          {%- if settings.watsapp != blank -%}<li><a href="https://api.whatsapp.com/send?phone={{ settings.watsapp }}" class="sk-footer__social-link" target="_blank" rel="noopener" aria-label="{{ 'sk.footer.social' | t: platform: 'WhatsApp' }}">{%- render 'sk-icon', name: 'whatsapp' -%}</a></li>{%- endif -%}
+        </ul>
+      {%- endif -%}
+      {%- if section.settings.show_payment and shop.enabled_payment_types.size > 0 -%}
+        <ul class="sk-footer__pay" role="list" aria-label="{{ 'sk.footer.payment_methods' | t }}">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'sk-footer__pay-icon' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="sk-footer__legal">
+      <p class="sk-small sk-footer__muted">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}.
+        {%- if section.settings.show_credit and section.settings.credit != blank %} {{ section.settings.credit }}{%- endif -%}
+      </p>
+    </div>
+  </div>
+  <span id="wishlistItems" hidden></span>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "sk-footer-section",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "header", "content": "Newsletter" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show email signup", "default": true, "info": "Adds subscribers to Customers with the tag newsletter." },
+    { "type": "text", "id": "news_title", "label": "Heading", "default": "Join the Skinterro list" },
+    { "type": "text", "id": "news_text", "label": "Text", "default": "New launches, routine tips and offers. Unsubscribe anytime." },
+    { "type": "header", "content": "Bottom row" },
+    { "type": "checkbox", "id": "show_social", "label": "Show social links", "default": true, "info": "Links come from Theme settings › Social media." },
+    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true },
+    { "type": "checkbox", "id": "show_credit", "label": "Show credit line", "default": true },
+    { "type": "text", "id": "credit", "label": "Credit line", "default": "Designed by Satya Infotech." }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "info": "Links to empty collections are hidden automatically." },
+        { "type": "text", "id": "extra_label", "label": "Extra link label" },
+        { "type": "url", "id": "extra_url", "label": "Extra link" }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Contact",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Contact" },
+        { "type": "text", "id": "email", "label": "Email" },
+        { "type": "text", "id": "phone", "label": "Phone" },
+        { "type": "richtext", "id": "address", "label": "Address" }
+      ]
+    }
+  ],
+  "enabled_on": { "groups": ["footer"] }
+}
+{% endschema %}

@@ -1,0 +1,42 @@
+{%- comment -%}
+  Skinterro outline icon set. 24px grid, 1.5px stroke, currentColor.
+  Usage: {%- render 'sk-icon', name: 'search' -%}   Optional: size (px, default 20)
+  Decorative by default (aria-hidden). Label the parent control instead.
+{%- endcomment -%}
+{%- liquid
+  assign s = size | default: 20
+-%}
+<svg class="sk-icon sk-icon--{{ name }}" width="{{ s }}" height="{{ s }}" style="--icon: {{ s }}px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- case name -%}
+    {%- when 'search' -%}<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>
+    {%- when 'account' -%}<circle cx="12" cy="8.5" r="3.75"/><path d="M4.75 20c.9-3.6 3.8-5.5 7.25-5.5s6.35 1.9 7.25 5.5"/>
+    {%- when 'bag' -%}<path d="M5.5 8h13l-1 12h-11z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/>
+    {%- when 'menu' -%}<path d="M4 7h16M4 12h16M4 17h10"/>
+    {%- when 'close' -%}<path d="m6 6 12 12M18 6 6 18"/>
+    {%- when 'chevron-down' -%}<path d="m6 9 6 6 6-6"/>
+    {%- when 'chevron-right' -%}<path d="m9 6 6 6-6 6"/>
+    {%- when 'arrow-right' -%}<path d="M4.5 12h15M13.5 6l6 6-6 6"/>
+    {%- when 'plus' -%}<path d="M12 5v14M5 12h14"/>
+    {%- when 'minus' -%}<path d="M5 12h14"/>
+    {%- when 'trash' -%}<path d="M4.5 7h15M9.5 7V4.75h5V7M6.5 7l.9 12.25h9.2L17.5 7"/>
+    {%- when 'pause' -%}<path d="M9 6v12M15 6v12"/>
+    {%- when 'play' -%}<path d="M8 5.5v13l10-6.5z"/>
+    {%- when 'tag' -%}<path d="M3.75 12.6V4.5a.75.75 0 0 1 .75-.75h8.1l7.65 7.65a1.5 1.5 0 0 1 0 2.1l-6 6a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8.25" cy="8.25" r="1.25"/>
+    {%- when 'truck' -%}<path d="M2.75 6.5h11v9.5h-11zM13.75 10h4l3 3.25V16h-7"/><circle cx="7" cy="17.5" r="1.75"/><circle cx="17.25" cy="17.5" r="1.75"/>
+    {%- when 'mail' -%}<rect x="3.5" y="5.5" width="17" height="13" rx="1"/><path d="m4 6.5 8 6 8-6"/>
+    {%- when 'phone' -%}<path d="M6.6 3.75h2.6l1.3 4.1-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.05 1.3v2.6a1.8 1.8 0 0 1-2 1.8A16.5 16.5 0 0 1 4.8 5.75a1.8 1.8 0 0 1 1.8-2z"/>
+    {%- when 'pin' -%}<path d="M12 20.5s6.5-5.6 6.5-10.75a6.5 6.5 0 0 0-13 0C5.5 14.9 12 20.5 12 20.5z"/><circle cx="12" cy="9.75" r="2.25"/>
+    {%- when 'check' -%}<path d="m5 12.5 4.5 4.5L19 7.5"/>
+    {%- when 'instagram' -%}<rect x="3.75" y="3.75" width="16.5" height="16.5" rx="4.5"/><circle cx="12" cy="12" r="3.75"/><circle cx="17.1" cy="6.9" r=".6" fill="currentColor" stroke="none"/>
+    {%- when 'facebook' -%}<path d="M14.5 20.25v-7h2.4l.35-2.75H14.5V8.75c0-.8.25-1.35 1.4-1.35h1.45V4.95a19 19 0 0 0-2.1-.1c-2.1 0-3.5 1.25-3.5 3.6v2.05H9.4v2.75h2.35v7"/>
+    {%- when 'youtube' -%}<rect x="2.75" y="5.75" width="18.5" height="12.5" rx="3.5"/><path d="m10.25 9.25 4.5 2.75-4.5 2.75z"/>
+    {%- when 'whatsapp' -%}<path d="M4.2 19.8 5.3 16a8.25 8.25 0 1 1 3.1 3l-4.2.8z"/><path d="M9.2 8.6c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.6l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.2.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.6.4-1.5.6-2.5.2a9.4 9.4 0 0 1-4.9-4.9c-.4-1-.2-1.9.2-2.4z"/>
+    {%- when 'leaf' -%}<path d="M5 19c0-8 5-13.5 14.25-14.25C19 14 13.5 19 5.5 19z"/><path d="M5 19 13 11"/>
+    {%- when 'drop' -%}<path d="M12 3.75s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5z"/>
+    {%- when 'rabbit' -%}<path d="M9 9.5c-1-2.2-1.4-4.8-.6-5.7.9-1 2.5 1.2 3.1 4.2.6-3 2.2-5.2 3.1-4.2.8.9.4 3.5-.6 5.7"/><path d="M6.5 15.5a5.5 5.5 0 0 1 11 0c0 2.6-2.5 4.75-5.5 4.75s-5.5-2.15-5.5-4.75z"/><circle cx="10" cy="14.5" r=".5" fill="currentColor" stroke="none"/><circle cx="14" cy="14.5" r=".5" fill="currentColor" stroke="none"/>
+    {%- when 'wheat' -%}<path d="M12 21V9"/><path d="M12 13.5c-2.6 0-4-1.6-4-4 2.6 0 4 1.6 4 4zM12 13.5c2.6 0 4-1.6 4-4-2.6 0-4 1.6-4 4zM12 9c-1.6-.9-2-2.6-1.1-4.75C12.5 5.1 13 6.8 12 9z"/>
+    {%- when 'shield' -%}<path d="M12 3.75 19 6.5v5.25c0 4.1-2.9 7.3-7 8.5-4.1-1.2-7-4.4-7-8.5V6.5z"/><path d="m9 12 2.2 2.2L15.5 10"/>
+    {%- when 'slash-circle' -%}<circle cx="12" cy="12" r="8.25"/><path d="m6.2 6.2 11.6 11.6"/>
+    {%- else -%}<circle cx="12" cy="12" r="8.25"/>
+  {%- endcase -%}
+</svg>

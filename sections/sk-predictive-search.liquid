@@ -1,0 +1,64 @@
+{%- comment -%}
+  Rendered only through the Predictive Search API:
+  /search/suggest?q=...&resources[type]=product,collection,page,query&section_id=sk-predictive-search
+{%- endcomment -%}
+{%- liquid
+  assign res = predictive_search.resources
+  assign total = res.products.size | plus: res.collections.size | plus: res.pages.size | plus: res.queries.size
+-%}
+<div class="sk sk-predictive" data-sk-predictive data-count="{{ res.products.size }}" data-total="{{ total }}">
+  {%- if predictive_search.performed and total > 0 -%}
+    {%- if res.queries.size > 0 or res.collections.size > 0 -%}
+      <div class="sk-predictive__group">
+        <p class="sk-eyebrow">{{ 'sk.search.suggestions' | t }}</p>
+        <ul class="sk-cluster" role="list">
+          {%- for query in res.queries limit: 4 -%}
+            <li><a class="sk-chip" href="{{ query.url }}">{{ query.text }}</a></li>
+          {%- endfor -%}
+          {%- for collection in res.collections limit: 3 -%}
+            {%- if collection.products_count > 0 -%}
+              <li><a class="sk-chip sk-chip--glacier" href="{{ collection.url }}">{{ collection.title }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+    {%- if res.products.size > 0 -%}
+      <div class="sk-predictive__group">
+        <p class="sk-eyebrow">{{ 'sk.search.products' | t }}</p>
+        <ul class="sk-predictive__products" role="list">
+          {%- for product in res.products limit: 5 -%}
+            <li>
+              <a href="{{ product.url }}" class="sk-predictive__product">
+                <span class="sk-predictive__media">
+                  {%- if product.featured_media -%}
+                    {{ product.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', width: 80, height: 100, alt: '' }}
+                  {%- endif -%}
+                </span>
+                <span class="sk-predictive__text">
+                  <span class="sk-predictive__name">{{ product.title }}</span>
+                  <span class="sk-price sk-small">{{ product.price | money }}</span>
+                </span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+    {%- if res.pages.size > 0 -%}
+      <div class="sk-predictive__group">
+        <p class="sk-eyebrow">{{ 'sk.search.pages' | t }}</p>
+        <ul class="sk-predictive__pages" role="list">
+          {%- for page in res.pages limit: 3 -%}
+            <li><a class="sk-link sk-link--quiet" href="{{ page.url }}">{{ page.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+    <a class="sk-btn sk-btn--secondary sk-btn--block" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last">
+      {{ 'sk.search.view_all' | t: terms: predictive_search.terms }}
+    </a>
+  {%- elsif predictive_search.performed -%}
+    <p class="sk-predictive__empty sk-body">{{ 'sk.search.no_results' | t: terms: predictive_search.terms }}</p>
+  {%- endif -%}
+</div>

@@ -1,0 +1,58 @@
+{%- comment -%}
+  Formulation badges (e.g. Sulphate free). One consistent outline icon set.
+  Only list claims the brand already makes on its packaging and site.
+{%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+<div class="sk">
+<section class="sk-badges sk-section sk-section--tight{% if section.settings.surface == 'mist' %} sk-section--mist{% elsif section.settings.surface == 'glacier' %} sk-section--glacier{% endif %}" aria-labelledby="SkBadges-{{ section.id }}">
+  <div class="sk-container">
+    <h2 id="SkBadges-{{ section.id }}" class="{% if section.settings.title == blank %}sk-visually-hidden{% else %}sk-eyebrow sk-badges__title{% endif %}">
+      {%- if section.settings.title != blank -%}{{ section.settings.title }}{%- else -%}{{ 'sk.badges.heading' | t }}{%- endif -%}
+    </h2>
+    <ul class="sk-badges__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="sk-badges__item" {{ block.shopify_attributes }}>
+          <span class="sk-badges__icon">{%- render 'sk-icon', name: block.settings.icon, size: 28 -%}</span>
+          <span class="sk-title-ui">{{ block.settings.label }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Formulation badges",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Your safety comes first" },
+    {
+      "type": "select", "id": "surface", "label": "Background", "default": "mist",
+      "options": [ { "value": "white", "label": "White" }, { "value": "mist", "label": "Mist" }, { "value": "glacier", "label": "Glacier" } ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "drop",
+          "options": [
+            { "value": "drop", "label": "Drop" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "rabbit", "label": "Rabbit" },
+            { "value": "wheat", "label": "Wheat" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "slash-circle", "label": "Free from" }
+          ]
+        },
+        { "type": "text", "id": "label", "label": "Label", "default": "Sulphate free" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Formulation badges" } ]
+}
+{% endschema %}

@@ -12,7 +12,8 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="{{ settings.theme_clr }}">
+    {%- comment -%} Skinterro: browser UI tint = Glacier (matches the announcement bar). Was settings.theme_clr (#000). {%- endcomment -%}
+    <meta name="theme-color" content="{{ settings.sk_brand | default: '#1B93CA' | color_mix: '#ffffff', 22 }}">
     <meta name="format-detection" content="telephone=no">
     <link rel="canonical" href="{{ canonical_url }}">
   	

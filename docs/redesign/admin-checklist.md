@@ -32,3 +32,7 @@ Nothing here has been changed. Each item says where, what, and why. Items will b
 | # | Change | Why |
 |---|---|---|
 | D1 | Online Store › Themes › Customize (live) › Theme settings › Typography and colors › Theme color: set to `#1B93CA` or the Glacier tint | `theme-color` is `#000` (F18). Safe to do now; the redesign will also set it |
+| D2 | Theme editor (dev theme) › Cart drawer › "Show express checkout buttons" | Left OFF. Turn on only after A1/B-section decisions: with Razorpay Magic as the main checkout, Shop Pay / GPay buttons would bypass Magic (COD, PREPAID5) (Phase 3) |
+| D3 | Settings › Shipping and delivery: confirm Rs 199 (theme setting `Free shipping threshold`) is the real free-delivery rule | The cart drawer's progress bar and "qualifies for free delivery" line use that number; if shipping is free on every order, set the threshold to 0 or turn the bar off (Phase 3) |
+| D4 | Navigation › Main menu: no change needed. The new header uses its own blocks (Shop, About, FAQs); Policies, Wishlist, Contact and Play & Glow moved to the footer and menu drawer | Info only (Phase 3) |
+| D5 | Customers › newsletter: footer signup uses Shopify's customer form (tag `newsletter`, marketing consent). Confirm Settings › Customer accounts / email marketing double opt-in is how you want it | Footer signup (Phase 3) |

@@ -13,7 +13,12 @@
   "sections": {
     "cart-drawer": {
       "type": "cart-drawer",
-      "settings": {}
+      "settings": {
+        "show_upsell": true,
+        "upsell_collection": "",
+        "show_accelerated": false,
+        "show_payment_icons": true
+      }
     },
     "mobile-toolbar": {
       "type": "mobile-toolbar",
@@ -90,7 +95,8 @@
         "cl": "#ffffff",
         "bg": "#111111",
         "bgg": ""
-      }
+      },
+      "disabled": true
     },
     "newsletter_popup_9Qmk4B": {
       "type": "newsletter-popup",

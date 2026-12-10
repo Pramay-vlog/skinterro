@@ -31,18 +31,10 @@
     assign b1g1_saved_money = b1g1_saved | money
   -%}
   {%- if b1g1_odd == 1 or b1g1_saved > 0 -%}
-    <style>
-      .b1g1-msg{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.35}
-      .b1g1-msg--nudge{background:#eaf6fd;border:1.5px dashed #1b92cf;color:#0d3b57}
-      .b1g1-msg--done{background:#eaf8ef;border:1.5px solid #3aa364;color:#17532f}
-      .b1g1-msg__icon{font-size:22px;line-height:1;flex:0 0 auto}
-      .b1g1-msg__text{display:flex;flex-direction:column;gap:2px;flex:1 1 auto}
-      .b1g1-msg__text strong{font-weight:700;font-size:15px}
-      .b1g1-msg__link{flex:0 0 auto;padding:7px 12px;border-radius:30px;background:#1b92cf;color:#fff !important;font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap}
-    </style>
+    {%- comment -%} Styles live in assets/sk-shell.css (.b1g1-msg). Original: _legacy/snippets/b1g1-cart-message.liquid {%- endcomment -%}
     {%- if b1g1_odd == 1 -%}
       <div class="b1g1-msg b1g1-msg--nudge" role="status">
-        <span class="b1g1-msg__icon" aria-hidden="true">🎁</span>
+        <span class="b1g1-msg__icon">{%- render 'sk-icon', name: 'tag', size: 20 -%}</span>
         <div class="b1g1-msg__text">
           <strong>{{ settings.b1g1_nudge }}</strong>
           {%- if settings.b1g1_nudge_sub != blank -%}<span>{{ settings.b1g1_nudge_sub }}</span>{%- endif -%}
@@ -53,7 +45,7 @@
       </div>
     {%- else -%}
       <div class="b1g1-msg b1g1-msg--done" role="status">
-        <span class="b1g1-msg__icon" aria-hidden="true">🎉</span>
+        <span class="b1g1-msg__icon">{%- render 'sk-icon', name: 'check', size: 20 -%}</span>
         <div class="b1g1-msg__text"><strong>{{ settings.b1g1_success | replace: '[amount]', b1g1_saved_money }}</strong></div>
       </div>
     {%- endif -%}

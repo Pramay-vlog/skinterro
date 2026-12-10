@@ -1,0 +1,74 @@
+{%- comment -%}
+  Skinterro announcement bar. One message, or up to three that cross-fade every
+  few seconds (never a marquee). Glacier background, navy text, 36px tall.
+  Rotation pauses on hover/focus and via the pause button (WCAG 2.2.2).
+{%- endcomment -%}
+{%- liquid
+  assign messages = section.blocks | where: 'type', 'message'
+  assign count = messages.size
+-%}
+{%- if count > 0 -%}
+<div class="sk sk-announce" {{ section.shopify_attributes }}>
+  <div class="sk-announce__inner sk-container">
+    <div class="sk-announce__track"
+      {% if count > 1 %}data-sk-rotator data-interval="{{ section.settings.interval | times: 1000 }}"{% endif %}>
+      {%- for block in messages -%}
+        <p class="sk-announce__msg{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}
+          {%- unless forloop.first %} aria-hidden="true"{% endunless %}>
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}" class="sk-announce__link"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ block.settings.text }}</a>
+          {%- else -%}
+            {{ block.settings.text }}
+          {%- endif -%}
+        </p>
+      {%- endfor -%}
+    </div>
+    {%- if count > 1 -%}
+      <button type="button" class="sk-announce__toggle" data-sk-rotator-toggle
+        aria-label="{{ 'sk.announcement.pause' | t }}"
+        data-label-pause="{{ 'sk.announcement.pause' | t }}" data-label-play="{{ 'sk.announcement.play' | t }}">
+        <span class="sk-announce__icon-pause">{%- render 'sk-icon', name: 'pause', size: 14 -%}</span>
+        <span class="sk-announce__icon-play" hidden>{%- render 'sk-icon', name: 'play', size: 14 -%}</span>
+      </button>
+    {%- endif -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "class": "sk-announce-section",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "range",
+      "id": "interval",
+      "label": "Seconds per message",
+      "min": 4,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 6
+    },
+    {
+      "type": "paragraph",
+      "content": "Keep each message short and true. Offer details belong on the product page and in the cart."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Cash on delivery available" },
+        { "type": "url", "id": "link", "label": "Link (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Announcement bar", "blocks": [ { "type": "message" } ] }
+  ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

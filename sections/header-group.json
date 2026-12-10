@@ -104,7 +104,8 @@
         "ssb": 12,
         "sstm": 10,
         "ssbm": 10
-      }
+      },
+      "disabled": true
     },
     "scroling_text_NENTJX": {
       "type": "scroling-text",
@@ -467,10 +468,88 @@
         "bgsize": "auto",
         "hdrbd": false,
         "hdrbd_cl": "#eeeeee"
+      },
+      "disabled": true
+    },
+    "sk_announcement": {
+      "type": "sk-announcement",
+      "blocks": {
+        "msg_offer": {
+          "type": "message",
+          "settings": {
+            "text": "Buy 1 get 1 free · Cash on delivery available",
+            "link": ""
+          }
+        },
+        "msg_prepaid": {
+          "type": "message",
+          "settings": {
+            "text": "5% off prepaid with PREPAID5 (not with B1G1)",
+            "link": ""
+          }
+        },
+        "msg_skin": {
+          "type": "message",
+          "settings": {
+            "text": "Suitable for all skin types",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "msg_offer",
+        "msg_prepaid",
+        "msg_skin"
+      ],
+      "settings": {
+        "interval": 6
+      }
+    },
+    "sk_header": {
+      "type": "sk-header",
+      "blocks": {
+        "shop": {
+          "type": "shop",
+          "settings": {
+            "label": "Shop",
+            "url": "shopify://collections/all",
+            "menu": "quick-shop",
+            "collection": "",
+            "limit": 5
+          }
+        },
+        "about": {
+          "type": "link",
+          "settings": {
+            "label": "About",
+            "url": "shopify://pages/about-us"
+          }
+        },
+        "faqs": {
+          "type": "link",
+          "settings": {
+            "label": "FAQs",
+            "url": "shopify://pages/faqs"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "about",
+        "faqs"
+      ],
+      "settings": {
+        "logo": "shopify://shop_images/Skinterro.png",
+        "logo_width": 124,
+        "logo_width_mobile": 104,
+        "drawer_menu": "quick-links",
+        "popular": "Face wash, Sunscreen, Serum, Niacinamide, Toner"
       }
     }
   },
   "order": [
+    "sk_announcement",
+    "sk_header",
     "scroling_text_H3fmFn",
     "scroling_text_NENTJX",
     "promotion_bar_UEidbw",
