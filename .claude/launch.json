@@ -4,7 +4,7 @@
     {
       "name": "theme-dev",
       "runtimeExecutable": "shopify.cmd",
-      "runtimeArgs": ["theme", "dev", "--store", "vghbkz-b4.myshopify.com", "--port", "9292"],
+      "runtimeArgs": ["theme", "dev", "--store", "vghbkz-b4.myshopify.com", "--theme", "143974432855", "--port", "9292"],
       "port": 9292
     }
   ]
