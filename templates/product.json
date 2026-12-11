@@ -9,6 +9,10 @@
  */
 {
   "sections": {
+    "sk_product": {
+      "type": "sk-product",
+      "settings": {}
+    },
     "breadcrumb": {
       "type": "breadcrumb",
       "settings": {
@@ -19,7 +23,8 @@
         "fullwidth": false,
         "tc": false,
         "hidemb": false
-      }
+      },
+      "disabled": true
     },
     "offer_bar_columns_JacJe6": {
       "type": "offer-bar-columns",
@@ -629,7 +634,8 @@
         "ssbm": 0,
         "sk_strip_text": "BUY 1 GET 1 FREE",
         "sk_strip_sub": "Lower-priced product FREE • Cash on Delivery available"
-      }
+      },
+      "disabled": true
     },
     "quick_order_list_erKtgp": {
       "type": "quick-order-list",
@@ -819,7 +825,8 @@
         "ssb": 50,
         "sstm": 20,
         "ssbm": 20
-      }
+      },
+      "disabled": true
     },
     "related": {
       "type": "related-products",
@@ -851,7 +858,8 @@
         "ssb": 40,
         "sstm": 15,
         "ssbm": 15
-      }
+      },
+      "disabled": true
     },
     "recommanded": {
       "type": "product-recommendations",
@@ -882,13 +890,14 @@
         "ssb": 30,
         "sstm": 15,
         "ssbm": 15
-      }
+      },
+      "disabled": true
     },
     "recentviewed": {
       "type": "recently-viewed",
       "settings": {
         "subtitle": "",
-        "title": "RECENTLY VIEWED PRODUCTS",
+        "title": "Recently viewed",
         "text": "",
         "grid": 5,
         "gridtb": 3,
@@ -949,15 +958,27 @@
         "hidem": false,
         "hided": false
       }
+    },
+    "sk_recs": {
+      "type": "sk-recommendations",
+      "settings": {
+        "heading": "Complete your routine",
+        "intent": "complementary",
+        "limit": 4,
+        "show_add": true,
+        "surface": "mist"
+      }
     }
   },
   "order": [
+    "sk_product",
     "breadcrumb",
     "offer_bar_columns_JacJe6",
     "main",
     "quick_order_list_erKtgp",
     "upsell",
     "tabs",
+    "sk_recs",
     "related",
     "recommanded",
     "recentviewed",

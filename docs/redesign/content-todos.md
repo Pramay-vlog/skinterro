@@ -20,3 +20,8 @@
 | C16 | Bundles section is built but hidden until the combo products are published (see C2). Savings will show from each combo's compare-at price | Homepage bundles | Open |
 | C17 | Collection descriptions are empty in Admin (only SEO descriptions exist). Add one or two sentences per category if you want them under the title; the page shows them automatically | Collection pages | Open |
 | C18 | Category FAQs (e.g. 20+ serum questions) are kept as-is; they get the new accordion style in Phase 6. Consider trimming to the 6–8 most useful questions | Collection pages | Open |
+| C19 | Serum "Benefits" (metafield `custom.short_descriptions`) says "powered by 10% Vitamin C", but the product and its other copy are Niacinamide 10% + Peptides + Centella. Please check and correct in Admin › Products › Serum › Metafields | Product page (serum) | Open |
+| C20 | Ingredients, How to use and Caution metafields start with a bold label ("Ingredients :") that repeats the accordion title. Optional: remove the label from the metafield text | Product page accordions | Open |
+| C21 | Product images and video have no alt text in Admin; the page falls back to the product title. Add short alt text per image (e.g. "Serum bottle and box, front") | Product page gallery | Open |
+| C22 | "Pack of 2" costs exactly 2 × Pack of 1, so the page shows "Rs. 499.00 each" and no saving. If Pack of 2 should be cheaper per unit, set the price or compare-at price in Admin; the page will show the saving automatically | Product page packs | Open |
+| C23 | Product template `product.combo-products` (bundles) is unchanged and still uses the old layout; it gets the new layout when the combo products are published (see C2/C16) | Combo product pages | Open |

@@ -1,0 +1,313 @@
+{%- comment -%}
+  Product page (Clinical Calm).
+  Gallery: swipe with dots on phones, thumbnails + main on desktop, video as a slide, accessible lightbox.
+  Buy box: eyebrow, name, rating (Judge.me), price, details, ingredient chips, pack cards with per-unit price,
+  quantity, one Add to bag button, delivery and trust rows. Accordions from product metafields.
+  Sticky add-to-bag bar on phones once the main button scrolls out of view.
+  Structured data: Shopify's own {{ product | structured_data }} (unchanged from the previous product section).
+{%- endcomment -%}
+{{ 'sk-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sk-product.js' | asset_url }}" type="module"></script>
+{%- liquid
+  assign sid = section.id
+  assign v = product.selected_or_first_available_variant
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+  assign mf = product.metafields.custom
+-%}
+<div class="sk">
+<section class="sk-product" data-sk-product data-section="{{ sid }}" data-money-format="{{ shop.money_format | escape }}" data-sold-out="{{ 'sk.card.sold_out' | t | escape }}" aria-labelledby="SkTitle-{{ sid }}">
+  <div class="sk-container">
+    <nav class="sk-crumbs sk-crumbs--clip sk-small" aria-label="{{ 'sk.collection.breadcrumb' | t }}">
+      <ol role="list">
+        <li><a href="{{ routes.root_url }}" class="sk-link sk-link--quiet">{{ 'sk.collection.home' | t }}</a></li>
+        {%- if collection -%}
+          <li><a href="{{ collection.url }}" class="sk-link sk-link--quiet">{{ collection.title | escape }}</a></li>
+        {%- else -%}
+          <li><a href="{{ routes.all_products_collection_url }}" class="sk-link sk-link--quiet">{{ 'sk.collection.shop' | t }}</a></li>
+        {%- endif -%}
+        <li><span aria-current="page">{{ product.title | escape }}</span></li>
+      </ol>
+    </nav>
+
+    <div class="sk-product__grid">
+      {%- comment -%} ===== Gallery ===== {%- endcomment -%}
+      <div class="sk-gallery" data-sk-gallery>
+        <ul class="sk-gallery__track" role="list" data-sk-track aria-label="{{ 'sk.product.gallery' | t }}" tabindex="0">
+          {%- for media in product.media -%}
+            <li class="sk-gallery__slide" id="SkMedia-{{ sid }}-{{ media.id }}" data-media-id="{{ media.id }}"
+              aria-label="{{ 'sk.product.media_of' | t: n: forloop.index, total: product.media.size }}">
+              {%- case media.media_type -%}
+                {%- when 'image' -%}
+                  <button type="button" class="sk-gallery__zoom" data-sk-zoom="{{ forloop.index0 }}" aria-label="{{ 'sk.product.zoom' | t: n: forloop.index }}" aria-haspopup="dialog">
+                    {%- liquid
+                      assign load = 'lazy'
+                      assign prio = 'auto'
+                      if forloop.first
+                        assign load = 'eager'
+                        assign prio = 'high'
+                      endif
+                    -%}
+                    {{ media | image_url: width: 1400 | image_tag: widths: '390,600,800,1000,1400', sizes: '(min-width: 990px) 46vw, 100vw', loading: load, fetchpriority: prio, alt: media.alt | escape }}
+                  </button>
+                {%- when 'video' -%}
+                  <div class="sk-gallery__video">
+                    {%- assign poster = media.preview_image | image_url: width: 1000 -%}
+                    {%- assign vlabel = media.alt | default: product.title | escape -%}
+                    <video controls playsinline muted preload="none" poster="{{ poster }}" aria-label="{{ vlabel }}">
+                      {%- for source in media.sources -%}<source src="{{ source.url }}" type="{{ source.mime_type }}">{%- endfor -%}
+                    </video>
+                  </div>
+                {%- when 'external_video' -%}
+                  <div class="sk-gallery__video">{{ media | external_video_tag: loading: 'lazy' }}</div>
+                {%- else -%}
+                  {{ media | media_tag }}
+              {%- endcase -%}
+            </li>
+          {%- else -%}
+            <li class="sk-gallery__slide">{{ 'product-1' | placeholder_svg_tag }}</li>
+          {%- endfor -%}
+        </ul>
+        {%- if product.media.size > 1 -%}
+          <div class="sk-gallery__dots" aria-hidden="true">
+            {%- for media in product.media -%}<span data-sk-dot="{{ forloop.index0 }}"{% if forloop.first %} class="is-active"{% endif %}></span>{%- endfor -%}
+          </div>
+          <ul class="sk-gallery__thumbs" role="list" aria-label="{{ 'sk.product.thumbs' | t }}">
+            {%- for media in product.media -%}
+              <li>
+                <button type="button" class="sk-gallery__thumb{% if forloop.first %} is-active{% endif %}" data-sk-thumb="{{ forloop.index0 }}"
+                  aria-label="{{ 'sk.product.show_media' | t: n: forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>
+                  {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+                  {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}<span class="sk-gallery__play">{%- render 'sk-icon', name: 'play', size: 16 -%}</span>{%- endif -%}
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if section.settings.show_share -%}
+          <button type="button" class="sk-gallery__share" data-copied="{{ 'sk.product.copied' | t | escape }}" data-sk-share data-url="{{ shop.url }}{{ product.url }}" data-title="{{ product.title | escape }}" aria-label="{{ 'sk.product.share' | t }}">
+            {%- render 'sk-icon', name: 'share', size: 18 -%}
+          </button>
+          <p class="sk-visually-hidden" role="status" data-sk-share-status></p>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} ===== Buy box ===== {%- endcomment -%}
+      <div class="sk-buy">
+        <div class="sk-buy__inner">
+          {%- if product.type != blank -%}<p class="sk-eyebrow">{{ product.type | capitalize }}</p>{%- endif -%}
+          <h1 id="SkTitle-{{ sid }}" class="sk-h2 sk-buy__title">{{ product.title }}</h1>
+
+          {%- if rating_count > 0 -%}
+            {%- assign pct = rating.rating | times: 20 -%}
+            <a href="#judgeme_product_reviews" class="sk-rating sk-buy__rating">
+              <span class="sk-stars" style="--pct: {{ pct }}%;" aria-hidden="true"></span>
+              <span aria-hidden="true">{{ rating.rating | round: 1 }}</span>
+              <span class="sk-link">{{ 'sk.product.reviews_link' | t: count: rating_count }}</span>
+              <span class="sk-visually-hidden">{{ 'sk.card.rating' | t: rating: rating.rating, count: rating_count }}</span>
+            </a>
+          {%- endif -%}
+
+          <div class="sk-buy__price" data-sk-price aria-live="polite">
+            <p class="sk-price sk-buy__price-main">
+              <span data-sk-price-now>{{ v.price | money }}</span>
+              <s class="sk-price__compare" data-sk-price-was {% unless v.compare_at_price > v.price %}hidden{% endunless %}><span class="sk-visually-hidden">{{ 'sk.card.regular_price' | t }}</span>{{ v.compare_at_price | money }}</s>
+              {%- if v.compare_at_price > v.price -%}
+                {%- assign off = v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price -%}
+              {%- endif -%}
+              <span class="sk-price__save" data-sk-price-save {% unless v.compare_at_price > v.price %}hidden{% endunless %}>{{ 'sk.product.save_pct' | t: pct: off }}</span>
+            </p>
+            {%- if cart.taxes_included -%}<p class="sk-small sk-muted">{{ 'sk.product.tax_note' | t }}</p>{%- endif -%}
+          </div>
+
+          {%- capture details -%}
+            {%- if mf.skin_type.value != blank -%}<li><span class="sk-muted">{{ 'sk.product.skin_type' | t }}</span> {{ mf.skin_type.value }}</li>{%- endif -%}
+            {%- if mf.net_quantity.value != blank -%}<li><span class="sk-muted">{{ 'sk.product.net_qty' | t }}</span> {{ mf.net_quantity.value }}</li>{%- endif -%}
+          {%- endcapture -%}
+          {%- if details != blank -%}<ul class="sk-buy__details sk-small" role="list">{{ details }}</ul>{%- endif -%}
+
+          {%- if mf.main_hero_ingredients.value != blank -%}
+            {%- assign actives = mf.main_hero_ingredients.value | replace: ' & ', ',' | replace: ' + ', ',' | split: ',' -%}
+            <div class="sk-buy__actives">
+              <p class="sk-visually-hidden">{{ 'sk.product.key_actives' | t }}</p>
+              <ul class="sk-cluster" role="list" style="--cluster-gap: var(--space-2);">
+                {%- for a in actives -%}{%- assign a = a | strip -%}{%- if a != blank -%}<li class="sk-chip sk-chip--glacier">{{ a }}</li>{%- endif -%}{%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          <product-form class="sk-buy__form" data-sk-form>
+            {%- assign form_id = 'SkProductForm-' | append: sid -%}
+            {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+              <input type="hidden" name="id" value="{{ v.id }}" data-sk-variant-id>
+              {%- unless product.has_only_default_variant -%}
+                {%- for opt in product.options_with_values -%}
+                  {%- assign opt_index = forloop.index0 -%}
+                  <fieldset class="sk-packs">
+                    <legend class="sk-label">{{ opt.name | downcase | capitalize }}</legend>
+                    <div class="sk-packs__list">
+                      {%- for value in opt.values -%}
+                        {%- liquid
+                          assign match = nil
+                          for variant in product.variants
+                            if variant.options[opt_index] == value
+                              assign match = variant
+                              break
+                            endif
+                          endfor
+                          assign units = value | plus: 0
+                          if units < 1
+                            assign units = 1
+                          endif
+                          assign per_unit = match.price | divided_by: units | money
+                        -%}
+                        <label class="sk-pack{% unless match.available %} is-soldout{% endunless %}">
+                          <input type="radio" name="sk-option-{{ opt_index }}-{{ sid }}" value="{{ value | escape }}" data-sk-option="{{ opt_index }}"
+                            {% if opt.selected_value == value %}checked{% endif %}>
+                          <span class="sk-pack__name">{{ opt.name | downcase | capitalize }} {{ value }}</span>
+                          <span class="sk-pack__price">{{ match.price | money }}</span>
+                          {%- if units > 1 -%}<span class="sk-pack__unit sk-small sk-muted">{{ 'sk.product.per_unit' | t: price: per_unit }}</span>{%- endif -%}
+                          {%- unless match.available -%}<span class="sk-pack__unit sk-small">{{ 'sk.card.sold_out' | t }}</span>{%- endunless -%}
+                        </label>
+                      {%- endfor -%}
+                    </div>
+                  </fieldset>
+                {%- endfor -%}
+              {%- endunless -%}
+
+              {%- if section.settings.offer_text != blank -%}
+                <div class="sk-panel sk-panel--lemon sk-buy__offer sk-small">{{ section.settings.offer_text }}</div>
+              {%- endif -%}
+
+              <div class="sk-buy__row">
+                <div class="sk-qty" data-sk-qty>
+                  <button type="button" name="minus" aria-label="{{ 'sk.product.qty_minus' | t }}">{%- render 'sk-icon', name: 'minus', size: 16 -%}</button>
+                  <label class="sk-visually-hidden" for="SkQty-{{ sid }}">{{ 'sk.product.qty' | t }}</label>
+                  <input id="SkQty-{{ sid }}" type="number" name="quantity" value="1" min="1" max="20" inputmode="numeric">
+                  <button type="button" name="plus" aria-label="{{ 'sk.product.qty_plus' | t }}">{%- render 'sk-icon', name: 'plus', size: 16 -%}</button>
+                </div>
+                <button type="submit" name="add" class="sk-btn sk-btn--lg sk-buy__add" data-sk-add {% unless v.available %}disabled{% endunless %}>
+                  <span data-sk-add-label>{%- if v.available -%}{{ 'sk.product.add' | t }}{%- else -%}{{ 'sk.card.sold_out' | t }}{%- endif -%}</span>
+                  <span class="sk-spinner" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="product-form__error-message-wrapper sk-buy__error" role="alert" hidden>
+                <span class="product-form__error-message"></span>
+              </div>
+              {%- if section.settings.show_dynamic_checkout -%}
+                <div class="sk-buy__dynamic">{{ form | payment_button }}</div>
+              {%- endif -%}
+            {%- endform -%}
+          </product-form>
+          <script type="application/json" data-sk-variants>
+            {{ product.variants | json }}
+          </script>
+
+          {%- capture trust -%}
+            {%- for i in (1..3) -%}
+              {%- assign key = 'trust_' | append: i -%}
+              {%- assign icon_key = 'trust_icon_' | append: i -%}
+              {%- if section.settings[key] != blank -%}
+                <li>{%- render 'sk-icon', name: section.settings[icon_key], size: 20 -%}<span>{{ section.settings[key] }}</span></li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if trust != blank -%}<ul class="sk-buy__trust sk-small" role="list">{{ trust }}</ul>{%- endif -%}
+        </div>
+
+        {%- comment -%} ===== Accordions ===== {%- endcomment -%}
+        <div class="sk-accordion sk-buy__acc">
+          {%- if mf.short_descriptions != blank -%}
+            <details open><summary>{{ 'sk.product.benefits' | t }}</summary><div class="sk-accordion__body sk-rte">{{ mf.short_descriptions | metafield_tag }}</div></details>
+          {%- endif -%}
+          {%- if mf.how_to_use != blank -%}
+            <details><summary>{{ 'sk.product.how_to_use' | t }}</summary><div class="sk-accordion__body sk-rte">{{ mf.how_to_use | metafield_tag }}</div></details>
+          {%- endif -%}
+          {%- if mf.hero_ingredients != blank -%}
+            <details><summary>{{ 'sk.product.ingredients' | t }}</summary><div class="sk-accordion__body sk-rte">{{ mf.hero_ingredients | metafield_tag }}</div></details>
+          {%- endif -%}
+          {%- if product.description != blank -%}
+            <details><summary>{{ 'sk.product.details' | t }}</summary><div class="sk-accordion__body sk-rte">{{ product.description }}</div></details>
+          {%- endif -%}
+          {%- if mf.caution != blank -%}
+            <details><summary>{{ 'sk.product.caution' | t }}</summary><div class="sk-accordion__body sk-rte">{{ mf.caution | metafield_tag }}</div></details>
+          {%- endif -%}
+          <details>
+            <summary>{{ 'sk.product.shipping' | t }}</summary>
+            <div class="sk-accordion__body sk-rte">
+              {%- if section.settings.shipping_text != blank -%}{{ section.settings.shipping_text }}{%- endif -%}
+              <p>
+                {%- if shop.shipping_policy -%}<a href="{{ shop.shipping_policy.url }}" class="sk-link">{{ shop.shipping_policy.title }}</a>{%- endif -%}
+                {%- if shop.shipping_policy and shop.refund_policy -%} · {% endif -%}
+                {%- if shop.refund_policy -%}<a href="{{ shop.refund_policy.url }}" class="sk-link">{{ shop.refund_policy.title }}</a>{%- endif -%}
+              </p>
+            </div>
+          </details>
+          {%- if section.settings.help_page != blank -%}
+            <details>
+              <summary>{{ 'sk.product.help' | t }}</summary>
+              <div class="sk-accordion__body sk-rte">
+                {{ section.settings.help_page.content | strip_html | truncatewords: 40 }}
+                <p><a href="{{ section.settings.help_page.url }}" class="sk-link">{{ section.settings.help_page.title }}</a></p>
+              </div>
+            </details>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} ===== Sticky bar (phones) ===== {%- endcomment -%}
+  {%- if section.settings.show_sticky -%}
+    <div class="sk-sticky" data-sk-sticky hidden>
+      <div class="sk-sticky__info" aria-hidden="true">
+        <span class="sk-sticky__name">{{ product.title }}</span>
+        <span class="sk-sticky__price" data-sk-sticky-price>{{ v.price | money }}</span>
+      </div>
+      <button type="submit" form="SkProductForm-{{ sid }}" class="sk-btn sk-sticky__btn" data-sk-sticky-add {% unless v.available %}disabled{% endunless %}>
+        {%- if v.available -%}{{ 'sk.product.add' | t }}{%- else -%}{{ 'sk.card.sold_out' | t }}{%- endif -%}
+      </button>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} ===== Lightbox ===== {%- endcomment -%}
+  <dialog id="SkLightbox-{{ sid }}" class="sk sk-dialog sk-lightbox" aria-label="{{ 'sk.product.gallery' | t }}" data-sk-lightbox>
+    <div class="sk-lightbox__panel">
+      <button type="button" class="sk-header__icon sk-lightbox__close" data-sk-dialog-close aria-label="{{ 'sk.header.close' | t }}">{%- render 'sk-icon', name: 'close', size: 24 -%}</button>
+      <ul class="sk-lightbox__track" role="list" data-sk-lightbox-track tabindex="0">
+        {%- for media in product.media -%}
+          {%- if media.media_type == 'image' -%}
+            <li data-index="{{ forloop.index0 }}">{{ media | image_url: width: 2000 | image_tag: widths: '800,1200,1600,2000', sizes: '100vw', loading: 'lazy', alt: media.alt | escape }}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </dialog>
+</section>
+</div>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Product (Skinterro)",
+  "tag": "div",
+  "class": "sk-product-section",
+  "settings": [
+    { "type": "richtext", "id": "offer_text", "label": "Offer note", "default": "<p><strong>Buy 1 Get 1 Free</strong>: the lower-priced product is free. Cash on delivery available.</p>" },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show express checkout buttons", "default": false, "info": "Off while Razorpay Magic Checkout handles checkout (see admin checklist A1/D2)." },
+    { "type": "header", "content": "Trust row" },
+    { "type": "select", "id": "trust_icon_1", "label": "Icon 1", "options": [{ "value": "truck", "label": "Delivery" }, { "value": "check", "label": "Check" }, { "value": "shield", "label": "Shield" }], "default": "truck" },
+    { "type": "text", "id": "trust_1", "label": "Point 1", "default": "Delivery in 2–7 days" },
+    { "type": "select", "id": "trust_icon_2", "label": "Icon 2", "options": [{ "value": "truck", "label": "Delivery" }, { "value": "check", "label": "Check" }, { "value": "shield", "label": "Shield" }], "default": "check" },
+    { "type": "text", "id": "trust_2", "label": "Point 2", "default": "Cash on delivery available" },
+    { "type": "select", "id": "trust_icon_3", "label": "Icon 3", "options": [{ "value": "truck", "label": "Delivery" }, { "value": "check", "label": "Check" }, { "value": "shield", "label": "Shield" }], "default": "shield" },
+    { "type": "text", "id": "trust_3", "label": "Point 3", "default": "Free replacement if damaged" },
+    { "type": "header", "content": "Accordions" },
+    { "type": "richtext", "id": "shipping_text", "label": "Shipping and returns summary", "info": "Policy links are added automatically." },
+    { "type": "page", "id": "help_page", "label": "Help page (e.g. FAQs)" },
+    { "type": "header", "content": "Extras" },
+    { "type": "checkbox", "id": "show_share", "label": "Show share button on the gallery", "default": true },
+    { "type": "checkbox", "id": "show_sticky", "label": "Show sticky Add to bag bar on phones", "default": true }
+  ]
+}
+{% endschema %}

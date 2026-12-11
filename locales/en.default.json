@@ -9,6 +9,33 @@
  */
 {
   "sk": {
+    "product": {
+      "gallery": "Product images",
+      "media_of": "Image {{ n }} of {{ total }}",
+      "zoom": "Open image {{ n }} full screen",
+      "thumbs": "Choose an image",
+      "show_media": "Show image {{ n }}",
+      "share": "Share this product",
+      "copied": "Link copied",
+      "reviews_link": "{{ count }} reviews",
+      "save_pct": "Save {{ pct }}%",
+      "tax_note": "Inclusive of all taxes",
+      "skin_type": "Suits:",
+      "net_qty": "Net quantity:",
+      "key_actives": "Key actives",
+      "per_unit": "{{ price }} each",
+      "qty": "Quantity",
+      "qty_minus": "Decrease quantity",
+      "qty_plus": "Increase quantity",
+      "add": "Add to bag",
+      "benefits": "Benefits",
+      "how_to_use": "How to use",
+      "ingredients": "Ingredients",
+      "details": "Product details",
+      "caution": "Caution",
+      "shipping": "Delivery and returns",
+      "help": "Questions"
+    },
     "announcement": {
       "pause": "Pause announcements",
       "play": "Play announcements"
