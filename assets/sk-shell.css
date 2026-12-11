@@ -327,3 +327,19 @@ cart-drawer.sk-cart.active .sk-cart__panel { transform: none; }
   color: var(--color-navy) !important; font-weight: 600; font-size: 0.8125rem; text-decoration: none; white-space: nowrap;
 }
 .b1g1-msg__link:hover { background: var(--color-navy); color: var(--color-white) !important; }
+
+/* ---------- Delivery estimate (also used on the product page and in the drawer) ---------- */
+.sk .sk-delivery { display: block; }
+.sk .sk-delivery__form { display: grid; gap: var(--space-2); }
+.sk .sk-delivery__form > * { margin: 0; }
+.sk .sk-delivery .sk-input { min-width: 0; flex: 1; font-variant-numeric: tabular-nums; }
+.sk .sk-delivery__out:empty { display: none; }
+.sk .sk-delivery__out { font-weight: 600; color: var(--color-navy); }
+.sk .sk-delivery__out.is-error { color: var(--color-alert); font-weight: 500; }
+.sk .sk-delivery__details summary { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); cursor: pointer; list-style: none; }
+.sk .sk-delivery__details summary::-webkit-details-marker { display: none; }
+.sk .sk-delivery__details[open] summary { margin-block-end: var(--space-2); }
+.sk-cart__cod { display: flex; align-items: center; justify-content: center; gap: var(--space-2); margin: 0; color: var(--color-text); }
+.sk-cart__cod .sk-icon, .sk-cart__cod svg { color: var(--color-success); }
+.sk-cart__delivery { padding: var(--space-2) var(--space-5) var(--space-4); }
+.sk-cart__delivery:not(:has(sk-delivery)) { display: none; }

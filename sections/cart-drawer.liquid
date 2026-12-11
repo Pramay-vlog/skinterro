@@ -160,6 +160,8 @@
             <div id="CartDrawer-CartErrors" class="sk-field__error" role="alert"></div>
           </form>
 
+          <div class="sk-cart__delivery">{%- render 'sk-delivery', id: 'drawer', compact: true -%}</div>
+
           {%- if has_upsell -%}
             {%- assign uv = upsell.selected_or_first_available_variant -%}
             <div class="sk-cart__upsell">
@@ -215,6 +217,8 @@
             {%- endif -%}
           </div>
 
+          {%- if section.settings.cod_text != blank -%}<p class="sk-cart__cod sk-small">{%- render 'sk-icon', name: 'check', size: 16 -%}<span>{{ section.settings.cod_text }}</span></p>{%- endif -%}
+
           <div class="sk-cart__meta">
             {%- if settings.coupon -%}
               <button type="button" class="sk-link sk-link--quiet sk-small" data-sk-code-open aria-controls="cartDiscount" aria-expanded="false">
@@ -268,7 +272,8 @@
     { "type": "checkbox", "id": "show_upsell", "label": "Show “Complete your routine”", "default": true, "info": "Suggests the first available product from the collection that is not already in the bag." },
     { "type": "collection", "id": "upsell_collection", "label": "Suggestion collection", "info": "Leave empty to use all products." },
     { "type": "checkbox", "id": "show_accelerated", "label": "Show express checkout buttons", "default": false, "info": "Shop Pay / UPI buttons go to Shopify checkout and skip Razorpay Magic Checkout. Keep off until checkout sign-in is fixed (docs/redesign/admin-checklist.md A1)." },
-    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true }
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
+    { "type": "text", "id": "cod_text", "label": "Payment reassurance", "default": "Cash on delivery available" }
   ]
 }
 {% endschema %}

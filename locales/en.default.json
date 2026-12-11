@@ -9,6 +9,28 @@
  */
 {
   "sk": {
+    "delivery": {
+      "toggle": "Check delivery date",
+      "label": "Delivery to your pincode",
+      "placeholder": "6-digit pincode",
+      "check": "Check",
+      "result": "Estimated delivery to [pincode]: [from] – [to]",
+      "invalid": "Enter a valid 6-digit pincode",
+      "note": "An estimate. Delivery to your address is confirmed at checkout."
+    },
+    "cart_page": {
+      "title": "Your bag",
+      "summary": "Order summary",
+      "continue": "Continue shopping",
+      "note": "Add an order note",
+      "cod": "Cash on delivery available",
+      "item_count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      },
+      "product": "Product",
+      "total": "Total"
+    },
     "product": {
       "gallery": "Product images",
       "media_of": "Image {{ n }} of {{ total }}",

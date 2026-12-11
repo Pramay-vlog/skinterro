@@ -1,0 +1,30 @@
+/* Skinterro cart page (Phase 7) and delivery estimate. Tokens only. */
+.sk .sk-cartpage { display: block; padding-block: var(--space-6) var(--section-pad); }
+.sk .sk-cartpage__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin-block-end: var(--space-6); }
+.sk .sk-cartpage__head h1 { margin: 0; }
+.sk .sk-cartpage__head p { margin: 0; }
+.sk .sk-cartpage__continue { margin-inline-start: auto; }
+.sk .sk-cartpage__grid { display: grid; gap: var(--space-7); }
+.sk .sk-cartpage__lines { min-width: 0; }
+.sk .sk-cartpage__items { margin: 0; padding: 0; list-style: none; border-top: var(--border-hairline); }
+.sk .sk-cartpage__line { grid-template-columns: 5.5rem 1fr; transition: opacity var(--dur-fast) var(--ease); }
+.sk .sk-cartpage__line.is-updating { opacity: 0.55; pointer-events: none; }
+.sk .sk-cartpage__line .sk-line__name { font-size: 1rem; }
+.sk .sk-cartpage__summary { min-width: 0; }
+.sk .sk-cartpage__card { display: grid; gap: var(--space-4); padding: var(--space-5); background: var(--color-mist); border-radius: var(--radius-card); }
+.sk .sk-cartpage__card > * { margin: 0; }
+.sk .sk-cartpage__ship { display: grid; gap: var(--space-2); padding-block-end: var(--space-4); border-bottom: var(--border-hairline); }
+.sk .sk-cartpage__ship p { display: flex; align-items: center; gap: var(--space-2); margin: 0; color: var(--color-navy); }
+.sk .sk-cartpage__trust { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.sk .sk-cartpage__trust li { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text); }
+.sk .sk-cartpage__trust svg { flex: none; color: var(--color-brand-ink); }
+.sk .sk-cartpage__note textarea { margin-block-start: var(--space-2); width: 100%; }
+.sk .sk-cartpage__empty { display: grid; justify-items: center; gap: var(--space-3); max-width: 28rem; margin-inline: auto; padding-block: var(--space-8); text-align: center; }
+.sk .sk-cartpage__empty p { margin: 0; }
+.sk .sk-cartpage .sk-cart__pay { flex-wrap: wrap; }
+
+@media (min-width: 990px) {
+  .sk .sk-cartpage__grid { grid-template-columns: minmax(0, 1fr) 24rem; gap: var(--space-9); align-items: start; }
+  .sk .sk-cartpage__line { grid-template-columns: 7.5rem 1fr; }
+  .sk .sk-cartpage__summary { position: sticky; inset-block-start: calc(var(--space-9) + var(--space-5)); }
+}

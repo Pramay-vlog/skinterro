@@ -5106,5 +5106,33 @@
         "default": "2"
       }
     ]
+  },
+  {
+    "name": "Delivery estimate",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Pincode delivery-date estimate on the product page, cart page and cart drawer. It shows a date range only; serviceability is confirmed at checkout."
+      },
+      {
+        "type": "checkbox",
+        "id": "sk_delivery_enable",
+        "label": "Show delivery estimate",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "sk_delivery_min",
+        "label": "Fastest delivery (business days)",
+        "default": 2,
+        "info": "Sundays are skipped."
+      },
+      {
+        "type": "number",
+        "id": "sk_delivery_max",
+        "label": "Slowest delivery (business days)",
+        "default": 7
+      }
+    ]
   }
 ]

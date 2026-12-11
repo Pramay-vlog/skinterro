@@ -40,3 +40,21 @@ Nothing here has been changed. Each item says where, what, and why. Items will b
 | D7 | Apps › Search & Discovery › Filters: add filters that help skincare shoppers, e.g. Product type (category), and metafield filters for concern or skin type if you tag products. Today only Availability and Price exist; the new collection page shows any filter you add automatically | Phase 5 collection filters |
 | D8 | Apps › Search & Discovery › Product recommendations › Complementary products: pick 2–4 routine partners per product (e.g. Serum → Toner, Moisturizer, Sunscreen) | The product page's "Complete your routine" uses these; until you set them it falls back to Shopify's automatic related products (Phase 6) |
 | D9 | Apps › Whatmore (see D6): its floating video bubble sits over the right edge of the product buy box on desktop and over cards on phones | Product page. If you keep the app, move the bubble to the left or turn it off on product pages in the Whatmore app settings (Phase 6) |
+| D10 | Theme editor (dev theme) › Theme settings › Delivery estimate: confirm "2 to 7 business days" matches your courier's real promise | The pincode estimate on product, cart and drawer uses these two numbers (Sundays skipped). It never claims a pincode is serviceable (Phase 7) |
+| D11 | Theme editor › Cart page and Cart drawer › "Payment reassurance": the text is "Cash on delivery available". If COD has a fee, add it here in plain words, e.g. "Cash on delivery available (Rs 49 fee)" | Shows under the Checkout button (Phase 7, see A3) |
+
+## E. Checkout settings and offers (Phase 7 — review, do not change without deciding)
+
+Context: the cart's Checkout button opens **Razorpay Magic Checkout**, which already offers phone-number address lookup, COD and UPI. Shopify's own checkout is only reached from links that bypass Magic (see A1). So most of the "address autofill" problem is already solved by Magic; the items below tidy up the rest.
+
+| # | Where | What to check or change | Why |
+|---|---|---|---|
+| E1 | Settings › Checkout › Customer information | Guest checkout allowed; sign-in optional (same as A1) | Anyone who reaches Shopify checkout is currently sent to a sign-in page |
+| E2 | Settings › Checkout › Address collection | Turn on "Use address autocompletion" if shown; shipping address phone **required** (needed for COD confirmation and courier calls) | Fewer typing errors and failed COD deliveries |
+| E3 | Settings › Checkout › Marketing options | Email/SMS marketing checkbox **not** pre-selected (same idea as B1 for Magic) | Pre-ticked consent hurts trust |
+| E4 | Razorpay dashboard › Magic Checkout › Payment methods | Order: UPI first, then COD, cards, netbanking. Confirm whether any COD verification step (OTP, partial prepay) is on, and whether it should be | UPI and COD are the most-used methods in India |
+| E5 | Discounts | **Buy 1 Get 1 is already an automatic discount** (the cart shows the saving with no code). Keep it. For PREPAID5 see B4: let Magic apply the prepaid saving at the payment step instead of a typed code. When both are set, remove "PREPAID5" from the announcement bar | No coupon hunting; the cart already shows "You save" |
+| E6 | Razorpay dashboard › Magic Checkout › Abandoned cart recovery, and Shopify › Marketing › Automations › Abandoned checkout | Turn on one recovery flow (not both for the same shopper): WhatsApp or SMS from Magic at about 1 hour, a reminder at 24 hours, and a last one at 72 hours | Recovers a share of checkouts that stop after the phone or address step |
+| E7 | Checkout accelerators (business decision) | You already use Razorpay Magic Checkout, which gives phone-based address autofill and one-tap COD/UPI. Switching to Shiprocket Checkout, GoKwik or Simpl brings similar features at a different cost; I did not verify their current pricing. Recommendation: stay on Magic and fix A1, B1–B4 and E1–E6 first, then measure | Avoids a costly migration while the bigger leaks are configuration |
+| E8 | Shopify plan | Checkout Extensibility (branded checkout, upsell blocks) needs Shopify Plus. Not needed while Magic is the main checkout | Info only |
+| E9 | Theme editor (dev theme) › Cart page | Order note is off and gift wrap is removed (no gift product was set, so it never worked). Turn the note back on if you use it | Fewer fields before checkout |

@@ -1,0 +1,34 @@
+{%- comment -%}
+  Delivery date estimate by pincode (no courier API: it does not confirm serviceability).
+  Params:
+    id       unique suffix for ids (required when more than one on a page)
+    compact  true: collapsed behind a "Check delivery date" link (cart drawer)
+  Day range comes from Theme settings › Delivery estimate (sk_delivery_min / sk_delivery_max).
+  Sundays are skipped. The last pincode entered is remembered on this device (localStorage).
+{%- endcomment -%}
+{%- liquid
+  assign uid = id | default: 'main'
+  assign min_days = settings.sk_delivery_min | default: 2
+  assign max_days = settings.sk_delivery_max | default: 7
+-%}
+{%- if settings.sk_delivery_enable -%}
+<script src="{{ 'sk-delivery.js' | asset_url }}" type="module"></script>
+<sk-delivery class="sk-delivery{% if compact %} sk-delivery--compact{% endif %}" data-min="{{ min_days }}" data-max="{{ max_days }}"
+  data-label="{{ 'sk.delivery.result' | t | escape }}" data-invalid="{{ 'sk.delivery.invalid' | t | escape }}">
+  {%- if compact -%}
+    <details class="sk-delivery__details">
+      <summary class="sk-link sk-link--quiet sk-small">{%- render 'sk-icon', name: 'pin', size: 16 -%}{{ 'sk.delivery.toggle' | t }}</summary>
+  {%- endif -%}
+  <form class="sk-delivery__form" novalidate>
+    <label class="sk-label" for="SkPin-{{ uid }}">{{ 'sk.delivery.label' | t }}</label>
+    <div class="sk-input-group">
+      <input id="SkPin-{{ uid }}" class="sk-input" name="pincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[1-9][0-9]{5}"
+        placeholder="{{ 'sk.delivery.placeholder' | t }}" aria-describedby="SkPinOut-{{ uid }}">
+      <button type="submit" class="sk-btn sk-btn--secondary">{{ 'sk.delivery.check' | t }}</button>
+    </div>
+    <p id="SkPinOut-{{ uid }}" class="sk-delivery__out sk-small" role="status" aria-live="polite"></p>
+    <p class="sk-delivery__note sk-small sk-muted">{{ 'sk.delivery.note' | t }}</p>
+  </form>
+  {%- if compact -%}</details>{%- endif -%}
+</sk-delivery>
+{%- endif -%}

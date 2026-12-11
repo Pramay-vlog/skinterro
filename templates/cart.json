@@ -9,6 +9,27 @@
  */
 {
   "sections": {
+    "sk_cart": {
+      "type": "sk-cart-page",
+      "settings": {}
+    },
+    "sk_cart_routine": {
+      "type": "sk-products",
+      "settings": {
+        "heading": "Complete your routine",
+        "products": [
+          "skinterro-facewash-100ml-all-skin-types",
+          "skinterro-toner-100ml-all-skin-types",
+          "skinterro-serum-30ml-all-skin-types",
+          "skinterromoisturizer-50ml-all-skin-types",
+          "skinterro-sunscreen-50ml-all-skin-types"
+        ],
+        "columns": 5,
+        "show_add": true,
+        "link_label": "Shop all products",
+        "surface": "mist"
+      }
+    },
     "breadcrumb": {
       "type": "breadcrumb",
       "settings": {
@@ -19,7 +40,8 @@
         "fullwidth": false,
         "tc": false,
         "hidemb": false
-      }
+      },
+      "disabled": true
     },
     "offer_bar_columns_GnAaXN": {
       "type": "offer-bar-columns",
@@ -146,7 +168,8 @@
         "ssb": 0,
         "sstm": 30,
         "ssbm": 0
-      }
+      },
+      "disabled": true
     },
     "products_rows_bbdNfx": {
       "type": "products-rows",
@@ -185,7 +208,8 @@
         "ssb": 40,
         "sstm": 20,
         "ssbm": 20
-      }
+      },
+      "disabled": true
     },
     "products_rows_8XFD6T": {
       "type": "products-rows",
@@ -218,7 +242,8 @@
         "ssb": 40,
         "sstm": 20,
         "ssbm": 20
-      }
+      },
+      "disabled": true
     },
     "recommanded": {
       "type": "product-recommendations",
@@ -249,10 +274,25 @@
         "ssb": 50,
         "sstm": 25,
         "ssbm": 25
+      },
+      "disabled": true
+    },
+    "sk_cart_combos": {
+      "type": "sk-products",
+      "settings": {
+        "heading": "Explore our combos",
+        "collection": "combo-products",
+        "columns": 4,
+        "show_add": true,
+        "link_label": "",
+        "surface": "white"
       }
     }
   },
   "order": [
+    "sk_cart",
+    "sk_cart_routine",
+    "sk_cart_combos",
     "breadcrumb",
     "offer_bar_columns_GnAaXN",
     "main",

@@ -199,6 +199,7 @@
               {%- endif -%}
             {%- endform -%}
           </product-form>
+          {%- render 'sk-delivery', id: sid -%}
           <script type="application/json" data-sk-variants>
             {{ product.variants | json }}
           </script>
